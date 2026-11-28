@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import { countFavorites } from '../tasks/countFavorites';
 import { listFavorites } from '../tasks/listFavorites';
-import * as api from '@/api/generated/catalog';
 import { runAbortableRequest } from '@/lib/abortableRequest';
 import { getPathname } from '@/lib/navigation';
 import type {
@@ -33,7 +33,7 @@ export function useFavoriteList({ signal, onError }: FavoriteAccess) {
     setIsFailed(false);
     abortList.current = runAbortableRequest({
       parentSignal: signal,
-      run: (signal) => listFavorites(() => api.listFavorites({ signal })),
+      run: (signal) => listFavorites({ signal }),
       onSuccess: ({ data }) => setSnapshot(data),
       onError: (error) => {
         setIsFailed(true);
@@ -57,8 +57,8 @@ export function useFavoriteList({ signal, onError }: FavoriteAccess) {
     if (signal && getPathname() !== '/favorites') {
       return runAbortableRequest({
         parentSignal: signal,
-        run: (signal) => api.countFavorites({ signal }),
-        onSuccess: ({ data }) => setSnapshot((current) => current ?? data.count),
+        run: countFavorites,
+        onSuccess: ({ data: count }) => setSnapshot((current) => current ?? count),
         onError,
       }).abort;
     }

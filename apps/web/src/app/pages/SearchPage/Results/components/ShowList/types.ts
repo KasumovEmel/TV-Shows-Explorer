@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
+import type { SearchCriteria, SearchResult } from '../../../search';
 import type { SearchCardList } from '../../types';
-import type { SearchCriteria, SearchResult } from '@/app/pages/SearchPage/search';
 
 
 export interface ShowListProps extends SearchCardList {

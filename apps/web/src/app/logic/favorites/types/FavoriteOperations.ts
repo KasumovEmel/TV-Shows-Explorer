@@ -1,14 +1,21 @@
+import type { SaveSelection } from '../types';
+import type * as api from '@/api/generated/catalog';
 import type { Show } from '@/app/types/show.types';
 
 
-export interface FavoriteMutationParams {
-  id: string;
-  request: (id: string) => Promise<void>;
+export interface ChangeFavoriteParams extends SaveSelection {
+  signal: AbortSignal;
+  operations?: Pick<typeof api, 'addFavorite' | 'removeFavorite'>;
 }
 
-export interface RemoveFavoriteParams {
+export interface ListFavoritesParams {
+  signal: AbortSignal;
+  request?: typeof api.listFavorites;
+}
+
+export interface QueuedFavoriteChange {
   id: string;
-  request: (id: string) => Promise<{ items: Show[] }>;
+  run: (signal: AbortSignal) => Promise<boolean>;
 }
 
 export type FavoriteSnapshot = number | Show[];
@@ -16,8 +23,6 @@ export type FavoriteSnapshot = number | Show[];
 export type UpdateFavorites = (items: Show[]) => Show[];
 
 export type CommitFavorites = (update: UpdateFavorites) => void;
-
-export type ReadFavorites = () => Promise<{ items: Show[] }>;
 
 export interface FavoriteAccess {
   signal?: AbortSignal;

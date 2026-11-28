@@ -89,5 +89,7 @@ export class FavoritesStore {
     if (this.shows[email]) {
       this.shows[email] = this.shows[email].filter((show) => show.id !== id);
     }
+
+    return structuredClone(this.shows[email] ?? []);
   }
 }

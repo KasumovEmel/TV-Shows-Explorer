@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
 
-import { App } from '../../src/app';
-import { useNotify } from '../../src/app/notifications';
+import { App } from '@/app';
+import { useNotify } from '@/app/notifications';
 import { initializeI18n } from '@/lib/localization';
-import type { NotificationEvent } from '../../src/app/notifications';
+import type { NotificationEvent } from '@/app/notifications';
 
 
 function FixtureEvents() {

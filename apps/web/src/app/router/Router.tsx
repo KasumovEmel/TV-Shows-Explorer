@@ -1,7 +1,7 @@
-import { FavoritesPage } from '../pages/FavoritesPage';
-import { LoginPage } from '../pages/LoginPage';
-import { SearchPage } from '../pages/SearchPage';
 import { usePresenter } from './usePresenter';
+import { FavoritesPage } from '@/app/pages/FavoritesPage';
+import { LoginPage } from '@/app/pages/LoginPage';
+import { SearchPage } from '@/app/pages/SearchPage';
 import type { RouterProps } from './types';
 
 

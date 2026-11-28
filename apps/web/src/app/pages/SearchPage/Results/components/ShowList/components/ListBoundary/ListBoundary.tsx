@@ -11,7 +11,7 @@ export function ListBoundary(props: ListBoundaryProps) {
   return (
     <footer className={styles.end} aria-hidden={isLoading || undefined}>
       {isLoading ? (
-        <ListBoundarySkeleton />
+        <ListBoundarySkeleton hint={hint} source={source} />
       ) : (
         <>
           {hint && <span role="status">{hint}</span>}

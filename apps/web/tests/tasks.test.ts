@@ -1,9 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { addFavorite } from '../src/app/logic/favorites/tasks/addFavorite';
+import { changeFavorite } from '../src/app/logic/favorites/tasks/changeFavorite';
 import { listFavorites } from '../src/app/logic/favorites/tasks/listFavorites';
-import { removeFavorite } from '../src/app/logic/favorites/tasks/removeFavorite';
 import { loadSearchPage } from '../src/app/pages/SearchPage/search/logic/tasks/loadSearchPage';
 import { selectGenre } from '../src/app/pages/SearchPage/search/logic/tasks/selectGenre';
 
@@ -36,27 +35,43 @@ void test('search and genre tasks operate on plain criteria', async () => {
     result,
   );
 });
-void test('favorites tasks read, write and propagate failures', async () => {
-  const cards = [{ id: '7', originalTitle: 'Night', genres: ['Drama'] }];
-  assert.equal(await listFavorites(async () => ({ items: cards })), cards);
+void test('избранное применяет подтверждённую запись к актуальному списку', async (t) => {
+  const signal = new AbortController().signal;
+  const show = { id: '7', originalTitle: 'Night', genres: ['Drama'] };
+  const other = { ...show, id: '8' };
+  const items = [other];
+  const request = t.mock.fn(async () => ({ items }));
+  assert.equal(await listFavorites({ signal, request }), items);
+  const operations = {
+    addFavorite: t.mock.fn(async () => {}),
+    removeFavorite: request,
+  };
+  const selection = { show, signal, operations };
+  const add = await changeFavorite({ ...selection, isSaved: true });
+  assert.deepEqual(add([other, show]), [show, other]);
+  assert.deepEqual(operations.addFavorite.mock.calls[0].arguments, [show.id, { signal }]);
+  const remove = await changeFavorite({ ...selection, isSaved: false });
+  assert.equal(remove([show]), items);
+  assert.deepEqual(
+    request.mock.calls.map((call) => call.arguments),
+    [[{ signal }], [show.id, { signal }]],
+  );
+});
+
+void test('ошибка чтения или записи избранного доходит до вызывающей стороны', async () => {
+  const signal = new AbortController().signal;
 
   const fail = async () => {
     throw new Error('offline');
   };
 
-  await assert.rejects(listFavorites(fail), /offline/);
-  await addFavorite({ id: '7', request: async (id) => assert.equal(id, '7') });
-  assert.equal(
-    await removeFavorite({
-      id: '7',
-      request: async (id) => {
-        assert.equal(id, '7');
-
-        return { items: cards };
-      },
-    }),
-    cards,
-  );
-  await assert.rejects(addFavorite({ id: '7', request: fail }), /offline/);
-  await assert.rejects(removeFavorite({ id: '7', request: fail }), /offline/);
+  const selection = {
+    signal,
+    show: { id: '7', originalTitle: 'Night', genres: [] },
+    operations: { addFavorite: fail, removeFavorite: fail },
+  };
+  await assert.rejects(listFavorites({ signal, request: fail }), /offline/);
+  for (const isSaved of [true, false]) {
+    await assert.rejects(changeFavorite({ ...selection, isSaved }), /offline/);
+  }
 });

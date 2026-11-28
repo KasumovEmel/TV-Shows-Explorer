@@ -6,7 +6,7 @@ import type { searchShows } from '@/api/generated/catalog';
 export interface LoadSearchPageParams {
   criteria: SearchCriteria;
   signal: AbortSignal;
-  requestPage: typeof searchShows;
+  requestPage?: typeof searchShows;
 }
 
 export interface SearchPageRequest {

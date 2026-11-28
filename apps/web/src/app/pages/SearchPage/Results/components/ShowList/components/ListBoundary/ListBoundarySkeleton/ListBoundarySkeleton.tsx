@@ -1,21 +1,16 @@
-import { useTranslation } from '@/lib/localization';
+import type { ListBoundarySkeletonProps } from './types';
 
 import styles from './styles.module.css';
 
 
-// Figure spaces reserve the same width as digits in the translated footer.
-const pendingCounts = { shown: '\u2007', total: '\u2007\u2007' };
-
-export function ListBoundarySkeleton() {
-  const { t } = useTranslation();
-
+export function ListBoundarySkeleton({ hint, source }: ListBoundarySkeletonProps) {
   return (
     <>
       <span>
-        <span className={styles.placeholder}>{t('catalog.more', pendingCounts)}</span>
+        <span className={styles.placeholder}>{hint}</span>
       </span>
       <span>
-        <span className={styles.placeholder}>{t('catalog.source')}</span>
+        <span className={styles.placeholder}>{source}</span>
       </span>
     </>
   );

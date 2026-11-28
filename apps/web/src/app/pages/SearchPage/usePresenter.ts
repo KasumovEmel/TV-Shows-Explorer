@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 import { useSearchQuery } from './logic/hooks/useSearchQuery';
 import { useSearchTransition } from './logic/hooks/useSearchTransition';
-import { selectGenre } from '@/app/pages/SearchPage/search';
+import { selectGenre } from './search';
 import type { SearchFilter } from './logic/types/SearchTransition';
 import type { SearchPageProps } from './types';
 import type { Show } from '@/app/types/show.types';

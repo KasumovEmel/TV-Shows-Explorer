@@ -5,7 +5,7 @@ import type { PageScrollParams } from '../types/PageScroll';
 
 export function usePageScroll({ list, jumpY, opened, pages, open }: PageScrollParams) {
   useEffect(() => {
-    if (pages < 2) {
+    if (opened >= pages) {
       return;
     }
     let previous = window.scrollY;
@@ -16,7 +16,7 @@ export function usePageScroll({ list, jumpY, opened, pages, open }: PageScrollPa
       (list.current?.getBoundingClientRect().bottom ?? Infinity) <= window.innerHeight + 2;
 
     function advance() {
-      if (opened < pages && atEnd()) {
+      if (atEnd()) {
         open(opened + 1);
       }
     }

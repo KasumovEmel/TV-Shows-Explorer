@@ -1,4 +1,4 @@
-import { initializeI18n } from '@/lib/localization';
+import { initializeI18n } from './lib/localization';
 
 
 const root = document.getElementById('root');

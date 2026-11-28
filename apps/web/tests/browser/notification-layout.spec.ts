@@ -4,7 +4,7 @@ import palette from '../../../../docs/design/notification-tokens.json' with { ty
 import en from '../../src/lib/localization/locales/en.json' with { type: 'json' };
 import ru from '../../src/lib/localization/locales/ru.json' with { type: 'json' };
 import { notify } from './notify';
-import type { NotificationKind } from '../../src/app/notifications';
+import type { NotificationKind } from '@/app/notifications';
 
 
 for (const [locale, strings] of Object.entries({ en, ru })) {
