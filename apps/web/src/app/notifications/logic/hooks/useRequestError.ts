@@ -1,8 +1,7 @@
 import { useCallback } from 'react';
 
-import { isAxiosError } from 'axios';
-
 import { useNotify } from './useNotify';
+import { getHttpFailure } from '@/lib/http';
 
 
 export function useRequestError() {
@@ -10,11 +9,11 @@ export function useRequestError() {
 
   return useCallback(
     (error: unknown) => {
-      const cause = error instanceof Error ? (error.cause ?? error) : error;
-      if (isAxiosError(cause) && cause.code === 'ERR_CANCELED') {
+      const failure = getHttpFailure(error);
+      if (failure?.isCanceled) {
         return;
       }
-      if (isAxiosError(cause) && cause.response?.status === 429) {
+      if (failure?.status === 429) {
         notify({ kind: 'warning', messageKey: 'notification.warning.rateLimit' });
 
         return;

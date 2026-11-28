@@ -1,16 +1,15 @@
 import { useRef, useState } from 'react';
 import type { MouseEvent } from 'react';
 
-import { useTranslation } from 'react-i18next';
-
+import { useTranslation } from '@/lib/localization';
 import type { ShowCardProps } from './types';
 
 
 export function usePresenter({ show, isSaved, isLoading, isFailed, onAction }: ShowCardProps) {
-  const { t, i18n } = useTranslation();
+  const { t, language } = useTranslation();
   const [broken, setBroken] = useState<string>();
   const title = t('titles.' + show.id, { defaultValue: show.originalTitle });
-  const rating = show.rating?.toLocaleString(i18n.resolvedLanguage) ?? '-';
+  const rating = show.rating?.toLocaleString(language) ?? '-';
   const [isPending, setIsPending] = useState(false);
   const isLocked = useRef(false);
   let action = isSaved ? 'favorites.remove' : 'favorites.add';

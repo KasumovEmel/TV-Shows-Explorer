@@ -2,20 +2,11 @@ import { useEffect, useSyncExternalStore } from 'react';
 
 import { useAuth } from '../logic/auth';
 import { useFavoriteChanges, useFavoriteList } from '../logic/favorites';
-import { navigateTo } from '../utils/navigateTo';
-import type { OnLocationChange } from './types';
+import { getPathname, navigateTo, subscribeToNavigation } from '@/lib/navigation';
 
-
-function subscribe(update: OnLocationChange) {
-  window.addEventListener('popstate', update);
-
-  return () => window.removeEventListener('popstate', update);
-}
-
-const pathname = () => location.pathname;
 
 export function usePresenter() {
-  const path = useSyncExternalStore(subscribe, pathname);
+  const path = useSyncExternalStore(subscribeToNavigation, getPathname);
   const { session, isPending, login, logout, onFavoriteError } = useAuth();
   const access = { signal: session?.signal, onError: onFavoriteError };
   const { commit, ...list } = useFavoriteList(access);

@@ -1,3 +1,4 @@
+import { isReducedMotionPreferred } from '@/lib/motion';
 import type { FavoriteRemovalParams } from '../../types';
 
 
@@ -11,12 +12,7 @@ export function animateFavoriteRemoval({ button, update }: FavoriteRemovalParams
   }
 
   const remove = async () => {
-    if (
-      !row.isConnected ||
-      !row.getAnimations ||
-      document.hidden ||
-      matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
+    if (!row.isConnected || !row.getAnimations || document.hidden || isReducedMotionPreferred()) {
       return update();
     }
     row.style.setProperty('--favorite-height', row.getBoundingClientRect().height + 'px');

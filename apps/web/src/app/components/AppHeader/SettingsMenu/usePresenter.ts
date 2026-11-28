@@ -1,8 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { FocusEvent, KeyboardEvent } from 'react';
 
-import { useTranslation } from 'react-i18next';
-
+import { useTranslation } from '@/lib/localization';
+import { subscribeToNavigation } from '@/lib/navigation';
 import type { SettingsMenuProps } from './types';
 
 
@@ -27,11 +27,11 @@ export function usePresenter({ account }: SettingsMenuProps) {
     const close = () => setOpen(false);
 
     document.addEventListener('pointerdown', dismissOutside);
-    window.addEventListener('popstate', close);
+    const unsubscribe = subscribeToNavigation(close);
 
     return () => {
       document.removeEventListener('pointerdown', dismissOutside);
-      window.removeEventListener('popstate', close);
+      unsubscribe();
     };
   }, [isOpen]);
 

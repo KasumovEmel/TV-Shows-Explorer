@@ -1,8 +1,7 @@
 import type { MouseEvent } from 'react';
 
-import { useTranslation } from 'react-i18next';
-
-import { navigateTo } from '@/app/utils/navigateTo';
+import { useTranslation } from '@/lib/localization';
+import { navigateTo } from '@/lib/navigation';
 
 
 export function usePresenter() {

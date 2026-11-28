@@ -1,8 +1,7 @@
 import { useId, useLayoutEffect } from 'react';
 
-import { useTranslation } from 'react-i18next';
-
 import { useNotify } from '@/app/notifications';
+import { useTranslation } from '@/lib/localization';
 import type { SearchIntroProps } from './types';
 
 

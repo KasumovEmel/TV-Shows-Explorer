@@ -60,14 +60,14 @@
                 "name": "axios",
                 "importNames": ["default", "Axios", "create", "getAdapter"],
                 "allowTypeImports": true,
-                "message": "\u0414\u043b\u044f \u0437\u0430\u043f\u0440\u043e\u0441\u043e\u0432 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0439 request() \u0438\u0437 @/app/utils/request."
+                "message": "\u0414\u043b\u044f \u0437\u0430\u043f\u0440\u043e\u0441\u043e\u0432 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0439 request() \u0438\u0437 @/lib/http."
               }
             ],
             "patterns": [
               {
                 "group": ["axios/**"],
                 "allowTypeImports": true,
-                "message": "\u0414\u043b\u044f \u0437\u0430\u043f\u0440\u043e\u0441\u043e\u0432 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0439 request() \u0438\u0437 @/app/utils/request."
+                "message": "\u0414\u043b\u044f \u0437\u0430\u043f\u0440\u043e\u0441\u043e\u0432 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0439 request() \u0438\u0437 @/lib/http."
               }
             ]
           }
@@ -75,7 +75,7 @@
       }
     },
     {
-      "files": ["apps/web/src/app/utils/request.ts"],
+      "files": ["apps/web/src/lib/http/core/request.ts"],
       "rules": {
         "no-restricted-imports": "off",
         "project/require-shared-request": "off",

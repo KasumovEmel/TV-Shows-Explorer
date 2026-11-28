@@ -1,18 +1,15 @@
 import { useState } from 'react';
 
-import { useTranslation } from 'react-i18next';
-
 import { changeLanguage } from './logic/tasks/changeLanguage';
 import { useNotify } from '@/app/notifications';
-import { rememberLanguage, setLanguage } from '@/i18n';
-import { languageNames } from '@/i18n/constants';
+import { languageNames, rememberLanguage, setLanguage, useTranslation } from '@/lib/localization';
 
 
 export function usePresenter() {
-  const { i18n, t } = useTranslation();
+  const { language, t } = useTranslation();
   const notify = useNotify();
   const [isPending, setIsPending] = useState(false);
-  const isRussian = i18n.resolvedLanguage === 'ru';
+  const isRussian = language === 'ru';
   const next = isRussian ? 'en' : 'ru';
 
   async function toggle() {

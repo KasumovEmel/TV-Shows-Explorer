@@ -1,4 +1,4 @@
-import type { ThemeMode } from '../../types';
+import type { ThemeMode } from '@/lib/theme';
 
 
 const nextMode: Record<ThemeMode, ThemeMode> = { system: 'dark', dark: 'light', light: 'system' };

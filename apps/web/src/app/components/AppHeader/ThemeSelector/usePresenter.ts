@@ -1,6 +1,5 @@
-import { useTranslation } from 'react-i18next';
-
 import { useTheme } from './logic/hooks/useTheme';
+import { useTranslation } from '@/lib/localization';
 
 
 const icons = { system: 'sunMoon', dark: 'moon', light: 'sun' } as const;

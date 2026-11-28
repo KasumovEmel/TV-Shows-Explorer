@@ -29,7 +29,9 @@ export default defineConfig({
       client: 'axios-functions',
       target: './apps/web/src/api/generated/catalog.ts',
       mode: 'split',
-      override: { mutator: { path: './apps/web/src/app/utils/request.ts', name: 'request' } },
+      tsconfig: './apps/web/tsconfig.json',
+      // Orval must inspect the re-exported function to preserve its options argument.
+      override: { mutator: { path: '@/lib/http', name: 'request', external: ['axios'] } },
     },
   },
   server: {

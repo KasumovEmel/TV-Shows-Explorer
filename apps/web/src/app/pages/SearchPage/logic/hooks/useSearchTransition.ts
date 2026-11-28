@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 
+import { isReducedMotionPreferred } from '@/lib/motion';
 import type { SearchTransitionParams } from '../types/SearchTransition';
 
 
@@ -23,7 +24,7 @@ export function useSearchTransition({ isDocked, finishEntrance }: SearchTransiti
     const from = form.getBoundingClientRect();
     motion.current?.cancel();
     intro.toggleAttribute('data-docked', isDocked);
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !form.animate) {
+    if (isReducedMotionPreferred() || !form.animate) {
       if (isDocked) {
         finishEntrance();
       }

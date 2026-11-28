@@ -1,8 +1,7 @@
 import { useEffect } from 'react';
 
-import { useTranslation } from 'react-i18next';
-
 import { useRemovalRows } from './logic/hooks/useRemovalRows';
+import { useTranslation } from '@/lib/localization';
 import type { FavoritesPageProps } from './types';
 
 

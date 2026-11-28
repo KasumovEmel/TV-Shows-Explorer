@@ -1,5 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 
+import { isReducedMotionPreferred } from '@/lib/motion';
+
 
 export function usePresenter(value: number) {
   const track = useRef<HTMLSpanElement>(null);
@@ -9,11 +11,7 @@ export function usePresenter(value: number) {
     const from = previous.current;
     previous.current = value;
     const element = track.current;
-    if (
-      from === value ||
-      !element?.getClientRects().length ||
-      matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
+    if (from === value || !element?.getClientRects().length || isReducedMotionPreferred()) {
       return;
     }
     element.dataset.direction = value > from ? 'up' : 'down';

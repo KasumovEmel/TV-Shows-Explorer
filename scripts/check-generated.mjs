@@ -34,7 +34,7 @@ try {
     'apps/server/package.json',
     'packages/contracts',
     'orval.config.ts',
-    'apps/web/src/app/utils/request.ts',
+    'apps/web/src/lib/http',
     'apps/server/src/generated/handlers',
     'apps/server/tsconfig.json',
     'apps/web/tsconfig.json',

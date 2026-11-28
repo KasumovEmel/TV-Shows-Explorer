@@ -16,7 +16,7 @@ import type {
   SearchShowsParams
 } from './catalog.schemas';
 
-import { request } from '../../app/utils/request';
+import { request } from '@/lib/http';
 
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];

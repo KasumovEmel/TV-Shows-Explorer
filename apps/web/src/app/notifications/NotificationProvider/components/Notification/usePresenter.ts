@@ -1,9 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { FocusEvent, MouseEvent } from 'react';
 
-import { useTranslation } from 'react-i18next';
-
 import { useDismissTimer } from './logic/hooks/useDismissTimer';
+import { useTranslation } from '@/lib/localization';
 import type { NotificationLayerParams } from './logic/types/NotificationPresentation';
 import type { NotificationProps } from './types';
 

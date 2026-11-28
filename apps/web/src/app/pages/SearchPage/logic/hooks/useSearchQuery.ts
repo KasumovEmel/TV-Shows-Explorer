@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-import { useAbortScope } from '@/app/logic/hooks/useAbortScope';
+import { useAbortScope } from '@/lib/abortableRequest';
 import { behavior } from '@/styles/tokens';
 import type { SearchPhase } from '../types/SearchTransition';
 
