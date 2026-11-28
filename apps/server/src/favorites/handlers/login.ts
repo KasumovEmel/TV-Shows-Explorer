@@ -1,8 +1,8 @@
-import { setCookie } from 'hono/cookie';
 import { z } from 'zod';
 
 import { ApiFailure } from '../../errors';
-import { sessionCookie, sessionLifetimeSeconds } from '../session';
+import { writeSessionCookie } from '../../lib/sessionCookie';
+import { sessionLifetimeSeconds } from '../session';
 import type { LoginContext } from '../../generated/routes.context';
 import type { ServerEnv } from '../../types';
 
@@ -14,11 +14,10 @@ export function login(c: LoginContext<ServerEnv>) {
   }
   const token = c.var.favorites.login(email);
   c.var.favorites.logout(c.var.token);
-  setCookie(c, sessionCookie, token, {
-    path: '/',
-    httpOnly: true,
-    sameSite: 'Lax',
-    secure: c.var.isCookieSecure,
+  writeSessionCookie({
+    context: c,
+    token,
+    isSecure: c.var.isCookieSecure,
     maxAge: sessionLifetimeSeconds,
   });
 

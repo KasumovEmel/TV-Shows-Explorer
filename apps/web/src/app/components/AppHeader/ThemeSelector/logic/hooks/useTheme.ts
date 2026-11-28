@@ -1,8 +1,7 @@
 import { useState } from 'react';
 
 import { cycleTheme } from '../helpers/cycleTheme';
-import { applyTheme } from '../utils/applyTheme';
-import { readThemeMode } from '../utils/readThemeMode';
+import { applyTheme, readThemeMode } from '@/lib/theme';
 
 
 export function useTheme() {

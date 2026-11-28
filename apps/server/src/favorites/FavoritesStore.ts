@@ -1,7 +1,5 @@
-import { randomBytes } from 'node:crypto';
-
 import { ApiFailure } from '../errors';
-import { hashSessionToken } from './logic/helpers/hashSessionToken';
+import { createSessionToken, hashSessionToken } from '../lib/sessionToken';
 import { sessionLifetimeSeconds } from './session';
 import type { Clock } from '../types';
 import type {
@@ -38,7 +36,7 @@ export class FavoritesStore {
   }
 
   login(email: string) {
-    const token = randomBytes(32).toString('base64url');
+    const token = createSessionToken();
     this.sessions[hashSessionToken(token)] = {
       email,
       expires: this.now() + sessionLifetimeSeconds * 1000,

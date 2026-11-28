@@ -2,13 +2,14 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { listFavorites } from '../tasks/listFavorites';
 import * as api from '@/api/generated/catalog';
-import { runAbortableRequest } from '@/app/utils/runAbortableRequest';
+import { runAbortableRequest } from '@/lib/abortableRequest';
+import { getPathname } from '@/lib/navigation';
 import type {
   FavoriteAccess,
   FavoriteSnapshot,
   UpdateFavorites,
 } from '../types/FavoriteOperations';
-import type { AbortRequest } from '@/app/types/request.types';
+import type { AbortRequest } from '@/lib/abortableRequest';
 
 
 export function useFavoriteList({ signal, onError }: FavoriteAccess) {
@@ -53,7 +54,7 @@ export function useFavoriteList({ signal, onError }: FavoriteAccess) {
   }, [signal]);
 
   useEffect(() => {
-    if (signal && location.pathname !== '/favorites') {
+    if (signal && getPathname() !== '/favorites') {
       return runAbortableRequest({
         parentSignal: signal,
         run: (signal) => api.countFavorites({ signal }),

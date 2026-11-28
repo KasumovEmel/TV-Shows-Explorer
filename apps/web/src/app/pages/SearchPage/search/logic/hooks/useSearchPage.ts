@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { loadSearchPage } from '../tasks/loadSearchPage';
 import { searchShows } from '@/api/generated/catalog';
 import { useRequestError } from '@/app/notifications';
-import { runAbortableRequest } from '@/app/utils/runAbortableRequest';
+import { runAbortableRequest } from '@/lib/abortableRequest';
 import type { SearchPageRequest, SearchPageResponse } from '../types/SearchPageRequest';
 
 

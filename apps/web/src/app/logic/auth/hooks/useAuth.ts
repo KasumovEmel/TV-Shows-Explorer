@@ -1,14 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { isAxiosError } from 'axios';
-
 import * as api from '@/api/generated/catalog';
-import { useAbortScope } from '@/app/logic/hooks/useAbortScope';
 import { useRequestError } from '@/app/notifications';
-import { navigateTo } from '@/app/utils/navigateTo';
-import { runAbortableRequest } from '@/app/utils/runAbortableRequest';
+import { runAbortableRequest, useAbortScope } from '@/lib/abortableRequest';
+import { getHttpFailure } from '@/lib/http';
+import { navigateTo } from '@/lib/navigation';
 import type { UserSession } from '../types';
-import type { AbortRequest } from '@/app/types/request.types';
+import type { AbortRequest } from '@/lib/abortableRequest';
 
 
 export function useAuth() {
@@ -79,8 +77,7 @@ export function useAuth() {
 
   const onFavoriteError = useCallback(
     (error: unknown) => {
-      const cause = error instanceof Error ? error.cause : error;
-      if (isAxiosError(cause) && cause.response?.status === 401) {
+      if (getHttpFailure(error)?.status === 401) {
         accept(null);
       } else {
         onError(error);

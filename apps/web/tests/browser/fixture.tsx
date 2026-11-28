@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 import { App } from '../../src/app';
 import { useNotify } from '../../src/app/notifications';
-import { initializeI18n } from '@/i18n';
+import { initializeI18n } from '@/lib/localization';
 import type { NotificationEvent } from '../../src/app/notifications';
 
 

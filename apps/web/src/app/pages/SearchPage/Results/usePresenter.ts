@@ -1,8 +1,7 @@
 import { useState } from 'react';
 
-import { useTranslation } from 'react-i18next';
-
 import { useSearchPage } from '@/app/pages/SearchPage/search';
+import { useTranslation } from '@/lib/localization';
 import type { ResultsProps } from './types';
 
 

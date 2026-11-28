@@ -1,7 +1,6 @@
 const limit = 160;
 
-export function shortenSummary(summary: string): string | undefined {
-  const text = summary.replace(/\s+/gu, ' ').trim();
+export function shortenSummary(text: string): string | undefined {
   if (text.length <= limit) {
     return text || undefined;
   }

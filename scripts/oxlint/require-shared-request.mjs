@@ -1,7 +1,7 @@
 import { binding, requestTarget } from './request-target.mjs';
 
 
-const message = 'Для запросов используй request() из @/app/utils/request.';
+const message = 'Для запросов используй request() из @/lib/http.';
 
 export const requireSharedRequest = {
   create(context) {

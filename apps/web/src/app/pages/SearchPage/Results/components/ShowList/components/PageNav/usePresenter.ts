@@ -1,7 +1,6 @@
 import type { MouseEvent } from 'react';
 
-import { useTranslation } from 'react-i18next';
-
+import { useTranslation } from '@/lib/localization';
 import type { PageNavProps } from './types';
 
 

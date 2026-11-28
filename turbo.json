@@ -10,7 +10,7 @@
         "scripts/check-generated.mjs",
         "apps/server/src/generated/**",
         "apps/web/src/api/generated/**",
-        "apps/web/src/app/utils/request.ts",
+        "apps/web/src/lib/http/**",
         "apps/*/tsconfig.json"
       ]
     },
@@ -65,7 +65,7 @@
       "inputs": ["src/**", "tests/*.test.ts", "tsconfig.json"]
     },
     "@season-one/web#unit": {
-      "inputs": ["src/app/**/logic/tasks/**", "tests/*.test.ts", "tsconfig.json"]
+      "inputs": ["src/app/**/logic/tasks/**", "src/lib/**", "tests/*.test.ts", "tsconfig.json"]
     },
     "@season-one/server#build": {
       "inputs": ["src/**", "tsconfig.json"],

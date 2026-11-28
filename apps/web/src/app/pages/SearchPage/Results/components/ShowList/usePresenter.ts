@@ -1,10 +1,9 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 
-import { useTranslation } from 'react-i18next';
-
 import { useMorePages } from './logic/hooks/useMorePages';
 import { usePageScroll } from './logic/hooks/usePageScroll';
 import { usePageViewport } from './logic/hooks/usePageViewport';
+import { useTranslation } from '@/lib/localization';
 import type { PageJump } from './components/PageNav';
 import type { ShowListProps } from './types';
 

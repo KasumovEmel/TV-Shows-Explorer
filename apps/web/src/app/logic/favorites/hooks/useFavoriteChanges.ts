@@ -4,7 +4,7 @@ import { addFavorite } from '../tasks/addFavorite';
 import { removeFavorite } from '../tasks/removeFavorite';
 import * as api from '@/api/generated/catalog';
 import { useNotify } from '@/app/notifications';
-import { runAbortableRequest } from '@/app/utils/runAbortableRequest';
+import { runAbortableRequest } from '@/lib/abortableRequest';
 import type { SaveSelection } from '../types';
 import type { FavoriteChanges } from '../types/FavoriteOperations';
 
