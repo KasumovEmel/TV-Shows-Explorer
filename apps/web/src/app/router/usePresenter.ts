@@ -1,7 +1,7 @@
 import { useEffect, useSyncExternalStore } from 'react';
 
-import { useAuth } from '../logic/auth';
-import { useFavoriteChanges, useFavoriteList } from '../logic/favorites';
+import { useAuth } from '@/app/logic/auth';
+import { useFavoriteChanges, useFavoriteList } from '@/app/logic/favorites';
 import { getPathname, navigateTo, subscribeToNavigation } from '@/lib/navigation';
 
 

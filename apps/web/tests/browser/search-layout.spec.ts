@@ -15,10 +15,12 @@ for (const width of [1440, 390]) {
     const banner = page.getByRole('banner');
     const intro = page.getByRole('region', { name: 'Что смотрим?' });
     const field = intro.getByRole('searchbox', { name: 'Поиск сериалов' });
+    const login = banner.getByRole('link', { name: 'Войти' });
+    await expect(login).toBeVisible();
     await page.keyboard.press('Tab');
     await expect(banner.getByRole('link', { name: 'Season One' })).toBeFocused();
     await page.keyboard.press('Tab');
-    await expect(banner.getByRole('link', { name: 'Войти' })).toBeFocused();
+    await expect(login).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(banner.getByRole('button', { name: 'Ещё' })).toBeFocused();
     await page.keyboard.press('Tab');

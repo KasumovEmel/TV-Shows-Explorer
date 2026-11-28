@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { runAbortableRequest } from '../src/lib/abortableRequest';
+import { runAbortableRequest } from '@/lib/abortableRequest';
 
 
 void test('отменённый родительский сигнал пропускает запрос', async (t) => {

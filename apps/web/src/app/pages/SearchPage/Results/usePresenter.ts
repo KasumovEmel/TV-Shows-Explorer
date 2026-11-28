@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { useSearchPage } from '@/app/pages/SearchPage/search';
+import { useSearchPage } from '../search';
 import { useTranslation } from '@/lib/localization';
 import type { ResultsProps } from './types';
 

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import type { SearchCriteria } from '@/app/pages/SearchPage/search';
+import type { SearchCriteria } from '../search';
 import type { Show } from '@/app/types/show.types';
 
 

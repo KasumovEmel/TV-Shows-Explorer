@@ -22,7 +22,7 @@ export function runAbortableRequest<T>({
       if (signal.aborted) {
         return false;
       }
-      onSuccess({ data, signal });
+      onSuccess?.({ data, signal });
 
       return true;
     } catch (error) {

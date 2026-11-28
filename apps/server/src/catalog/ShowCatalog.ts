@@ -1,6 +1,6 @@
 import { CatalogCache } from './CatalogCache';
 import { TvMazeClient } from './logic/api/TvMazeClient';
-import { paginateShows } from './logic/helpers/paginateShows';
+import { searchCatalog } from './logic/tasks/searchCatalog';
 import type { SearchShowsParams, Show } from '../generated/routes.schemas';
 import type { CatalogSource, ShowCatalogOptions } from './types';
 
@@ -26,20 +26,7 @@ export class ShowCatalog {
     return this.shows.get({ key: 'id:' + id, load: () => this.api.byId(id) });
   }
 
-  async search({ q, genre, page = 1 }: SearchShowsParams) {
-    const title = q.trim();
-    const shows = await this.searches.get({
-      key: 'title:' + title,
-      load: async () => {
-        const cards = await this.api.search(title);
-        for (const card of cards) {
-          this.shows.store({ key: 'id:' + card.id, value: card });
-        }
-
-        return cards;
-      },
-    });
-
-    return paginateShows({ shows, genre, page });
+  search(criteria: SearchShowsParams) {
+    return searchCatalog({ criteria, searches: this.searches, shows: this.shows, api: this.api });
   }
 }

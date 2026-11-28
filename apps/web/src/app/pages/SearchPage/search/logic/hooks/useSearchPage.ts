@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 
 import { loadSearchPage } from '../tasks/loadSearchPage';
-import { searchShows } from '@/api/generated/catalog';
 import { useRequestError } from '@/app/notifications';
 import { runAbortableRequest } from '@/lib/abortableRequest';
 import type { SearchPageRequest, SearchPageResponse } from '../types/SearchPageRequest';
@@ -24,8 +23,7 @@ export function useSearchPage({ criteria, signal }: SearchPageRequest) {
 
     return runAbortableRequest({
       parentSignal: request.signal,
-      run: (signal) =>
-        loadSearchPage({ criteria: request.criteria, signal, requestPage: searchShows }),
+      run: (signal) => loadSearchPage({ criteria: request.criteria, signal }),
       onSuccess: ({ data }) => setResponse({ request, data }),
       onError: (error) => {
         setResponse({ request, error });

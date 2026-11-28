@@ -26,11 +26,12 @@ export function usePresenter(props: ShowListProps) {
   }));
 
   function jump({ page, isKeyboardNavigation }: PageJump) {
+    open(page);
     if (page <= visible) {
+      pendingJump.current = null;
       jumpToPage({ page, isKeyboardNavigation });
     } else {
       pendingJump.current = { page, isKeyboardNavigation };
-      open(page);
     }
   }
 
@@ -42,7 +43,17 @@ export function usePresenter(props: ShowListProps) {
     select: setCurrent,
   });
 
-  usePageScroll({ list, jumpY, opened: visible, pages, open });
+  usePageScroll({
+    list,
+    jumpY,
+    opened: visible,
+    pages,
+    open: (page) => {
+      if (!pendingJump.current) {
+        open(page);
+      }
+    },
+  });
 
   useLayoutEffect(() => {
     const target = pendingJump.current;

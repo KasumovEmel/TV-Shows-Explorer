@@ -1,25 +1,67 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-import { useSearchPage } from '@/app/pages/SearchPage/search';
+import { loadSearchPage } from '../../../../../search';
+import { loadPagesThrough } from '../tasks/loadPagesThrough';
+import { useRequestError } from '@/app/notifications';
+import { runAbortableRequest } from '@/lib/abortableRequest';
+import type { SearchResult } from '../../../../../search';
 import type { ShowListProps } from '../../types';
-import type { SearchResult } from '@/app/pages/SearchPage/search';
+import type { AbortRequest } from '@/lib/abortableRequest';
 
 
 export function useMorePages({ first, criteria, signal, isLoading }: ShowListProps) {
-  const [target, open] = useState(1);
   const [extra, setExtra] = useState<SearchResult[]>([]);
+  const [isFailed, setIsFailed] = useState(false);
+  const cursor = useRef({ next: 2, target: 1 });
+  const active = useRef<AbortRequest | null>(null);
+  const onError = useRequestError();
   const total = isLoading ? 0 : (first?.totalAfterFilter ?? 0);
   const pages = first ? Math.ceil(total / first.pageSize) : 0;
-  const next = 2 + extra.length;
-  const { data, isFailed, retry } = useSearchPage({
-    criteria: next <= Math.min(target, pages) ? { ...criteria, page: next } : null,
-    signal,
-  });
 
-  if (data?.page === next) {
-    setExtra([...extra, data]);
+  useEffect(() => () => active.current?.(), []);
+
+  function load() {
+    if (!signal || signal.aborted || active.current) {
+      return;
+    }
+    setIsFailed(false);
+    active.current = runAbortableRequest({
+      parentSignal: signal,
+      run: (signal) =>
+        loadPagesThrough({
+          criteria,
+          signal,
+          nextPage: cursor.current.next,
+          totalPages: pages,
+          getTarget: () => cursor.current.target,
+          loadPage: loadSearchPage,
+          append: (page) => {
+            cursor.current.next = page.page + 1;
+            setExtra((loaded) => [...loaded, page]);
+          },
+        }),
+      onError: (error) => {
+        if (cursor.current.target >= cursor.current.next) {
+          setIsFailed(true);
+          onError(error);
+        }
+      },
+      onSettled: () => {
+        active.current = null;
+      },
+    }).abort;
   }
-  const groups = first && !isLoading ? [first, ...extra].slice(0, pages) : [];
 
-  return { groups, total, pages, open, isFailed, retry };
+  function open(page: number) {
+    cursor.current.target = page;
+    if (page < cursor.current.next) {
+      setIsFailed(false);
+    } else if (!isFailed) {
+      load();
+    }
+  }
+
+  const groups = first && !isLoading ? [first, ...extra] : [];
+
+  return { groups, total, pages, open, isFailed, retry: load };
 }
