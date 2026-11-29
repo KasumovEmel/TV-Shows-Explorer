@@ -6,7 +6,7 @@
 - Выделяй общую абстракцию, когда можешь назвать изменение, которое она соберёт в одном месте. Например, если всем записям журнала понадобилось поле `requestId`, его заполнение принадлежит общему логгеру. Правило отбора сериалов по жанру по-прежнему принадлежит сценарию поиска.
 - Размещай Task у ближайшего владельца её вызовов. Для одной кнопки это `ButtonName/logic/tasks/`, для нескольких компонентов одного экрана — `PageName/logic/tasks/`. В этом проекте действия с избранным для двух экранов лежат в `app/logic/favorites/tasks/`.
 
-Пример продуктового правила из [selectGenre](../../../apps/web/src/app/pages/SearchPage/search/logic/tasks/selectGenre.ts). Смена жанра возвращает поиск на первую страницу.
+Пример продуктового правила из [selectGenre](../../../apps/web/src/app/pages/SearchPage/logic/tasks/selectGenre.ts). Смена жанра возвращает поиск на первую страницу.
 
 ```ts
 export function selectGenre({ criteria, genre }: SelectGenreParams): SearchCriteria {

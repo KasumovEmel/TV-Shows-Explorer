@@ -3,8 +3,8 @@ import test from 'node:test';
 
 import { changeFavorite } from '../src/app/logic/favorites/tasks/changeFavorite';
 import { listFavorites } from '../src/app/logic/favorites/tasks/listFavorites';
-import { loadSearchPage } from '../src/app/pages/SearchPage/search/logic/tasks/loadSearchPage';
-import { selectGenre } from '../src/app/pages/SearchPage/search/logic/tasks/selectGenre';
+import { selectGenre } from '../src/app/pages/SearchPage/logic/tasks/selectGenre';
+import { loadSearchPage } from '../src/app/pages/SearchPage/Results/logic/tasks/loadSearchPage';
 
 
 void test('search and genre tasks operate on plain criteria', async () => {

@@ -1,4 +1,4 @@
-import type { SearchCriteria } from './SearchCriteria';
+import type { SearchCriteria } from '../../../logic/types/SearchCriteria';
 import type { SearchResult } from './SearchResult';
 import type { searchShows } from '@/api/generated/catalog';
 

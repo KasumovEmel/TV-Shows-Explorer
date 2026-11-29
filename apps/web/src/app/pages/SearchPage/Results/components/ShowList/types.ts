@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
-import type { SearchCriteria, SearchResult } from '../../../search';
+import type { SearchCriteria } from '../../../logic/types/SearchCriteria';
+import type { SearchResult } from '../../logic/types/SearchResult';
 import type { SearchCardList } from '../../types';
 
 

@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { loadSearchPage } from '../../../../../search';
+import { loadSearchPage } from '../../../../logic/tasks/loadSearchPage';
 import { loadPagesThrough } from '../tasks/loadPagesThrough';
 import { useRequestError } from '@/app/notifications';
 import { runAbortableRequest } from '@/lib/abortableRequest';
-import type { SearchResult } from '../../../../../search';
+import type { SearchResult } from '../../../../logic/types/SearchResult';
 import type { ShowListProps } from '../../types';
 import type { AbortRequest } from '@/lib/abortableRequest';
 

@@ -1,4 +1,6 @@
-import type { loadSearchPage, SearchCriteria, SearchResult } from '../../../../../search';
+import type { SearchCriteria } from '../../../../../logic/types/SearchCriteria';
+import type { loadSearchPage } from '../../../../logic/tasks/loadSearchPage';
+import type { SearchResult } from '../../../../logic/types/SearchResult';
 
 
 export interface LoadPagesThroughParams {
