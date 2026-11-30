@@ -6,6 +6,7 @@ const input = {
   parserOptions: {
     externalRefs: {
       allow: [
+        './paths/csp-reports.yaml',
         './paths/feature-flag.yaml',
         './paths/feature-flag-events.yaml',
         './paths/login.yaml',

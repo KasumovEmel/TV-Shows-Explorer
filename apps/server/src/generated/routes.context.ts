@@ -9,9 +9,12 @@ import type { Context, Env } from 'hono';
 import type {
 LoginBody,
   MergeFeatureFlagsBody,
+  ReportCspViolationBodyOne,
+  ReportCspViolationBodyTwo,
   SearchShowsParams
 } from './routes.schemas';
 
+export type ReportCspViolationContext<E extends Env = any> = Context<E, '/api/csp-reports', { in: { json: ReportCspViolationBodyOne | ReportCspViolationBodyTwo, }, out: { json: ReportCspViolationBodyOne | ReportCspViolationBodyTwo, } }>
 export type MergeFeatureFlagsContext<E extends Env = any> = Context<E, '/api/feature-flags', { in: { json: MergeFeatureFlagsBody, }, out: { json: MergeFeatureFlagsBody, } }>
 export type StreamFeatureFlagsContext<E extends Env = any> = Context<E, '/api/feature-flags/events'>
 export type SearchShowsContext<E extends Env = any> = Context<E, '/api/shows', { in: { query: SearchShowsParams, }, out: { query: SearchShowsParams, } }>

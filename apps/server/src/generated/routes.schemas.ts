@@ -70,6 +70,29 @@ export interface ApiError {
   message: string;
 }
 
+export type ReportCspViolationBodyOneCspReport = {
+  /** @pattern ^[a-z][a-z-]{0,40}$ */
+  'effective-directive': string;
+};
+
+export type ReportCspViolationBodyOne = {
+  'csp-report': ReportCspViolationBodyOneCspReport;
+};
+
+export type ReportCspViolationBodyTwoCspReport = {
+  /** @pattern ^[a-z][a-z-]{0,40}$ */
+  'effective-directive': string;
+};
+
+export type ReportCspViolationBodyTwo = {
+  'csp-report': ReportCspViolationBodyTwoCspReport;
+};
+
+export type ReportCspViolation400 = {
+  code: string;
+  message: string;
+};
+
 export type MergeFeatureFlagsBody = {[key: string]: boolean};
 
 export type MergeFeatureFlags200 = {[key: string]: boolean};

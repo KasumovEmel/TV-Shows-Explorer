@@ -1,10 +1,24 @@
 import { defineConfig } from '@rsbuild/core';
 import { pluginReact } from '@rsbuild/plugin-react';
+import { readFileSync } from 'node:fs';
+
+import en from './src/lib/localization/locales/en';
+import ru from './src/lib/localization/locales/ru';
 
 
 export default defineConfig({
   plugins: [pluginReact()],
-  html: { template: './index.html' },
+  html: {
+    template: './index.html',
+    templateParameters: {
+      startupScript: readFileSync(
+        new URL('./src/startup/monitorStartup.js', import.meta.url),
+        'utf8',
+      ),
+      en,
+      ru,
+    },
+  },
   output: { assetPrefix: 'auto' },
   // Start downloading the catalog alongside the entry without blocking the HTML loader.
   performance: { preload: { type: 'async-chunks', include: /\.(css|js)$/, exclude: /locale-ru/ } },

@@ -9,6 +9,7 @@ export function ShowCardLayout({
   poster,
   posterUrl,
   coverText,
+  headingTag: Heading = 'h3',
   title,
   year,
   rating,
@@ -28,7 +29,7 @@ export function ShowCardLayout({
         )}
       </div>
       <div className={styles.intro}>
-        <h3>{title}</h3>
+        <Heading className={styles.title}>{title}</Heading>
         {action}
         <p className={styles.meta}>
           <span>{year}</span>

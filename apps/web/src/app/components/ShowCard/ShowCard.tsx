@@ -23,6 +23,7 @@ export function ShowCard(props: ShowCardProps) {
 
   return (
     <ShowCardLayout
+      headingTag={props.headingTag}
       coverText={coverText}
       posterUrl={poster}
       poster={

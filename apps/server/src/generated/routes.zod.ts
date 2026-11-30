@@ -6,6 +6,18 @@
  */
 import * as zod from 'zod';
 
+export const reportCspViolationBodyCspReportEffectiveDirectiveRegExp = new RegExp('^[a-z][a-z-]{0,40}$');
+
+
+export const ReportCspViolationBody = zod.object({
+  "csp-report": zod.object({
+  "effective-directive": zod.string().regex(reportCspViolationBodyCspReportEffectiveDirectiveRegExp)
+})
+})
+
+export const ReportCspViolationResponse = zod.void()
+
+
 export const MergeFeatureFlagsBody = zod.record(zod.string(), zod.boolean())
 
 export const MergeFeatureFlagsResponse = zod.record(zod.string(), zod.boolean())

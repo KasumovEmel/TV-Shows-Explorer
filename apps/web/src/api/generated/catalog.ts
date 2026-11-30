@@ -14,6 +14,8 @@ import type {
   MergeFeatureFlags200,
   MergeFeatureFlagsBody,
   RemoveFavorite200,
+  ReportCspViolationBodyOne,
+  ReportCspViolationBodyTwo,
   SearchShows200,
   SearchShowsParams
 } from './catalog.schemas';
@@ -24,7 +26,20 @@ import { request } from '@/lib/http';
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 
-  export const mergeFeatureFlags = (
+  /**
+ * Receive browser CSP reports and record the effective directive.
+ */
+export const reportCspViolation = (
+    reportCspViolationBody: ReportCspViolationBodyOne | ReportCspViolationBodyTwo,
+ options?: SecondParameter<typeof request<void>>,) => {
+      return request<void>(
+      {url: `/api/csp-reports`, method: 'POST',
+      data: reportCspViolationBody
+    },
+      options);
+    }
+
+export const mergeFeatureFlags = (
     mergeFeatureFlagsBody: MergeFeatureFlagsBody,
  options?: SecondParameter<typeof request<MergeFeatureFlags200>>,) => {
       return request<MergeFeatureFlags200>(
@@ -128,6 +143,7 @@ export const health = (
       options);
     }
 
+export type ReportCspViolationResult = NonNullable<Awaited<ReturnType<typeof reportCspViolation>>>
 export type MergeFeatureFlagsResult = NonNullable<Awaited<ReturnType<typeof mergeFeatureFlags>>>
 export type StreamFeatureFlagsResult = NonNullable<Awaited<ReturnType<typeof streamFeatureFlags>>>
 export type SearchShowsResult = NonNullable<Awaited<ReturnType<typeof searchShows>>>

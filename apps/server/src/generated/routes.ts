@@ -9,6 +9,7 @@ import {
 } from 'hono';
 
 
+import { reportCspViolationHandlers } from './handlers/reportCspViolation';
 import { mergeFeatureFlagsHandlers } from './handlers/mergeFeatureFlags';
 import { streamFeatureFlagsHandlers } from './handlers/streamFeatureFlags';
 import { searchShowsHandlers } from './handlers/searchShows';
@@ -22,6 +23,12 @@ import { removeFavoriteHandlers } from './handlers/removeFavorite';
 import { healthHandlers } from './handlers/health';
 
 const app = new Hono()
+/**
+ * Receive browser CSP reports and record the effective directive.
+ */
+
+  .post('/api/csp-reports', ...reportCspViolationHandlers)
+
 
   .patch('/api/feature-flags', ...mergeFeatureFlagsHandlers)
 

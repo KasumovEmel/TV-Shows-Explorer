@@ -1,6 +1,8 @@
 import { Hono } from 'hono';
+import { bodyLimit } from 'hono/body-limit';
 import { HTTPException } from 'hono/http-exception';
 
+import { normalizeCspReport } from './cspReports';
 import { ApiFailure } from './errors';
 import { createFavoriteSessionMiddleware } from './favorites';
 import { createFlagAdminMiddleware, FeatureFlags } from './featureFlags';
@@ -34,6 +36,7 @@ export function createApp({
 
   const session = createFavoriteSessionMiddleware();
 
+  app.post('/api/csp-reports', bodyLimit({ maxSize: 16 * 1024 }), normalizeCspReport);
   app.patch('/api/feature-flags', createFlagAdminMiddleware(flagAdmin));
 
   app.use('/api/auth/*', session);

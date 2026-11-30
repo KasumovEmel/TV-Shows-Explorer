@@ -6,19 +6,7 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#201D23" />
     <meta name="theme-color" content="#F8F5EF" />
     <script>
-      try {
-        const key = 'tv-shows-explorer.theme';
-        const theme = localStorage.getItem(key);
-        if (theme === 'light' || theme === 'dark') {
-          document.documentElement.dataset.theme = theme;
-          document.querySelector('meta[name="theme-color"][media]').media =
-            theme === 'dark' ? 'all' : 'not all';
-        } else if (theme !== 'system') {
-          localStorage.setItem(key, 'system');
-        }
-      } catch {
-        // The loader follows the system theme when storage is unavailable.
-      }
+      <%= startupScript %>
     </script>
     <style>
       .startup {
@@ -42,6 +30,14 @@
       }
       [data-theme='dark'] .startup {
         color-scheme: dark;
+      }
+      .startup[hidden] {
+        display: none;
+      }
+      .startup button {
+        min-height: 44px;
+        padding-inline: 16px;
+        font: inherit;
       }
       .startup-mark {
         display: flex;
@@ -87,10 +83,18 @@
   </head>
   <body>
     <div id="root">
-      <div class="startup" role="progressbar" aria-labelledby="startup-name">
+      <div id="startup-loading" class="startup" role="progressbar" aria-labelledby="startup-name">
         <span class="startup-mark" aria-hidden="true"></span>
         <span id="startup-name">Season One</span>
       </div>
+      <main id="startup-error" class="startup" hidden>
+        <p id="startup-message" role="alert" data-ru="<%= ru.startup.failed %>">
+          <%= en.startup.failed %>
+        </p>
+        <button type="button" aria-describedby="startup-message" data-ru="<%= ru.catalog.retry %>">
+          <%= en.catalog.retry %>
+        </button>
+      </main>
     </div>
   </body>
 </html>

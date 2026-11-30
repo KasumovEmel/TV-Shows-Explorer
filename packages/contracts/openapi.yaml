@@ -3,6 +3,8 @@ info:
   title: Season One API
   version: 1.0.0
 paths:
+  /api/csp-reports:
+    $ref: './paths/csp-reports.yaml'
   /api/feature-flags:
     $ref: './paths/feature-flag.yaml'
   /api/feature-flags/events:

@@ -6,6 +6,8 @@ alwaysApply: false
 
 # Публикация
 
+Основной HTML получает `Content-Security-Policy-Report-Only` из `deploy/nginx.conf`. Браузер отправляет нарушения в `/api/csp-reports`, а журнал API сохраняет имя директивы. При изменении стартового скрипта или стиля пересчитай SHA-256 по содержимому соответствующего тега в собранном `index.html`. Тест `content-security-policy.spec.ts` проверяет политику на сборке.
+
 - Перед настройкой VPS сверь DNS и ключ SSH-хоста. Проверь firewall, занятые порты и подключение к VPN. Для HTTPS используй действующий TLS-прокси или свободный порт. Выпусти сертификат и выполни `nginx -t` перед перезагрузкой конфигурации.
 - Установи Node.js 24.22.2 или новее и включи службу из `deploy/season-one.service`. При обновлении установленного unit выполни `systemctl daemon-reload`. Дай nginx чтение `/srv/season-one/current/web/`. Пользователю деплоя разреши переключать релизы, перезапускать и останавливать службу через `sudo -n`.
 - В окружении GitHub Actions `production` задай `SITE_URL` и параметры SSH из `.github/workflows/release.yml`. Для `VPS_KNOWN_HOSTS` используй проверенный ключ хоста.

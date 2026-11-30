@@ -6,13 +6,15 @@ import styles from './styles.module.css';
 
 
 export function SearchIntro(props: SearchIntroProps) {
-  const { introRef, headingId, label, heading, field } = usePresenter(props);
+  const { introRef, label, heading, field } = usePresenter(props);
 
   return (
-    <section ref={introRef} className={styles.intro} aria-labelledby={headingId}>
+    <section ref={introRef} className={styles.intro} aria-labelledby="search-heading">
       <div>
         <p className={styles.eyebrow}>{label}</p>
-        <h1 id={headingId}>{heading}</h1>
+        <h1 tabIndex={-1} id="search-heading">
+          {heading}
+        </h1>
       </div>
       <div className={styles.search}>
         <SearchField {...field} />

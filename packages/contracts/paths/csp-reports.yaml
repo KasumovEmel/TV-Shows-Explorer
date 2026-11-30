@@ -1,0 +1,23 @@
+post:
+  operationId: reportCspViolation
+  description: Receive browser CSP reports and record the effective directive.
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema: &report
+          type: object
+          required: [csp-report]
+          properties:
+            csp-report:
+              type: object
+              required: [effective-directive]
+              properties:
+                effective-directive: { type: string, pattern: '^[a-z][a-z-]{0,40}$' }
+      application/csp-report:
+        schema: *report
+  responses:
+    '204': { description: Report received. }
+    '400': { $ref: '../errors.yaml#/E400' }
+    '413': { description: Report exceeds 16 KiB. }
+    '415': { description: Expected a browser CSP report. }

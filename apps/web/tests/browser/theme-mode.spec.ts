@@ -1,17 +1,22 @@
 import { expect, test } from '@playwright/test';
 
+import { holdRequests } from './holdRequests';
+
 
 test('системная тема сохранена до React и следует за устройством во время загрузки', async ({
   page,
 }) => {
-  await page.route(/\.js$/, (route) => route.abort());
+  const scripts = await holdRequests({ page, pattern: /\.js$/ });
   await page.emulateMedia({ colorScheme: 'dark' });
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'commit' });
+  await scripts.requested;
   const loader = page.getByRole('progressbar', { name: 'Season One' });
   await expect(loader).toHaveCSS('background-color', 'rgb(32, 29, 35)');
   expect(await page.evaluate(() => localStorage.getItem('tv-shows-explorer.theme'))).toBe('system');
   await page.emulateMedia({ colorScheme: 'light' });
   await expect(loader).toHaveCSS('background-color', 'rgb(248, 245, 239)');
+  scripts.release();
+  await expect(page.getByRole('searchbox')).toBeVisible();
 });
 
 test('три режима имеют разные значки, сохраняются и позволяют вернуться к теме устройства', async ({

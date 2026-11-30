@@ -19,7 +19,7 @@ export function FavoritesPage(props: FavoritesPageProps) {
         <AppHeader account={props.account} count={count} isFavoritesPage />
       </div>
       <main className={styles.page}>
-        <h1 aria-label={headingLabel}>
+        <h1 id="favorites-heading" tabIndex={-1} aria-label={headingLabel}>
           {title}
           {count !== undefined && (
             <>
@@ -31,7 +31,7 @@ export function FavoritesPage(props: FavoritesPageProps) {
         {rows.length ? (
           <ShowCardList data-empty-label={message}>
             {rows.map((show) => (
-              <ShowCard key={show.id} show={show} isSaved onAction={remove(show)} />
+              <ShowCard key={show.id} show={show} headingTag="h2" isSaved onAction={remove(show)} />
             ))}
           </ShowCardList>
         ) : (

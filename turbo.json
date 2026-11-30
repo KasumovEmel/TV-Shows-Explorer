@@ -103,6 +103,7 @@
       "dependsOn": ["build:tested"],
       "inputs": [
         "tests/browser/**",
+        "$TURBO_ROOT$/deploy/nginx.conf",
         "playwright.config.ts",
         "$TURBO_ROOT$/apps/server/src/**",
         "$TURBO_ROOT$/apps/server/tests/browser-server.ts",

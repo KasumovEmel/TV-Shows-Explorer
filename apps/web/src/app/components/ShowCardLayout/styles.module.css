@@ -22,7 +22,7 @@
   color: var(--favorite);
   fill: currentColor;
 }
-.intro h3 {
+.title {
   font: 520 24px/1.3 var(--font-display);
   letter-spacing: -0.45px;
 }
@@ -58,7 +58,7 @@
   .poster {
     grid-row: 1;
   }
-  .intro h3 {
+  .title {
     font-size: 17.5px;
   }
   .details {

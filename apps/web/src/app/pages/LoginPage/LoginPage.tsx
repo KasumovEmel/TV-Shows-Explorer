@@ -15,7 +15,9 @@ export function LoginPage(props: LoginPageProps) {
         <AppHeader isLoginPage account={props.account} />
       </div>
       <main className={styles.page}>
-        <h1>{title}</h1>
+        <h1 id="login-heading" tabIndex={-1}>
+          {title}
+        </h1>
         <form className={styles.form} onSubmit={submit}>
           <label htmlFor="login-email">{emailLabel}</label>
           <input id="login-email" type="email" name="email" autoComplete="email" required />

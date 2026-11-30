@@ -81,7 +81,9 @@ test('добавление, ошибка удаления и заполнени�
   }
   await page.getByRole('link', { name: 'Favorites (3)' }).click();
   const heading = page.getByRole('heading', { name: 'Favorites (3)' });
-  await expect(heading).toBeVisible();
+  await expect(heading).toBeFocused();
+  await expect(page).toHaveTitle('Favorites — Season One');
+  await expect(page.getByRole('heading', { level: 2 })).toHaveCount(3);
   expect(streams).toBe(1);
   const list = page
     .getByRole('main')

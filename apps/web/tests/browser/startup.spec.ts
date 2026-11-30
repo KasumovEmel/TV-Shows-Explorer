@@ -1,21 +1,7 @@
 import { expect, test } from '@playwright/test';
 
-import type { HoldRequestsParams, ReleaseRequest } from './types';
+import { holdRequests } from './holdRequests';
 
-
-async function holdRequests({ page, pattern }: HoldRequestsParams) {
-  const requested = page.waitForRequest(pattern);
-  let release!: ReleaseRequest;
-  const pending = new Promise<void>((resolve) => {
-    release = resolve;
-  });
-  await page.route(pattern, async (route) => {
-    await pending;
-    await route.continue();
-  });
-
-  return { requested, release };
-}
 
 test('индикатор виден до скриптов, стилей и русского словаря', async ({ page }) => {
   await page.addInitScript(() => {

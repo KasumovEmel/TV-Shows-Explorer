@@ -1,5 +1,7 @@
 // Orval imports the handwritten implementations through this entry point.
+
 export { searchShows } from './catalog';
+export { reportCspViolation } from './cspReports';
 export {
   addFavorite,
   countFavorites,
