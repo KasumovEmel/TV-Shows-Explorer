@@ -1,3 +1,5 @@
+import { Link } from 'wouter';
+
 import { CardLayoutSelector } from './CardLayoutSelector';
 import { LanguageSelector } from './LanguageSelector';
 import { PageSwitcher } from './PageSwitcher';
@@ -16,31 +18,32 @@ export function AppHeader({
   count,
   account,
 }: AppHeaderProps) {
-  const { navigate, login } = usePresenter();
+  const { path, login } = usePresenter();
 
   return (
     <header className={styles.toolbar}>
-      <Brand onClick={navigate} isCompactOnMobile={!!account.email} />
+      <Link href="/" asChild>
+        <Brand isCompactOnMobile={!!account.email} />
+      </Link>
       <div className={styles.controls}>
         {account.email && (
           <>
             <span className={styles.email} title={account.email}>
               {account.email}
             </span>
-            <PageSwitcher count={count} isFavoritesPage={isFavoritesPage} onClick={navigate} />
+            <PageSwitcher count={count} isFavoritesPage={isFavoritesPage} />
           </>
         )}
         {account.email === null && (
-          <a
+          <Link
             className={styles.login}
             href="/login"
             aria-current={isLoginPage ? 'page' : undefined}
-            onClick={navigate}
           >
             {login}
-          </a>
+          </Link>
         )}
-        <SettingsMenu account={account}>
+        <SettingsMenu key={path} account={account}>
           <LanguageSelector />
           <ThemeSelector />
           <CardLayoutSelector />

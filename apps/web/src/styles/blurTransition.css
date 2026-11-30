@@ -1,0 +1,26 @@
+@media (prefers-reduced-motion: no-preference) {
+  :root:active-view-transition-type(blur)::view-transition-image-pair(root) {
+    isolation: isolate;
+  }
+
+  :root:active-view-transition-type(blur)::view-transition-old(root),
+  :root:active-view-transition-type(blur)::view-transition-new(root) {
+    animation: refocus 280ms ease-in-out both;
+    mix-blend-mode: plus-lighter;
+  }
+
+  :root:active-view-transition-type(blur)::view-transition-old(root) {
+    animation-direction: reverse;
+  }
+
+  @keyframes refocus {
+    from {
+      filter: blur(6px);
+      opacity: 0;
+    }
+    to {
+      filter: blur(0);
+      opacity: 1;
+    }
+  }
+}

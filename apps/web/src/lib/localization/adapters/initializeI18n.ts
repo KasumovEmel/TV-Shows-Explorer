@@ -21,6 +21,6 @@ export async function initializeI18n() {
     languages: navigator.languages.length ? navigator.languages : [navigator.language],
   });
   if (language !== 'en') {
-    await setLanguage(language);
+    await setLanguage({ language });
   }
 }

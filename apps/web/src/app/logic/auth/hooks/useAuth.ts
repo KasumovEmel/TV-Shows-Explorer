@@ -1,15 +1,18 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import { useLocation } from 'wouter';
+
 import * as api from '@/api/generated/catalog';
 import { useRequestError } from '@/app/notifications';
 import { runAbortableRequest, useAbortScope } from '@/lib/abortableRequest';
 import { getHttpFailure } from '@/lib/http';
-import { navigateTo } from '@/lib/navigation';
 import type { UserSession } from '../types';
 import type { AbortRequest } from '@/lib/abortableRequest';
+import type { PageNavigationOptions } from '@/lib/navigation';
 
 
 export function useAuth() {
+  const [, navigate] = useLocation();
   const [session, setSession] = useState<UserSession | null>();
   const [isPending, setPending] = useState(false);
   const abortOperation = useRef<AbortRequest | null>(null);
@@ -57,16 +60,19 @@ export function useAuth() {
         return null;
       },
       onSuccess: ({ data, signal }) => {
-        navigateTo({
-          path: '/',
+        const options: PageNavigationOptions = {
           replace: true,
-          onNavigate: () => {
-            if (!signal.aborted) {
-              accept(data);
-              setPending(false);
+          beforeNavigate: () => {
+            if (signal.aborted) {
+              return false;
             }
+            accept(data);
+            setPending(false);
+
+            return true;
           },
-        });
+        };
+        navigate('/', options);
       },
       onError: (error) => {
         onError(error);

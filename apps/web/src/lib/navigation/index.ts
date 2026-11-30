@@ -1,3 +1,3 @@
-export { navigateTo } from './adapters/navigateTo';
+export { transitionNavigation } from './adapters/transitionNavigation';
 export { getPathname } from './core/getPathname';
-export { subscribeToNavigation } from './core/subscribeToNavigation';
+export type { PageNavigationOptions } from './types';

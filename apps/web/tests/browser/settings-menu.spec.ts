@@ -1,8 +1,13 @@
 import { expect, test } from '@playwright/test';
 
 
+function nextControlKey(browserName: string) {
+  // macOS WebKit uses Option+Tab to include buttons in keyboard navigation.
+  return browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
+}
+
 for (const width of [320, 1280]) {
-  test('меню шапки для гостя и пользователя, ширина ' + width, async ({ page }) => {
+  test('меню шапки для гостя и пользователя, ширина ' + width, async ({ page, browserName }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.addInitScript(() => localStorage.setItem('tv-shows-explorer.language', 'ru'));
     await page.goto('/');
@@ -16,7 +21,7 @@ for (const width of [320, 1280]) {
     await expect(panel.getByText('Русский', { exact: true })).toBeVisible();
     await expect(panel.getByText('Системная', { exact: true })).toBeVisible();
     await expect(panel.getByRole('switch', { name: 'Сетка афиш' })).not.toBeChecked();
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(nextControlKey(browserName));
     await page.keyboard.press('Escape');
     await expect(panel).toBeHidden();
     await expect(menu).toBeFocused();
@@ -64,7 +69,7 @@ for (const width of [320, 1280]) {
 }
 
 for (const colorScheme of ['light', 'dark'] as const) {
-  test('подсветка и подсказки кнопок шапки, тема ' + colorScheme, async ({ page }) => {
+  test('подсветка и подсказки кнопок шапки, тема ' + colorScheme, async ({ page, browserName }) => {
     await page.emulateMedia({ colorScheme });
     await page.goto('/');
     const themeName = 'System theme. Use dark theme';
@@ -92,7 +97,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await page.mouse.move(0, 0);
     await expect(language).toHaveCSS('background-color', background);
     await more.focus();
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(nextControlKey(browserName));
     await expect(language).toBeFocused();
     await expect(language).toHaveCSS('outline-style', 'solid');
     await language.press('Enter');

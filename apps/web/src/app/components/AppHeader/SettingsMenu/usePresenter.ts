@@ -2,7 +2,6 @@ import { useEffect, useId, useRef, useState } from 'react';
 import type { FocusEvent, KeyboardEvent } from 'react';
 
 import { useTranslation } from '@/lib/localization';
-import { subscribeToNavigation } from '@/lib/navigation';
 import type { SettingsMenuProps } from './types';
 
 
@@ -27,11 +26,11 @@ export function usePresenter({ account }: SettingsMenuProps) {
     const close = () => setOpen(false);
 
     document.addEventListener('pointerdown', dismissOutside);
-    const unsubscribe = subscribeToNavigation(close);
+    window.addEventListener('blur', close);
 
     return () => {
       document.removeEventListener('pointerdown', dismissOutside);
-      unsubscribe();
+      window.removeEventListener('blur', close);
     };
   }, [isOpen]);
 
@@ -44,7 +43,8 @@ export function usePresenter({ account }: SettingsMenuProps) {
   }
 
   function onBlur(event: FocusEvent<HTMLDivElement>) {
-    if (!event.currentTarget.contains(event.relatedTarget)) {
+    // WebKit can clear focus when clicking another menu button. Outside clicks use pointerdown.
+    if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
       setOpen(false);
     }
   }

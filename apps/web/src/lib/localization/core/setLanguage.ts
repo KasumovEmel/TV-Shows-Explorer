@@ -1,9 +1,12 @@
 import i18next from 'i18next';
 
-import type { Language } from '../types';
+import type { SetLanguageOptions } from '../types';
 
 
-export async function setLanguage(language: Language) {
+export async function setLanguage({
+  language,
+  transition = (update) => update(),
+}: SetLanguageOptions) {
   if (language === 'ru' && !i18next.hasResourceBundle('ru', 'translation')) {
     try {
       const { default: ru } = await import(/* webpackChunkName: "locale-ru" */ '../locales/ru');
@@ -12,8 +15,10 @@ export async function setLanguage(language: Language) {
       return false;
     }
   }
-  await i18next.changeLanguage(language);
-  document.documentElement.lang = language;
+  await transition(async () => {
+    await i18next.changeLanguage(language);
+    document.documentElement.lang = language;
+  });
 
   return true;
 }

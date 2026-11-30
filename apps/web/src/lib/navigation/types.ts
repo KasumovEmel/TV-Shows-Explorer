@@ -1,7 +1,6 @@
-export type OnLocationChange = () => void;
+import type { NavigateOptions } from 'wouter';
 
-export interface Navigation {
-  path: string;
-  replace?: boolean;
-  onNavigate?: () => void;
+
+export interface PageNavigationOptions extends NavigateOptions {
+  beforeNavigate?: () => boolean;
 }

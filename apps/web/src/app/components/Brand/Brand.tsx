@@ -4,12 +4,12 @@ import type { BrandProps } from './types';
 import styles from './styles.module.css';
 
 
-export function Brand({ onClick, isCompactOnMobile }: BrandProps) {
+export function Brand({ href = '/', onClick, isCompactOnMobile }: BrandProps) {
   const { name } = usePresenter();
 
   return (
     <a
-      href="/"
+      href={href}
       onClick={onClick}
       className={styles.brand}
       data-compact={isCompactOnMobile || undefined}

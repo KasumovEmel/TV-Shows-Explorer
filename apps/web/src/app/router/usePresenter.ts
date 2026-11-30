@@ -1,16 +1,17 @@
-import { useEffect, useSyncExternalStore } from 'react';
+import { useEffect } from 'react';
+
+import { useLocation } from 'wouter';
 
 import { getScreen } from './logic/helpers/getScreen';
 import { usePageHeading } from './logic/hooks/usePageHeading';
 import { useAuth } from '@/app/logic/auth';
 import { useCardLayoutSettings } from '@/app/logic/cardLayout';
 import { useFavoriteChanges, useFavoriteList } from '@/app/logic/favorites';
-import { getPathname, navigateTo, subscribeToNavigation } from '@/lib/navigation';
 
 
 export function usePresenter() {
   const cardLayout = useCardLayoutSettings();
-  const path = useSyncExternalStore(subscribeToNavigation, getPathname);
+  const [path, navigate] = useLocation();
   const { session, isPending, login, logout, onFavoriteError } = useAuth();
   const access = { signal: session?.signal, onError: onFavoriteError };
   const { commit, ...list } = useFavoriteList(access);
@@ -21,11 +22,11 @@ export function usePresenter() {
 
   useEffect(() => {
     if (path === '/favorites' && session === null) {
-      navigateTo({ path: '/login', replace: true });
+      navigate('/login', { replace: true });
     } else if (path === '/login' && session) {
-      navigateTo({ path: '/', replace: true });
+      navigate('/', { replace: true });
     }
-  }, [path, session]);
+  }, [navigate, path, session]);
 
   return {
     cardLayout,

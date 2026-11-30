@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { changeLanguage } from './logic/tasks/changeLanguage';
 import { useNotify } from '@/app/notifications';
 import { languageNames, rememberLanguage, setLanguage, useTranslation } from '@/lib/localization';
+import { runBlurTransition } from '@/lib/motion';
 
 
 export function usePresenter() {
@@ -18,9 +19,12 @@ export function usePresenter() {
     }
     setIsPending(true);
     try {
-      if (
-        !(await changeLanguage({ language: next, apply: setLanguage, remember: rememberLanguage }))
-      ) {
+      const isApplied = await changeLanguage({
+        language: next,
+        apply: (language) => setLanguage({ language, transition: runBlurTransition }),
+        remember: rememberLanguage,
+      });
+      if (!isApplied) {
         notify({ kind: 'error', messageKey: 'language.loadError' });
       }
     } catch {
