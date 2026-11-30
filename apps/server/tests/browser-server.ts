@@ -1,4 +1,7 @@
 import { serve } from '@hono/node-server';
+import { serveStatic } from '@hono/node-server/serve-static';
+import { Hono } from 'hono';
+import { fileURLToPath } from 'node:url';
 
 import shows from '../../web/tests/browser/night-shows.json' with { type: 'json' };
 import { createApp } from '../src/app';
@@ -28,8 +31,24 @@ const catalog = new ShowCatalog({
     },
   }),
 });
-serve({
-  fetch: createApp({ catalog, favorites: new FavoritesStore() }).fetch,
-  hostname: '127.0.0.1',
-  port: 4818,
+const api = createApp({
+  catalog,
+  favorites: new FavoritesStore(),
+  flagAdmin: { username: process.env.FLAG_ADMIN_USER, password: process.env.FLAG_ADMIN_PASSWORD },
 });
+const site = new Hono();
+
+site.use('/api/*', async (c) => await api.fetch(c.req.raw));
+
+site.use(
+  '*',
+  serveStatic({
+    root: fileURLToPath(new URL('../../web/.rsbuild/browser-tests/', import.meta.url)),
+    rewriteRequestPath: (path) => (['/login', '/favorites'].includes(path) ? '/index.html' : path),
+  }),
+);
+
+serve(
+  { fetch: site.fetch, hostname: '127.0.0.1', port: Number(process.env.BROWSER_API_PORT ?? 4818) },
+  (address) => process.send?.(address.port),
+);

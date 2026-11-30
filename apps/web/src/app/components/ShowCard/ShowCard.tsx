@@ -9,6 +9,7 @@ import styles from './styles.module.css';
 export function ShowCard(props: ShowCardProps) {
   const {
     title,
+    coverText,
     year,
     rating,
     ratingLabel,
@@ -22,6 +23,8 @@ export function ShowCard(props: ShowCardProps) {
 
   return (
     <ShowCardLayout
+      coverText={coverText}
+      posterUrl={poster}
       poster={
         poster ? (
           <img alt="" src={poster} onError={onError} />

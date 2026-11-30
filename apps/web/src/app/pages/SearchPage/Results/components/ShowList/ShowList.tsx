@@ -3,6 +3,7 @@ import { CountSkeleton } from './components/CountSkeleton';
 import { ListBoundary } from './components/ListBoundary';
 import { PageNav } from './components/PageNav';
 import { usePresenter } from './usePresenter';
+import { ShowCardList } from '@components/ShowCardList';
 import type { ShowListProps } from './types';
 
 import styles from './styles.module.css';
@@ -47,9 +48,15 @@ export function ShowList(props: ShowListProps) {
       ) : (
         <div ref={list}>
           {groups.map(({ page, cards, id, label }) => (
-            <ul key={page} id={id} tabIndex={-1} aria-label={label} className={styles.list}>
+            <ShowCardList
+              key={page}
+              id={id}
+              tabIndex={-1}
+              aria-label={label}
+              className={styles.list}
+            >
               {cards.map(props.renderCard)}
-            </ul>
+            </ShowCardList>
           ))}
         </div>
       )}

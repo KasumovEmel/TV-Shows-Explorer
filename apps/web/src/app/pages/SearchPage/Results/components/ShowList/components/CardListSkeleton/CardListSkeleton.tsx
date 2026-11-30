@@ -1,5 +1,6 @@
 import { usePresenter } from './usePresenter';
 import { ShowCardLayout } from '@components/ShowCardLayout';
+import { ShowCardList } from '@components/ShowCardList';
 import type { CardListSkeletonProps } from './types';
 
 import styles from './styles.module.css';
@@ -11,7 +12,7 @@ export function CardListSkeleton({ listClassName }: CardListSkeletonProps) {
   return (
     <div role="status">
       <span className={styles.srOnly}>{message}</span>
-      <ul className={listClassName} aria-hidden="true">
+      <ShowCardList className={listClassName} aria-hidden="true">
         {Array.from({ length: skeletonCount }, (_, i) => (
           <ShowCardLayout
             key={i}
@@ -32,7 +33,7 @@ export function CardListSkeleton({ listClassName }: CardListSkeletonProps) {
             genres={<span className={styles.genres} />}
           />
         ))}
-      </ul>
+      </ShowCardList>
     </div>
   );
 }

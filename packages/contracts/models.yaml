@@ -1,3 +1,6 @@
+FeatureFlagConfig:
+  type: object
+  additionalProperties: { type: boolean }
 Show:
   type: object
   required: [id, originalTitle, genres]

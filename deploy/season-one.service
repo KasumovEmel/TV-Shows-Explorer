@@ -9,6 +9,7 @@ WorkingDirectory=/srv/season-one/current
 Environment=NODE_ENV=production
 Environment=PORT=3001
 EnvironmentFile=/srv/season-one/current/release.env
+EnvironmentFile=-/etc/season-one/feature-flags.env
 ExecStart=/opt/season-one/node/bin/node /srv/season-one/current/server.mjs
 Restart=on-failure
 RestartSec=2

@@ -11,6 +11,8 @@ import type {
   ListFavorites200,
   Login200,
   LoginBody,
+  MergeFeatureFlags200,
+  MergeFeatureFlagsBody,
   RemoveFavorite200,
   SearchShows200,
   SearchShowsParams
@@ -22,7 +24,27 @@ import { request } from '@/lib/http';
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 
-  export const searchShows = (
+  export const mergeFeatureFlags = (
+    mergeFeatureFlagsBody: MergeFeatureFlagsBody,
+ options?: SecondParameter<typeof request<MergeFeatureFlags200>>,) => {
+      return request<MergeFeatureFlags200>(
+      {url: `/api/feature-flags`, method: 'PATCH',
+      headers: {'Content-Type': 'application/json', },
+      data: mergeFeatureFlagsBody
+    },
+      options);
+    }
+
+export const streamFeatureFlags = (
+
+ options?: SecondParameter<typeof request<string>>,) => {
+      return request<string>(
+      {url: `/api/feature-flags/events`, method: 'GET'
+    },
+      options);
+    }
+
+export const searchShows = (
     params: SearchShowsParams,
  options?: SecondParameter<typeof request<SearchShows200>>,) => {
       return request<SearchShows200>(
@@ -106,6 +128,8 @@ export const health = (
       options);
     }
 
+export type MergeFeatureFlagsResult = NonNullable<Awaited<ReturnType<typeof mergeFeatureFlags>>>
+export type StreamFeatureFlagsResult = NonNullable<Awaited<ReturnType<typeof streamFeatureFlags>>>
 export type SearchShowsResult = NonNullable<Awaited<ReturnType<typeof searchShows>>>
 export type LoginResult = NonNullable<Awaited<ReturnType<typeof login>>>
 export type GetSessionResult = NonNullable<Awaited<ReturnType<typeof getSession>>>

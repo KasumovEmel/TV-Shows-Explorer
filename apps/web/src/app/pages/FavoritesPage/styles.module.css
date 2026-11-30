@@ -1,3 +1,6 @@
+.page:has([data-layout='poster']) {
+  container: show-cards / inline-size;
+}
 .header {
   background: var(--masthead);
   color: var(--masthead-text);

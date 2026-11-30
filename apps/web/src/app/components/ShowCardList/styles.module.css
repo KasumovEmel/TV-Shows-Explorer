@@ -1,0 +1,21 @@
+.wall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wall + .wall {
+  margin-top: 16px;
+}
+@container show-cards (width < 640px) {
+  .wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container show-cards (width < 500px) {
+  .wall {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -11,6 +11,7 @@ const catalog = new ShowCatalog({ storage: cache });
 const app = createApp({
   catalog,
   favorites: store,
+  flagAdmin: { username: process.env.FLAG_ADMIN_USER, password: process.env.FLAG_ADMIN_PASSWORD },
   isCookieSecure: process.env.NODE_ENV === 'production',
 });
 const timer = setInterval(() => {
@@ -27,6 +28,9 @@ const server = serve({
 function close() {
   clearInterval(timer);
   server.close();
+  if ('closeAllConnections' in server) {
+    server.closeAllConnections();
+  }
 }
 
 process.once('SIGTERM', close);

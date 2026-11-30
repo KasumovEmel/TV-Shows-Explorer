@@ -1,0 +1,27 @@
+.track {
+  display: flex;
+  align-items: center;
+  flex: none;
+  width: 32px;
+  height: 18px;
+  margin-inline-start: auto;
+  padding: 2px;
+  border: 1px solid var(--muted);
+  border-radius: 12px;
+  color: var(--muted);
+}
+
+.track::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+[aria-checked='true'] > .track {
+  justify-content: flex-end;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--current-page-text);
+}

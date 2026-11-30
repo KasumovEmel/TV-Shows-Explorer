@@ -1,0 +1,20 @@
+patch:
+  operationId: mergeFeatureFlags
+  security: [{ flagAdmin: [] }]
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema: { $ref: '../models.yaml#/FeatureFlagConfig' }
+        example: { isShowCardV2Enabled: true }
+  responses:
+    '200':
+      description: Full configuration after applying the supplied flags.
+      content:
+        application/json:
+          schema: { $ref: '../models.yaml#/FeatureFlagConfig' }
+    '400': { $ref: '../errors.yaml#/E400' }
+    '401': { $ref: '../errors.yaml#/E401' }
+    '403': { description: Cross-origin request refused. }
+    '415': { description: Expected a JSON request body. }
+    '503': { description: Flag administration is disabled. }

@@ -1,0 +1,19 @@
+import { useCardLayout } from '@/app/logic/cardLayout';
+
+import art from './posterArt.module.css';
+import posters from './posters.module.css';
+import classic from './styles.module.css';
+import tiles from './tiles.module.css';
+
+
+export function usePresenter() {
+  const { isPoster } = useCardLayout();
+  const layout = isPoster ? posters : classic;
+
+  return {
+    layout,
+    isPoster,
+    tile: isPoster ? posters.tile : tiles.tile,
+    frame: isPoster ? art.poster : tiles.poster + ' ' + classic.poster,
+  };
+}

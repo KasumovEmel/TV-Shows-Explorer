@@ -6,6 +6,8 @@ const input = {
   parserOptions: {
     externalRefs: {
       allow: [
+        './paths/feature-flag.yaml',
+        './paths/feature-flag-events.yaml',
         './paths/login.yaml',
         './paths/session.yaml',
         './paths/logout.yaml',

@@ -4,7 +4,7 @@ import { initReactI18next } from 'react-i18next';
 import { languageNames, languageStorageKey } from '../constants';
 import { getPreferredLanguage } from '../core/getPreferredLanguage';
 import { setLanguage } from '../core/setLanguage';
-import en from '../locales/en.json';
+import en from '../locales/en';
 import { readStoredValue } from '@/lib/storage';
 
 

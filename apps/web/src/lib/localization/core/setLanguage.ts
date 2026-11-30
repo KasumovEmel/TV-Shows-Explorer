@@ -6,9 +6,7 @@ import type { Language } from '../types';
 export async function setLanguage(language: Language) {
   if (language === 'ru' && !i18next.hasResourceBundle('ru', 'translation')) {
     try {
-      const { default: ru } = await import(
-        /* webpackChunkName: "locale-ru" */ '../locales/ru.json'
-      );
+      const { default: ru } = await import(/* webpackChunkName: "locale-ru" */ '../locales/ru');
       i18next.addResourceBundle('ru', 'translation', ru);
     } catch {
       return false;

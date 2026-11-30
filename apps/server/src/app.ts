@@ -3,11 +3,18 @@ import { HTTPException } from 'hono/http-exception';
 
 import { ApiFailure } from './errors';
 import { createFavoriteSessionMiddleware } from './favorites';
+import { createFlagAdminMiddleware, FeatureFlags } from './featureFlags';
 import routes from './generated/routes';
 import type { AppOptions, ServerEnv } from './types';
 
 
-export function createApp({ catalog, favorites, isCookieSecure = false }: AppOptions) {
+export function createApp({
+  catalog,
+  favorites,
+  featureFlags = new FeatureFlags(),
+  flagAdmin,
+  isCookieSecure = false,
+}: AppOptions) {
   const app = new Hono<ServerEnv>();
 
   // oxlint-disable-next-line project/object-parameters -- Hono передаёт контекст и next отдельно.
@@ -18,6 +25,7 @@ export function createApp({ catalog, favorites, isCookieSecure = false }: AppOpt
     c.set('isCookieSecure', isCookieSecure);
     c.set('catalog', catalog);
     c.set('favorites', favorites);
+    c.set('featureFlags', featureFlags);
     await next();
     if (c.res.status === 400) {
       c.res = c.json({ code: 'invalid_input', message: 'Invalid request parameters' }, 400);
@@ -25,6 +33,8 @@ export function createApp({ catalog, favorites, isCookieSecure = false }: AppOpt
   });
 
   const session = createFavoriteSessionMiddleware();
+
+  app.patch('/api/feature-flags', createFlagAdminMiddleware(flagAdmin));
 
   app.use('/api/auth/*', session);
 
@@ -43,6 +53,9 @@ export function createApp({ catalog, favorites, isCookieSecure = false }: AppOpt
       }
 
       return c.json({ code: err.code, message: err.message }, err.status);
+    }
+    if (err instanceof HTTPException) {
+      return err.getResponse();
     }
     console.error('API error', err);
 

@@ -1,3 +1,4 @@
+import { CardLayoutSelector } from './CardLayoutSelector';
 import { LanguageSelector } from './LanguageSelector';
 import { PageSwitcher } from './PageSwitcher';
 import { SettingsMenu } from './SettingsMenu';
@@ -42,6 +43,7 @@ export function AppHeader({
         <SettingsMenu account={account}>
           <LanguageSelector />
           <ThemeSelector />
+          <CardLayoutSelector />
         </SettingsMenu>
       </div>
     </header>

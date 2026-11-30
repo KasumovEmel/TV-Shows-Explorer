@@ -3,6 +3,10 @@ info:
   title: Season One API
   version: 1.0.0
 paths:
+  /api/feature-flags:
+    $ref: './paths/feature-flag.yaml'
+  /api/feature-flags/events:
+    $ref: './paths/feature-flag-events.yaml'
   /api/shows:
     $ref: './paths/shows.yaml'
   /api/auth/login:
@@ -21,12 +25,17 @@ paths:
     $ref: './paths/health.yaml'
 components:
   securitySchemes:
+    flagAdmin:
+      type: http
+      scheme: basic
     session:
       type: apiKey
       in: cookie
       name: season_one
       description: Email login session. Ends on logout, expiry after 30 days, or server restart.
   schemas:
+    FeatureFlagConfig:
+      $ref: './models.yaml#/FeatureFlagConfig'
     Show:
       $ref: './models.yaml#/Show'
     SearchPage:

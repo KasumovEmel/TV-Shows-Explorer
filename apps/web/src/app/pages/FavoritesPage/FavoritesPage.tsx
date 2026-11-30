@@ -3,6 +3,7 @@ import { AnimatedCount } from '@components/AnimatedCount';
 import { AppHeader } from '@components/AppHeader';
 import { Button } from '@components/Button';
 import { ShowCard } from '@components/ShowCard';
+import { ShowCardList } from '@components/ShowCardList';
 import type { FavoritesPageProps } from './types';
 
 import styles from './styles.module.css';
@@ -28,11 +29,11 @@ export function FavoritesPage(props: FavoritesPageProps) {
           )}
         </h1>
         {rows.length ? (
-          <ul data-empty-label={message}>
+          <ShowCardList data-empty-label={message}>
             {rows.map((show) => (
               <ShowCard key={show.id} show={show} isSaved onAction={remove(show)} />
             ))}
-          </ul>
+          </ShowCardList>
         ) : (
           <p role="status">{message}</p>
         )}

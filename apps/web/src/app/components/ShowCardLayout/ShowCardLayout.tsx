@@ -1,22 +1,31 @@
+import { usePresenter } from './usePresenter';
 import type { ShowCardLayoutProps } from './types';
 
-import styles from './styles.module.css';
-import tiles from './tiles.module.css';
+import art from './posterArt.module.css';
 
 
 export function ShowCardLayout({
   action,
   poster,
+  posterUrl,
+  coverText,
   title,
   year,
   rating,
   summary,
   genres,
 }: ShowCardLayoutProps) {
+  const { tile, frame, layout: styles, isPoster } = usePresenter();
+
   return (
-    <li className={tiles.tile}>
-      <div aria-hidden="true" className={`${tiles.poster} ${styles.poster}`}>
-        {poster}
+    <li className={tile}>
+      <div aria-hidden="true" className={frame}>
+        {isPoster && posterUrl && <img alt="" className={art.backdrop} src={posterUrl} />}
+        {isPoster && coverText && !posterUrl ? (
+          <span className={art.cover}>{coverText}</span>
+        ) : (
+          poster
+        )}
       </div>
       <div className={styles.intro}>
         <h3>{title}</h3>

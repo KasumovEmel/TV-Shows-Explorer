@@ -6,6 +6,14 @@
  */
 import * as zod from 'zod';
 
+export const MergeFeatureFlagsBody = zod.record(zod.string(), zod.boolean())
+
+export const MergeFeatureFlagsResponse = zod.record(zod.string(), zod.boolean())
+
+
+export const StreamFeatureFlagsResponse = zod.unknown()
+
+
 export const searchShowsQueryQRegExp = new RegExp('\\S');
 export const searchShowsQueryPageDefault = 1;
 

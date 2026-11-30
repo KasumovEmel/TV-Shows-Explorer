@@ -1,0 +1,8 @@
+get:
+  operationId: streamFeatureFlags
+  responses:
+    '200':
+      description: Each message carries the current JSON map of flag names to boolean values, starting with a full snapshot.
+      content:
+        text/event-stream:
+          schema: { type: string }

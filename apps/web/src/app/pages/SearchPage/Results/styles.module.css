@@ -1,3 +1,6 @@
+.results:has([data-layout='poster']) {
+  container: show-cards / inline-size;
+}
 .results {
   width: var(--page-width);
   margin: auto;

@@ -9,6 +9,8 @@ import {
 } from 'hono';
 
 
+import { mergeFeatureFlagsHandlers } from './handlers/mergeFeatureFlags';
+import { streamFeatureFlagsHandlers } from './handlers/streamFeatureFlags';
 import { searchShowsHandlers } from './handlers/searchShows';
 import { loginHandlers } from './handlers/login';
 import { getSessionHandlers } from './handlers/getSession';
@@ -20,6 +22,12 @@ import { removeFavoriteHandlers } from './handlers/removeFavorite';
 import { healthHandlers } from './handlers/health';
 
 const app = new Hono()
+
+  .patch('/api/feature-flags', ...mergeFeatureFlagsHandlers)
+
+
+  .get('/api/feature-flags/events', ...streamFeatureFlagsHandlers)
+
 
   .get('/api/shows', ...searchShowsHandlers)
 

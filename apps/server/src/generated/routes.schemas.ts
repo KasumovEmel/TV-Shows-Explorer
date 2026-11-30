@@ -4,6 +4,8 @@
  * Season One API
  * OpenAPI spec version: 1.0.0
  */
+export interface FeatureFlagConfig {[key: string]: boolean}
+
 export interface Show {
   /** @pattern ^[1-9][0-9]*$ */
   id: string;
@@ -67,6 +69,20 @@ export interface ApiError {
   code: string;
   message: string;
 }
+
+export type MergeFeatureFlagsBody = {[key: string]: boolean};
+
+export type MergeFeatureFlags200 = {[key: string]: boolean};
+
+export type MergeFeatureFlags400 = {
+  code: string;
+  message: string;
+};
+
+export type MergeFeatureFlags401 = {
+  code: string;
+  message: string;
+};
 
 export type SearchShowsParams = {
   /** @pattern \S */

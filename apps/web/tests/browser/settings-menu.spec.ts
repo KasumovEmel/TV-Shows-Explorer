@@ -15,6 +15,7 @@ for (const width of [320, 1280]) {
     await expect(panel.getByRole('button')).toHaveCount(2);
     await expect(panel.getByText('Русский', { exact: true })).toBeVisible();
     await expect(panel.getByText('Системная', { exact: true })).toBeVisible();
+    await expect(panel.getByRole('switch', { name: 'Сетка афиш' })).not.toBeChecked();
     await page.keyboard.press('Tab');
     await page.keyboard.press('Escape');
     await expect(panel).toBeHidden();

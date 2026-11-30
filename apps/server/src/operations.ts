@@ -9,4 +9,5 @@ export {
   logout,
   removeFavorite,
 } from './favorites';
+export { mergeFeatureFlags, streamFeatureFlags } from './featureFlags';
 export { health } from './health';

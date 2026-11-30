@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import type { MouseEvent } from 'react';
 
+import { getCoverText } from './logic/helpers/getCoverText';
 import { useTranslation } from '@/lib/localization';
 import type { ShowCardProps } from './types';
 
@@ -43,6 +44,7 @@ export function usePresenter({ show, isSaved, isLoading, isFailed, onAction }: S
       onClick: ({ currentTarget }: MouseEvent<HTMLButtonElement>) => void activate(currentTarget),
     },
     title,
+    coverText: getCoverText(title),
     year: show.year ? t('catalog.premiereYear', { year: show.year }) : t('catalog.noYear'),
     rating,
     ratingLabel: show.rating == null ? t('catalog.noRating') : t('catalog.rating', { rating }),

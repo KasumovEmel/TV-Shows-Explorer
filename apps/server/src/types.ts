@@ -2,10 +2,12 @@ import type { ContentfulStatusCode } from 'hono/utils/http-status';
 
 import type { ShowCatalog } from './catalog';
 import type { FavoritesStore } from './favorites';
+import type { FeatureFlags, FlagCredentials } from './featureFlags';
 
 
 export interface ServerEnv {
   Variables: {
+    featureFlags: FeatureFlags;
     catalog: ShowCatalog;
     favorites: FavoritesStore;
     token: string;
@@ -16,6 +18,8 @@ export interface ServerEnv {
 export type Clock = () => number;
 
 export interface AppOptions {
+  featureFlags?: FeatureFlags;
+  flagAdmin?: FlagCredentials;
   catalog: ShowCatalog;
   favorites: FavoritesStore;
   isCookieSecure?: boolean;
