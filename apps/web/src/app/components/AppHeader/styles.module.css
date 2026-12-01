@@ -8,6 +8,11 @@
   padding: 30px 0 19px;
   border-bottom: 1px solid var(--line);
 }
+.toolbar:has(.email) {
+  --inset: max(var(--gutter), (100vw - var(--content)) / 2);
+  width: min(100vw - 2 * var(--inset), 100% - var(--inset));
+  margin-inline: var(--inset) auto;
+}
 .controls {
   display: flex;
   align-items: center;
