@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 
 import { useTranslation } from '@/lib/localization';
+import type { PageLayoutProps } from './types';
 
 
 const titles = {
@@ -9,7 +10,7 @@ const titles = {
   favorites: 'favorites.title',
 } as const;
 
-export function usePageHeading(screen: keyof typeof titles | null) {
+export function usePresenter(screen: PageLayoutProps['screen']) {
   const { t } = useTranslation();
   const previous = useRef(screen);
 

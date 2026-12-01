@@ -9,10 +9,10 @@ import ru from './src/lib/localization/locales/ru';
 export default defineConfig({
   plugins: [pluginReact()],
   html: {
-    template: './index.html',
+    template: './html/index.html',
     templateParameters: {
-      startupScript: readFileSync(
-        new URL('./src/startup/monitorStartup.js', import.meta.url),
+      startupScreenScript: readFileSync(
+        new URL('./html/startupScreen.js', import.meta.url),
         'utf8',
       ),
       en,

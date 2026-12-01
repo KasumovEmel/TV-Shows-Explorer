@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
+
+import { useRoute } from 'wouter';
 
 import { countFavorites } from '../tasks/countFavorites';
 import { listFavorites } from '../tasks/listFavorites';
 import { runAbortableRequest } from '@/lib/abortableRequest';
-import { getPathname } from '@/lib/navigation';
 import type {
   FavoriteAccess,
   FavoriteSnapshot,
@@ -13,6 +14,8 @@ import type { AbortRequest } from '@/lib/abortableRequest';
 
 
 export function useFavoriteList({ signal, onError }: FavoriteAccess) {
+  const [isFavoritesPage] = useRoute('/favorites');
+  const needsInitialCount = useEffectEvent(() => !isFavoritesPage);
   const [snapshot, setSnapshot] = useState<FavoriteSnapshot>();
   const [isLoading, setIsLoading] = useState(false);
   const [isFailed, setIsFailed] = useState(false);
@@ -54,7 +57,7 @@ export function useFavoriteList({ signal, onError }: FavoriteAccess) {
   }, [signal]);
 
   useEffect(() => {
-    if (signal && getPathname() !== '/favorites') {
+    if (signal && needsInitialCount()) {
       return runAbortableRequest({
         parentSignal: signal,
         run: countFavorites,

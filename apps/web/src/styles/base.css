@@ -26,6 +26,7 @@
   --radius: 12px;
   --focus: 2px solid var(--focus-ring);
   --focus-offset: 2px;
+  scrollbar-gutter: stable;
   font: 400 100% / 1.45 var(--font-ui);
   background: var(--paper);
   color: var(--ink);

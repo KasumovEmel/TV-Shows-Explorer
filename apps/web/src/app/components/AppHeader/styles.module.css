@@ -23,6 +23,13 @@
   font-size: 0.875rem;
   font-weight: 500;
 }
+.email a,
+.email chrome_annotation {
+  color: inherit;
+  text-decoration: none;
+  /* iOS browsers can draw the email underline with an inline border. */
+  border-bottom: 0 !important;
+}
 .login {
   display: inline-flex;
   align-items: center;

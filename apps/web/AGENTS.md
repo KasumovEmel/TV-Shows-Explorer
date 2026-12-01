@@ -8,7 +8,7 @@
 | События, эффекты и состояние интерфейса | `Name/usePresenter.ts` и хуки в `logic/hooks/`                     | [Presenter](../../.agents/rules/sa/sa-presenter.md)      |
 | Пользовательский сценарий               | Обычная функция в `logic/tasks/` владельца                         | [Interactor / Tasks](../../.agents/rules/sa/sa-tasks.md) |
 | Предметные и общие клиентские данные    | Типы и при необходимости Store у владельца                         | [Entity / Store](../../.agents/rules/sa/sa-store.md)     |
-| Выбор экрана                            | `router/Router.tsx` и `router/usePresenter.ts`                     | [Router](../../.agents/rules/sa/sa-router.md)            |
+| Выбор экрана                            | Маршруты Wouter в `pages/Pages.tsx`                                | [Router](../../.agents/rules/sa/sa-router.md)            |
 | Новые файлы и публичные экспорты        | Папка компонента или общего владельца                              | [Структура](../../.agents/rules/sa/sa-structure.md)      |
 | Интеграция с платформой, API или SDK    | `src/lib/<возможность>/`                                           | [Модули lib](../../.agents/rules/sa/sa-lib.md)           |
 | Имена Task и булевых переменных         | Глагол в camelCase, флаги с префиксом `is`                         | [Именование](../../.agents/rules/sa/sa-naming.md)        |

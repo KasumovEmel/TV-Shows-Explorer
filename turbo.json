@@ -27,6 +27,7 @@
         "apps/*/src/**/*.{ts,tsx,json}",
         "apps/*/tests/**/*.{ts,tsx,json}",
         "apps/*/*.{ts,json}",
+        "apps/web/html/*.js",
         "tests/*.mjs",
         "scripts/**/*.mjs",
         "orval.config.ts",
@@ -75,7 +76,7 @@
       "inputs": [
         "src/**",
         "public/**",
-        "index.html",
+        "html/**",
         "rsbuild.config.ts",
         "tsconfig.json",
         "$TURBO_ROOT$/docs/design/fonts/**",
@@ -87,7 +88,7 @@
       "inputs": [
         "src/**",
         "public/**",
-        "index.html",
+        "html/**",
         "rsbuild.config.ts",
         "tsconfig.json",
         "$TURBO_ROOT$/docs/design/fonts/**",
