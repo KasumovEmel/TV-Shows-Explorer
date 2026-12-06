@@ -4,6 +4,11 @@
 - View задаёт удобные ей поля и обработчики. Presenter их предоставляет. Presenter может прямо импортировать Task. Потребитель Task задаёт нужные ему вход и результат.
 - Общему дочернему UI передавай данные вниз через props, события возвращай через callbacks. Если двум соседним веткам нужна одна функция, подними её к общему владельцу.
 - Presenter или Task получает результат интеграции через публичный вход `lib/<возможность>`. Внутри модуля направление импортов — `adapters → core`. Например, адаптер адресной формы знает о геокодере, а ядро геокодирования работает с координатами независимо от формы. [Модули lib](sa-lib.md)
+- Выделение утилиты сохраняет границы импортов. Например, хук импортирует `../utils/animateFavoriteRemoval`, а утилита получает `update` аргументом. Внешним потребителям Task доступен сценарий через его прежний вход. Его приватные шаги используют относительные импорты внутри папки Task. [Размещение Utils](sa-utils.md#как-выбрать-владельца)
+
+Проверяй зависимости файла, из которого импортируешь утилиту. В примере лекции числовой форматтер `withCommas` лежит рядом с `extractDOBLicense`. Второй использует `LicenseType.DOB`, поэтому общий файл зависит от модуля лицензий. Автор показывает, как цепочка может замкнуться: `utils.ts → Licenses.ts → OneMoreFile.ts → utils.ts`. При выполнении такого модуля значение иногда читается до инициализации. У форматтера может быть собственный файл без зависимостей лицензирования. [Схема цикла, 13:13](https://www.youtube.com/watch?v=9hAvHKrpwyc&t=793s)
+
+![Схема автора. Из utils.ts стрелка ведёт в Licenses.ts, оттуда в OneMoreFile.ts и обратно в utils.ts.](../../../docs/architecture/sa-utils-import-cycle.png)
 
 ## Как выбрать путь импорта
 
@@ -15,6 +20,8 @@
 | Дочерний компонент или модуль из его владельца | Относительный путь к папке с публичным `index.ts`. Например, из `SearchPage/` — `./Results` или `./SearchIntro`.        |
 | Общий модуль из другой ветки                   | Путь от корня исходников или настроенный алиас к публичному входу. Например, `@components/ShowCard` или `@/lib/motion`. |
 
+На сервере внешняя ветка также обращается к публичному входу модуля, но путь к нему относительный. [Архитектура сервера](../server-architecture.md)
+
 При переносе ветки поправь импорты у внешних потребителей. Если приходится править её внутренний импорт, проверь, не ссылается ли он на прежнее положение самой ветки. Например, в `SearchPage/usePresenter.ts` импортируй `selectGenre` из `./logic/tasks/selectGenre`.
 
 Алиас даёт короткий путь, но не открывает приватные файлы. Если другой экран хочет импортировать `@components/ShowCard/usePresenter`, сначала определи, какую операцию или данные стоит сделать общими.
@@ -23,15 +30,21 @@
 
 До реализации запиши вызов со стороны потребителя. Например, поиску нужны `items` и `genres` для переданных критериев. При изменении общего контракта найди его потребителей и проверь их ожидания, включая обработку сбоя.
 
-В [useSearchPage](../../../apps/web/src/app/pages/SearchPage/Results/logic/hooks/useSearchPage.ts) хук связывает Task с HTTP-операцией. Тест может подставить функцию с тем же контрактом.
+Проследи импорты от [точки входа клиента](../../../apps/web/src/index.tsx) через App, Pages и экран поиска до [Results](../../../apps/web/src/app/pages/SearchPage/Results/Results.tsx). View запрашивает у Presenter флаг `isLoadError` и обработчик `retry`. Presenter получает факты о запросе и функцию повтора из [useSearchPage](../../../apps/web/src/app/pages/SearchPage/Results/logic/hooks/useSearchPage.ts). При щелчке кнопка вызывает переданный `retry`. Для этого хуку достаточно вернуть функцию.
 
 ```ts
-// В logic/hooks/useSearchPage.ts
-import { loadSearchPage } from '../tasks/loadSearchPage';
-import { searchShows } from '@/api/generated/catalog';
-
-// В Presenter или его хуке, когда criteria и signal уже известны.
-const { items, genres } = await loadSearchPage({ criteria, signal, requestPage: searchShows });
+// Внутри эффекта useSearchPage, когда request уже определён.
+return runAbortableRequest({
+  parentSignal: request.signal,
+  run: (signal) => loadSearchPage({ criteria: request.criteria, signal }),
+  onSuccess: ({ data }) => setResponse({ request, data }),
+  onError: (error) => {
+    setResponse({ request, error });
+    onError(error);
+  },
+}).abort;
 ```
 
-Смена транспорта относится к реализации загрузки. Перенос запуска с открытия экрана на кнопку относится к Presenter.
+Хук импортирует [loadSearchPage](../../../apps/web/src/app/pages/SearchPage/Results/logic/tasks/loadSearchPage.ts). Сама Task импортирует `searchShows` и использует её по умолчанию. [Тест](../../../apps/web/tests/tasks.test.ts) передаёт другую `requestPage` и проверяет критерии, сигнал отмены и результат. В лекции Task возвращает пару `[error, videos]`. В проекте успешный Promise отдаёт страницу. При сбое актуального запроса хук получает ошибку через `onError`. [Контракт в лекции, 18:59](https://www.youtube.com/watch?v=oRynL6n_bcI&t=1139s)
+
+Смена транспорта при прежнем контракте относится к реализации загрузки, перенос момента запуска — к Presenter. Если меняешь вход, результат или способ сообщить об ошибке, проверь также подгрузку страниц: [useMorePages](../../../apps/web/src/app/pages/SearchPage/Results/components/ShowList/logic/hooks/useMorePages.ts) передаёт ту же Task как `loadPage` в этот сценарий. Возврат данных и вызов переданной функции во время выполнения сами по себе не образуют цикл импортов.

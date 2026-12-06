@@ -2,18 +2,19 @@
 
 Эти правила относятся к React-клиенту в `apps/web`. Для размещения кода и импортов действует [архитектура проекта](../../.agents/rules/architecture.md), для TypeScript, локализации, HTTP и проверок — [правила проекта](../../.agents/rules/project.md).
 
-| Что меняешь                             | Где это живёт                                                      | Правило                                                  |
-| --------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------- |
-| Разметка и доступность                  | `Name/Name.tsx`                                                    | [View](../../.agents/rules/sa/sa-view.md)                |
-| События, эффекты и состояние интерфейса | `Name/usePresenter.ts` и хуки в `logic/hooks/`                     | [Presenter](../../.agents/rules/sa/sa-presenter.md)      |
-| Пользовательский сценарий               | Обычная функция в `logic/tasks/` владельца                         | [Interactor / Tasks](../../.agents/rules/sa/sa-tasks.md) |
-| Предметные и общие клиентские данные    | Типы и при необходимости Store у владельца                         | [Entity / Store](../../.agents/rules/sa/sa-store.md)     |
-| Выбор экрана                            | Маршруты Wouter в `pages/Pages.tsx`                                | [Router](../../.agents/rules/sa/sa-router.md)            |
-| Новые файлы и публичные экспорты        | Папка компонента или общего владельца                              | [Структура](../../.agents/rules/sa/sa-structure.md)      |
-| Интеграция с платформой, API или SDK    | `src/lib/<возможность>/`                                           | [Модули lib](../../.agents/rules/sa/sa-lib.md)           |
-| Имена Task и булевых переменных         | Глагол в camelCase, флаги с префиксом `is`                         | [Именование](../../.agents/rules/sa/sa-naming.md)        |
-| Импорты и контракты                     | Внутри ветки — относительный путь, к общему модулю снаружи — алиас | [Зависимости](../../.agents/rules/sa/sa-dependencies.md) |
-| Стили                                   | `styles.module.css` рядом с View                                   | [CSS Modules](../../.agents/rules/sa/sa-css.md)          |
+| Что меняешь                                                     | Где это живёт                                                       | Правило                                                                           |
+| --------------------------------------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Разметка и доступность                                          | `Name/Name.tsx`                                                     | [View](../../.agents/rules/sa/sa-view.md)                                         |
+| Момент запуска эффекта, события и состояние UI                  | `Name/usePresenter.ts`, выделенные React-хуки в `logic/hooks/`      | [Presenter](../../.agents/rules/sa/sa-presenter.md)                               |
+| Пользовательский сценарий                                       | Обычная функция в `logic/tasks/` владельца                          | [Interactor / Tasks](../../.agents/rules/sa/sa-tasks.md)                          |
+| Предметные и общие клиентские данные                            | Типы и при необходимости Store у владельца                          | [Entity / Store](../../.agents/rules/sa/sa-store.md)                              |
+| Выбор экрана                                                    | Маршруты Wouter в `pages/Pages.tsx`                                 | [Router](../../.agents/rules/sa/sa-router.md)                                     |
+| Новые файлы и публичные экспорты                                | Папка компонента или общего владельца                               | [Структура](../../.agents/rules/sa/sa-structure.md)                               |
+| Вспомогательный шаг Presenter, Task или адаптера                | `logic/utils/` у Presenter, приватный шаг у своей Task или адаптера | [Выбор владельца Utils](../../.agents/rules/sa/sa-utils.md#как-выбрать-владельца) |
+| Самостоятельная интеграция или семейство операций одной области | `src/lib/<возможность>/` с публичным контрактом                     | [Модули lib](../../.agents/rules/sa/sa-lib.md)                                    |
+| Имена Task и булевых переменных                                 | Глагол в camelCase, флаги с префиксом `is`                          | [Именование](../../.agents/rules/sa/sa-naming.md)                                 |
+| Импорты и контракты                                             | Внутри ветки — относительный путь, к общему модулю снаружи — алиас  | [Зависимости](../../.agents/rules/sa/sa-dependencies.md)                          |
+| Стили                                                           | `styles.module.css` рядом с View                                    | [CSS Modules](../../.agents/rules/sa/sa-css.md)                                   |
 
 ## Вызов и контракт
 
