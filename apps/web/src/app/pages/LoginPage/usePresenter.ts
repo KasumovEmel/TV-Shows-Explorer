@@ -1,11 +1,13 @@
 import type { FormEvent } from 'react';
 
+import { useTrackFieldEdit } from '@/app/logic/analytics';
 import { useTranslation } from '@/lib/localization';
 import type { LoginPageProps } from './types';
 
 
 export function usePresenter({ login }: LoginPageProps) {
   const { t } = useTranslation();
+  const { recordEdit, resetEdit } = useTrackFieldEdit('email');
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -17,6 +19,8 @@ export function usePresenter({ login }: LoginPageProps) {
 
   return {
     submit,
+    recordEdit,
+    resetEdit,
     title: t('auth.title'),
     emailLabel: t('auth.email'),
     buttonLabel: t('auth.login'),

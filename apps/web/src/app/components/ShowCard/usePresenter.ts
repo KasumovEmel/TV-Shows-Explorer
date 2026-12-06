@@ -2,12 +2,14 @@ import { useRef, useState } from 'react';
 import type { MouseEvent } from 'react';
 
 import { getCoverText } from './logic/helpers/getCoverText';
+import { EVENTS, useTrackAnalytics } from '@/lib/analytics';
 import { useTranslation } from '@/lib/localization';
 import type { ShowCardProps } from './types';
 
 
 export function usePresenter({ show, isSaved, isLoading, isFailed, onAction }: ShowCardProps) {
   const { t, language } = useTranslation();
+  const { track } = useTrackAnalytics();
   const [broken, setBroken] = useState<string>();
   const title = t('titles.' + show.id, { defaultValue: show.originalTitle });
   const rating = show.rating?.toLocaleString(language) ?? '-';
@@ -27,6 +29,11 @@ export function usePresenter({ show, isSaved, isLoading, isFailed, onAction }: S
     }
     isLocked.current = true;
     setIsPending(true);
+    const changeAction = isSaved ? 'remove' : 'add';
+    track({
+      event: EVENTS.favoriteClicked,
+      context: { showId: show.id, action: isFailed ? 'retry' : changeAction },
+    });
     try {
       await onAction(button);
     } finally {

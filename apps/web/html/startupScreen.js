@@ -1,3 +1,9 @@
+if (/^\/admin\/analytics\/?$/.test(location.pathname)) {
+  const base = document.createElement('base');
+  base.href = '/';
+  document.head.append(base);
+}
+
 try {
   const key = 'tv-shows-explorer.theme';
   const theme = localStorage.getItem(key);

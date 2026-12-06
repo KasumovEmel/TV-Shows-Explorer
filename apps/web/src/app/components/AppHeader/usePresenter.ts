@@ -1,11 +1,18 @@
 import { useLocation } from 'wouter';
 
+import { EVENTS, useTrackAnalytics } from '@/lib/analytics';
 import { useTranslation } from '@/lib/localization';
 
 
 export function usePresenter() {
   const { t } = useTranslation();
   const [path] = useLocation();
+  const { track } = useTrackAnalytics();
 
-  return { path, login: t('auth.login') };
+  return {
+    path,
+    login: t('auth.login'),
+    adminConsole: t('analytics.adminConsole'),
+    onHomeClick: () => track({ event: EVENTS.homeClicked, context: {} }),
+  };
 }

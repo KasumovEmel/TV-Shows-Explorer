@@ -7,7 +7,7 @@ import styles from './styles.module.css';
 
 
 export function LoginPage(props: LoginPageProps) {
-  const { submit, title, emailLabel, buttonLabel } = usePresenter(props);
+  const { submit, title, emailLabel, buttonLabel, recordEdit, resetEdit } = usePresenter(props);
 
   return (
     <>
@@ -20,7 +20,15 @@ export function LoginPage(props: LoginPageProps) {
         </h1>
         <form className={styles.form} onSubmit={submit}>
           <label htmlFor="login-email">{emailLabel}</label>
-          <input id="login-email" type="email" name="email" autoComplete="email" required />
+          <input
+            id="login-email"
+            type="email"
+            name="email"
+            autoComplete="email"
+            onChange={recordEdit}
+            onBlur={resetEdit}
+            required
+          />
           <Button type="submit" disabled={props.account.isPending}>
             {buttonLabel}
           </Button>

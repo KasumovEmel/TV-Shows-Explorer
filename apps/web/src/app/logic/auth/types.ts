@@ -9,4 +9,9 @@ export interface UserSession {
   signal: AbortSignal;
 }
 
+export interface SessionIdentity {
+  email: string | null;
+  analyticsScope: string | null | false;
+}
+
 export type SubmitEmail = (email: string) => void;

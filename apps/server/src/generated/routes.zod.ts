@@ -70,16 +70,404 @@ export const LoginBody = zod.object({
 })
 
 export const LoginResponse = zod.object({
-  "email": zod.email()
+  "email": zod.email(),
+  "analyticsScope": zod.uuid()
 })
 
 
 export const GetSessionResponse = zod.object({
-  "email": zod.email().nullable()
+  "email": zod.email().nullable(),
+  "analyticsScope": zod.uuid().nullable()
 })
 
 
 export const LogoutResponse = zod.void()
+
+
+export const trackAnalyticsEventBodyOneOccurredAtMin = 0;
+export const trackAnalyticsEventBodyOneOccurredAtMax = 8640000000000000;
+
+export const trackAnalyticsEventBodyTwoOneThreeParamsSessionDurationMsMin = 0;
+export const trackAnalyticsEventBodyTwoOneThreeParamsSessionDurationMsMax = 9007199254740991;
+
+export const trackAnalyticsEventBodyTwoOneOnetwoParamsPageMax = 2147483647;
+
+export const trackAnalyticsEventBodyTwoOneOnethreeParamsPageMax = 2147483647;
+
+export const trackAnalyticsEventBodyTwoOneOnefourParamsShowIdMax = 16;
+
+
+export const trackAnalyticsEventBodyTwoOneOnefourParamsShowIdRegExp = new RegExp('^[1-9][0-9]*$');
+export const trackAnalyticsEventBodyTwoTwoParamsQueryMax = 400;
+
+
+
+export const TrackAnalyticsEventBody = zod.object({
+  "eventId": zod.uuid(),
+  "occurredAt": zod.int().min(trackAnalyticsEventBodyOneOccurredAtMin).max(trackAnalyticsEventBodyOneOccurredAtMax)
+}).and(zod.union([zod.union([zod.object({
+  "type": zod.enum(['app_opened']),
+  "params": zod.object({
+
+})
+}),zod.object({
+  "type": zod.enum(['page_viewed']),
+  "params": zod.object({
+  "screen": zod.enum(['search', 'login', 'favorites', 'analytics'])
+})
+}),zod.object({
+  "type": zod.enum(['page_left']),
+  "params": zod.object({
+  "screen": zod.enum(['search', 'login', 'favorites', 'analytics']),
+  "reason": zod.enum(['navigation', 'pagehide']),
+  "sessionDurationMs": zod.int().min(trackAnalyticsEventBodyTwoOneThreeParamsSessionDurationMsMin).max(trackAnalyticsEventBodyTwoOneThreeParamsSessionDurationMsMax)
+})
+}),zod.object({
+  "type": zod.enum(['home_clicked']),
+  "params": zod.object({
+
+})
+}),zod.object({
+  "type": zod.enum(['favorites_clicked']),
+  "params": zod.object({
+
+})
+}),zod.object({
+  "type": zod.enum(['header_menu_clicked']),
+  "params": zod.object({
+  "isOpen": zod.boolean()
+})
+}),zod.object({
+  "type": zod.enum(['field_edited']),
+  "params": zod.object({
+  "field": zod.enum(['search', 'email'])
+})
+}),zod.object({
+  "type": zod.enum(['search_cleared']),
+  "params": zod.object({
+
+})
+}),zod.object({
+  "type": zod.enum(['search_retried']),
+  "params": zod.object({
+  "area": zod.enum(['search', 'pagination'])
+})
+}),zod.object({
+  "type": zod.enum(['genre_filter_clicked']),
+  "params": zod.object({
+  "genre": zod.enum(['Drama', 'Crime', 'Thriller', 'Action', 'Adventure', 'Anime', 'Children', 'Comedy', 'DIY', 'Espionage', 'Family', 'Fantasy', 'Food', 'History', 'Horror', 'Legal', 'Medical', 'Music', 'Mystery', 'Nature', 'Romance', 'Science-Fiction', 'Sports', 'Supernatural', 'Travel', 'War', 'Western', 'Adult', 'all', 'other'])
+})
+}),zod.object({
+  "type": zod.enum(['genre_changed']),
+  "params": zod.object({
+  "genre": zod.enum(['Drama', 'Crime', 'Thriller', 'Action', 'Adventure', 'Anime', 'Children', 'Comedy', 'DIY', 'Espionage', 'Family', 'Fantasy', 'Food', 'History', 'Horror', 'Legal', 'Medical', 'Music', 'Mystery', 'Nature', 'Romance', 'Science-Fiction', 'Sports', 'Supernatural', 'Travel', 'War', 'Western', 'Adult', 'all', 'other'])
+})
+}),zod.object({
+  "type": zod.enum(['pagination_clicked']),
+  "params": zod.object({
+  "page": zod.int().min(1).max(trackAnalyticsEventBodyTwoOneOnetwoParamsPageMax)
+})
+}),zod.object({
+  "type": zod.enum(['page_opened']),
+  "params": zod.object({
+  "page": zod.int().min(1).max(trackAnalyticsEventBodyTwoOneOnethreeParamsPageMax),
+  "method": zod.enum(['number', 'scroll'])
+})
+}),zod.object({
+  "type": zod.enum(['favorite_clicked']),
+  "params": zod.object({
+  "showId": zod.string().max(trackAnalyticsEventBodyTwoOneOnefourParamsShowIdMax).regex(trackAnalyticsEventBodyTwoOneOnefourParamsShowIdRegExp),
+  "action": zod.enum(['add', 'remove', 'retry'])
+})
+}),zod.object({
+  "type": zod.enum(['language_changed']),
+  "params": zod.object({
+  "language": zod.enum(['en', 'ru'])
+})
+}),zod.object({
+  "type": zod.enum(['theme_changed']),
+  "params": zod.object({
+  "mode": zod.enum(['system', 'light', 'dark'])
+})
+}),zod.object({
+  "type": zod.enum(['card_layout_changed']),
+  "params": zod.object({
+  "layout": zod.enum(['list', 'grid'])
+})
+}),zod.object({
+  "type": zod.enum(['catalog_source_opened']),
+  "params": zod.object({
+  "source": zod.enum(['tvmaze'])
+})
+}),zod.object({
+  "type": zod.enum(['analytics_history_selected']),
+  "params": zod.object({
+  "group": zod.enum(['profile', 'guests'])
+})
+}),zod.object({
+  "type": zod.enum(['analytics_page_requested']),
+  "params": zod.object({
+  "area": zod.enum(['subjects', 'events'])
+})
+})]),zod.object({
+  "type": zod.enum(['search_started']),
+  "params": zod.object({
+  "method": zod.enum(['enter', 'debounce']),
+  "query": zod.string().min(1).max(trackAnalyticsEventBodyTwoTwoParamsQueryMax).optional()
+})
+})])).and(zod.object({
+  "analyticsScope": zod.uuid().nullable(),
+  "context": zod.object({
+  "email": zod.string().describe('Email from the current session or an empty string for a guest.'),
+  "anonymous": zod.boolean().describe('True for a guest.')
+})
+}))
+
+export const TrackAnalyticsEventResponse = zod.void()
+
+
+export const listAnalyticsSubjectsQueryLimitDefault = 50;
+export const listAnalyticsSubjectsQueryLimitMax = 100;
+
+export const listAnalyticsSubjectsQueryCursorMax = 512;
+
+
+
+export const ListAnalyticsSubjectsQueryParams = zod.object({
+  "limit": zod.coerce.number().int().min(1).max(listAnalyticsSubjectsQueryLimitMax).default(listAnalyticsSubjectsQueryLimitDefault),
+  "cursor": zod.string().min(1).max(listAnalyticsSubjectsQueryCursorMax).optional()
+})
+
+export const listAnalyticsSubjectsResponseItemsItemSubjectIdRegExp = new RegExp('^[a-f0-9]{64}$');
+export const listAnalyticsSubjectsResponseItemsItemLabelRegExp = new RegExp('^[A-F0-9]{12}$');
+
+export const listAnalyticsSubjectsResponseGuestsEventCountMin = 0;
+
+
+
+export const ListAnalyticsSubjectsResponse = zod.object({
+  "items": zod.array(zod.object({
+  "subjectId": zod.string().regex(listAnalyticsSubjectsResponseItemsItemSubjectIdRegExp),
+  "label": zod.string().regex(listAnalyticsSubjectsResponseItemsItemLabelRegExp),
+  "email": zod.email().optional(),
+  "eventCount": zod.int().min(1)
+})),
+  "guests": zod.object({
+  "subjectId": zod.enum(['guests']),
+  "eventCount": zod.int().min(listAnalyticsSubjectsResponseGuestsEventCountMin)
+}),
+  "nextCursor": zod.string().nullable()
+})
+
+
+export const listAnalyticsEventsPathSubjectIdRegExp = new RegExp('^(guests|[a-f0-9]{64})$');
+
+
+export const ListAnalyticsEventsParams = zod.object({
+  "subjectId": zod.string().regex(listAnalyticsEventsPathSubjectIdRegExp)
+})
+
+export const listAnalyticsEventsQueryLimitDefault = 50;
+export const listAnalyticsEventsQueryLimitMax = 100;
+
+export const listAnalyticsEventsQueryCursorMax = 512;
+
+
+
+export const ListAnalyticsEventsQueryParams = zod.object({
+  "limit": zod.coerce.number().int().min(1).max(listAnalyticsEventsQueryLimitMax).default(listAnalyticsEventsQueryLimitDefault),
+  "cursor": zod.string().min(1).max(listAnalyticsEventsQueryCursorMax).optional()
+})
+
+export const listAnalyticsEventsResponseItemsItemOneOccurredAtMin = 0;
+export const listAnalyticsEventsResponseItemsItemOneOccurredAtMax = 8640000000000000;
+
+export const listAnalyticsEventsResponseItemsItemTwoOneThreeParamsSessionDurationMsMin = 0;
+export const listAnalyticsEventsResponseItemsItemTwoOneThreeParamsSessionDurationMsMax = 9007199254740991;
+
+export const listAnalyticsEventsResponseItemsItemTwoOneOnetwoParamsPageMax = 2147483647;
+
+export const listAnalyticsEventsResponseItemsItemTwoOneOnethreeParamsPageMax = 2147483647;
+
+export const listAnalyticsEventsResponseItemsItemTwoOneOnefourParamsShowIdMax = 16;
+
+
+export const listAnalyticsEventsResponseItemsItemTwoOneOnefourParamsShowIdRegExp = new RegExp('^[1-9][0-9]*$');
+export const listAnalyticsEventsResponseItemsItemTwoFiveParamsShowIdMax = 16;
+
+
+export const listAnalyticsEventsResponseItemsItemTwoFiveParamsShowIdRegExp = new RegExp('^[1-9][0-9]*$');
+
+
+export const ListAnalyticsEventsResponse = zod.object({
+  "items": zod.array(zod.object({
+  "eventId": zod.uuid(),
+  "occurredAt": zod.int().min(listAnalyticsEventsResponseItemsItemOneOccurredAtMin).max(listAnalyticsEventsResponseItemsItemOneOccurredAtMax)
+}).and(zod.union([zod.union([zod.object({
+  "type": zod.enum(['app_opened']),
+  "params": zod.object({
+
+})
+}),zod.object({
+  "type": zod.enum(['page_viewed']),
+  "params": zod.object({
+  "screen": zod.enum(['search', 'login', 'favorites', 'analytics'])
+})
+}),zod.object({
+  "type": zod.enum(['page_left']),
+  "params": zod.object({
+  "screen": zod.enum(['search', 'login', 'favorites', 'analytics']),
+  "reason": zod.enum(['navigation', 'pagehide']),
+  "sessionDurationMs": zod.int().min(listAnalyticsEventsResponseItemsItemTwoOneThreeParamsSessionDurationMsMin).max(listAnalyticsEventsResponseItemsItemTwoOneThreeParamsSessionDurationMsMax)
+})
+}),zod.object({
+  "type": zod.enum(['home_clicked']),
+  "params": zod.object({
+
+})
+}),zod.object({
+  "type": zod.enum(['favorites_clicked']),
+  "params": zod.object({
+
+})
+}),zod.object({
+  "type": zod.enum(['header_menu_clicked']),
+  "params": zod.object({
+  "isOpen": zod.boolean()
+})
+}),zod.object({
+  "type": zod.enum(['field_edited']),
+  "params": zod.object({
+  "field": zod.enum(['search', 'email'])
+})
+}),zod.object({
+  "type": zod.enum(['search_cleared']),
+  "params": zod.object({
+
+})
+}),zod.object({
+  "type": zod.enum(['search_retried']),
+  "params": zod.object({
+  "area": zod.enum(['search', 'pagination'])
+})
+}),zod.object({
+  "type": zod.enum(['genre_filter_clicked']),
+  "params": zod.object({
+  "genre": zod.enum(['Drama', 'Crime', 'Thriller', 'Action', 'Adventure', 'Anime', 'Children', 'Comedy', 'DIY', 'Espionage', 'Family', 'Fantasy', 'Food', 'History', 'Horror', 'Legal', 'Medical', 'Music', 'Mystery', 'Nature', 'Romance', 'Science-Fiction', 'Sports', 'Supernatural', 'Travel', 'War', 'Western', 'Adult', 'all', 'other'])
+})
+}),zod.object({
+  "type": zod.enum(['genre_changed']),
+  "params": zod.object({
+  "genre": zod.enum(['Drama', 'Crime', 'Thriller', 'Action', 'Adventure', 'Anime', 'Children', 'Comedy', 'DIY', 'Espionage', 'Family', 'Fantasy', 'Food', 'History', 'Horror', 'Legal', 'Medical', 'Music', 'Mystery', 'Nature', 'Romance', 'Science-Fiction', 'Sports', 'Supernatural', 'Travel', 'War', 'Western', 'Adult', 'all', 'other'])
+})
+}),zod.object({
+  "type": zod.enum(['pagination_clicked']),
+  "params": zod.object({
+  "page": zod.int().min(1).max(listAnalyticsEventsResponseItemsItemTwoOneOnetwoParamsPageMax)
+})
+}),zod.object({
+  "type": zod.enum(['page_opened']),
+  "params": zod.object({
+  "page": zod.int().min(1).max(listAnalyticsEventsResponseItemsItemTwoOneOnethreeParamsPageMax),
+  "method": zod.enum(['number', 'scroll'])
+})
+}),zod.object({
+  "type": zod.enum(['favorite_clicked']),
+  "params": zod.object({
+  "showId": zod.string().max(listAnalyticsEventsResponseItemsItemTwoOneOnefourParamsShowIdMax).regex(listAnalyticsEventsResponseItemsItemTwoOneOnefourParamsShowIdRegExp),
+  "action": zod.enum(['add', 'remove', 'retry'])
+})
+}),zod.object({
+  "type": zod.enum(['language_changed']),
+  "params": zod.object({
+  "language": zod.enum(['en', 'ru'])
+})
+}),zod.object({
+  "type": zod.enum(['theme_changed']),
+  "params": zod.object({
+  "mode": zod.enum(['system', 'light', 'dark'])
+})
+}),zod.object({
+  "type": zod.enum(['card_layout_changed']),
+  "params": zod.object({
+  "layout": zod.enum(['list', 'grid'])
+})
+}),zod.object({
+  "type": zod.enum(['catalog_source_opened']),
+  "params": zod.object({
+  "source": zod.enum(['tvmaze'])
+})
+}),zod.object({
+  "type": zod.enum(['analytics_history_selected']),
+  "params": zod.object({
+  "group": zod.enum(['profile', 'guests'])
+})
+}),zod.object({
+  "type": zod.enum(['analytics_page_requested']),
+  "params": zod.object({
+  "area": zod.enum(['subjects', 'events'])
+})
+})]),zod.object({
+  "type": zod.enum(['search_started']),
+  "params": zod.object({
+  "method": zod.enum(['enter', 'debounce'])
+})
+}),zod.object({
+  "type": zod.enum(['login_succeeded']),
+  "params": zod.object({
+
+})
+}),zod.object({
+  "type": zod.enum(['logout_succeeded']),
+  "params": zod.object({
+
+})
+}),zod.object({
+  "type": zod.enum(['favorite_changed']),
+  "params": zod.object({
+  "showId": zod.string().max(listAnalyticsEventsResponseItemsItemTwoFiveParamsShowIdMax).regex(listAnalyticsEventsResponseItemsItemTwoFiveParamsShowIdRegExp),
+  "action": zod.enum(['add', 'remove'])
+})
+})])).and(zod.object({
+  "context": zod.object({
+  "anonymous": zod.boolean()
+})
+}))),
+  "nextCursor": zod.string().nullable()
+})
+
+
+export const getAnalyticsReportQueryFromRegExp = new RegExp('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+export const getAnalyticsReportQueryToRegExp = new RegExp('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+export const getAnalyticsReportQueryDetailMax = 32;
+
+
+
+export const GetAnalyticsReportQueryParams = zod.object({
+  "metric": zod.enum(['visits', 'searches', 'favoritesAdded', 'favoritesRemoved', 'screenViews', 'genres', 'pagination', 'duration', 'language', 'theme', 'layout']),
+  "period": zod.enum(['week', 'month', 'quarter', 'custom']),
+  "groupBy": zod.enum(['day', 'audience', 'detail']),
+  "audience": zod.enum(['all', 'guests', 'accounts']),
+  "from": zod.string().regex(getAnalyticsReportQueryFromRegExp).optional(),
+  "to": zod.string().regex(getAnalyticsReportQueryToRegExp).optional(),
+  "detail": zod.string().min(1).max(getAnalyticsReportQueryDetailMax).optional()
+})
+
+export const getAnalyticsReportResponseSampleCountMin = 0;
+
+export const getAnalyticsReportResponseRowsItemSampleCountMin = 0;
+
+
+
+export const GetAnalyticsReportResponse = zod.object({
+  "total": zod.number().nullable(),
+  "sampleCount": zod.int().min(getAnalyticsReportResponseSampleCountMin),
+  "rows": zod.array(zod.object({
+  "key": zod.string(),
+  "value": zod.number().nullable(),
+  "sampleCount": zod.int().min(getAnalyticsReportResponseRowsItemSampleCountMin)
+}))
+})
 
 
 export const listFavoritesResponseItemsItemIdRegExp = new RegExp('^[1-9][0-9]*$');

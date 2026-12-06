@@ -6,7 +6,7 @@ import styles from './styles.module.css';
 
 
 export function ListBoundary(props: ListBoundaryProps) {
-  const { isLoading, hint, source } = usePresenter(props);
+  const { isLoading, hint, source, openSource } = usePresenter(props);
 
   return (
     <footer className={styles.end} aria-hidden={isLoading || undefined}>
@@ -15,7 +15,9 @@ export function ListBoundary(props: ListBoundaryProps) {
       ) : (
         <>
           {hint && <span role="status">{hint}</span>}
-          <a href="https://www.tvmaze.com/">{source}</a>
+          <a href="https://www.tvmaze.com/" onClick={openSource}>
+            {source}
+          </a>
         </>
       )}
     </footer>

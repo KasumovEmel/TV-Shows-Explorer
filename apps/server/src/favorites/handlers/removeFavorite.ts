@@ -3,7 +3,14 @@ import type { ServerEnv } from '../../types';
 
 
 export function removeFavorite(c: RemoveFavoriteContext<ServerEnv>) {
-  const items = c.var.favorites.remove({ session: c.var.token, id: c.req.valid('param').showId });
+  const showId = c.req.valid('param').showId;
+  const { items, removedBy } = c.var.favorites.remove({ session: c.var.token, id: showId });
+  if (removedBy) {
+    c.var.recordConfirmedAnalytics({
+      email: removedBy,
+      action: { type: 'favorite_changed', params: { action: 'remove', showId } },
+    });
+  }
 
   return c.json({ items });
 }

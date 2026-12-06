@@ -1,3 +1,5 @@
+import { randomUUID } from 'node:crypto';
+
 import { ApiFailure } from '../errors';
 import { createSessionToken, hashSessionToken } from '../lib/sessionToken';
 import { sessionLifetimeSeconds } from './session';
@@ -7,6 +9,7 @@ import type {
   FavoriteSnapshot,
   FavoriteStorage,
   FavoritesStoreOptions,
+  SessionIdentity,
   SessionStorage,
 } from './types';
 
@@ -37,26 +40,34 @@ export class FavoritesStore {
 
   login(email: string) {
     const token = createSessionToken();
+    const analyticsScope = randomUUID();
     this.sessions[hashSessionToken(token)] = {
       email,
+      analyticsScope,
       expires: this.now() + sessionLifetimeSeconds * 1000,
     };
 
-    return token;
+    return { token, analyticsScope };
   }
 
   logout(token: string) {
+    const session = this.session(token);
     delete this.sessions[hashSessionToken(token)];
+
+    return session?.email ?? null;
   }
 
-  email(token: string) {
+  session(token: string): SessionIdentity | null {
     const session = this.sessions[hashSessionToken(token)];
+    if (!session || session.expires <= this.now()) {
+      return null;
+    }
 
-    return session && session.expires > this.now() ? session.email : null;
+    return { email: session.email, analyticsScope: session.analyticsScope };
   }
 
   requireEmail(token: string) {
-    const email = this.email(token);
+    const email = this.session(token)?.email;
     if (!email) {
       throw new ApiFailure({ status: 401, code: 'unauthorized', message: 'Login required' });
     }
@@ -79,17 +90,23 @@ export class FavoritesStore {
   insert({ session, show }: FavoriteSnapshot) {
     const email = this.requireEmail(session);
     const items = (this.shows[email] ??= []);
-    if (!items.some((item) => item.id === show.id)) {
-      items.unshift(structuredClone(show));
+    if (items.some((item) => item.id === show.id)) {
+      return null;
     }
+    items.unshift(structuredClone(show));
+
+    return email;
   }
 
   remove({ session, id }: FavoriteKey) {
     const email = this.requireEmail(session);
-    if (this.shows[email]) {
-      this.shows[email] = this.shows[email].filter((show) => show.id !== id);
+    const before = this.shows[email] ?? [];
+    const remaining = before.filter((show) => show.id !== id);
+    const isRemoved = before.length !== remaining.length;
+    if (isRemoved) {
+      this.shows[email] = remaining;
     }
 
-    return structuredClone(this.shows[email] ?? []);
+    return { items: structuredClone(remaining), removedBy: isRemoved ? email : null };
   }
 }

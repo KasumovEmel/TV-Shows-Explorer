@@ -1,5 +1,6 @@
 import type { ContentfulStatusCode } from 'hono/utils/http-status';
 
+import type { AnalyticsStore, ConfirmedAnalyticsRecorder } from './analytics';
 import type { ShowCatalog } from './catalog';
 import type { FavoritesStore } from './favorites';
 import type { FeatureFlags, FlagCredentials } from './featureFlags';
@@ -10,6 +11,8 @@ export interface ServerEnv {
     featureFlags: FeatureFlags;
     catalog: ShowCatalog;
     favorites: FavoritesStore;
+    analytics: AnalyticsStore;
+    recordConfirmedAnalytics: ConfirmedAnalyticsRecorder;
     token: string;
     isCookieSecure: boolean;
   };
@@ -22,6 +25,7 @@ export interface AppOptions {
   flagAdmin?: FlagCredentials;
   catalog: ShowCatalog;
   favorites: FavoritesStore;
+  analytics?: AnalyticsStore;
   isCookieSecure?: boolean;
 }
 

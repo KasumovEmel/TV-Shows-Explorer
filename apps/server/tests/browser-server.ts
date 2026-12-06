@@ -44,7 +44,8 @@ site.use(
   '*',
   serveStatic({
     root: fileURLToPath(new URL('../../web/.rsbuild/browser-tests/', import.meta.url)),
-    rewriteRequestPath: (path) => (['/login', '/favorites'].includes(path) ? '/index.html' : path),
+    rewriteRequestPath: (path) =>
+      ['/login', '/favorites', '/admin/analytics'].includes(path) ? '/index.html' : path,
   }),
 );
 

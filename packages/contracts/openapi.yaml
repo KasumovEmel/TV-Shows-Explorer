@@ -17,6 +17,14 @@ paths:
     $ref: './paths/session.yaml'
   /api/auth/logout:
     $ref: './paths/logout.yaml'
+  /api/analytics/events:
+    $ref: './paths/analytics-collection.yaml'
+  /api/analytics/subjects:
+    $ref: './paths/analytics-subjects.yaml'
+  /api/analytics/subjects/{subjectId}/events:
+    $ref: './paths/analytics-history.yaml'
+  /api/analytics/report:
+    $ref: './paths/analytics-report.yaml'
   /api/favorites:
     $ref: './paths/favorites.yaml'
   /api/favorites/count:

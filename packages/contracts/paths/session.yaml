@@ -3,11 +3,12 @@ get:
   security: [{ session: [] }, {}]
   responses:
     '200':
-      description: Current email or null for a guest.
+      description: Current email and analytics context, or null values for a guest.
       content:
         application/json:
           schema:
             type: object
-            required: [email]
+            required: [email, analyticsScope]
             properties:
               email: { type: string, format: email, nullable: true }
+              analyticsScope: { type: string, format: uuid, nullable: true }

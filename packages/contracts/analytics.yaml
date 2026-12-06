@@ -1,0 +1,97 @@
+AnalyticsEventMetadata:
+  type: object
+  required: [eventId, occurredAt]
+  properties:
+    eventId: { type: string, format: uuid }
+    occurredAt: { type: integer, minimum: 0, maximum: 8640000000000000 }
+AnalyticsInterfaceAction:
+  oneOf:
+    - $ref: './analytics-navigation-actions.yaml#/AppOpened'
+    - $ref: './analytics-actions.yaml#/PageViewed'
+    - $ref: './analytics-navigation-actions.yaml#/PageLeft'
+    - $ref: './analytics-navigation-actions.yaml#/HomeClicked'
+    - $ref: './analytics-navigation-actions.yaml#/FavoritesClicked'
+    - $ref: './analytics-navigation-actions.yaml#/HeaderMenuClicked'
+    - $ref: './analytics-actions.yaml#/FieldEdited'
+    - $ref: './analytics-actions.yaml#/SearchCleared'
+    - $ref: './analytics-actions.yaml#/SearchRetried'
+    - $ref: './analytics-navigation-actions.yaml#/GenreFilterClicked'
+    - $ref: './analytics-actions.yaml#/GenreChanged'
+    - $ref: './analytics-navigation-actions.yaml#/PaginationClicked'
+    - $ref: './analytics-actions.yaml#/PageOpened'
+    - $ref: './analytics-actions.yaml#/FavoriteClicked'
+    - $ref: './analytics-actions.yaml#/LanguageChanged'
+    - $ref: './analytics-preference-actions.yaml#/ThemeChanged'
+    - $ref: './analytics-preference-actions.yaml#/CardLayoutChanged'
+    - $ref: './analytics-preference-actions.yaml#/CatalogSourceOpened'
+    - $ref: './analytics-preference-actions.yaml#/HistorySelected'
+    - $ref: './analytics-preference-actions.yaml#/PageRequested'
+AnalyticsSubmission:
+  allOf:
+    - $ref: '#/AnalyticsEventMetadata'
+    - oneOf:
+        - $ref: '#/AnalyticsInterfaceAction'
+        - $ref: './analytics-actions.yaml#/SearchSubmitted'
+    - type: object
+      required: [analyticsScope, context]
+      properties:
+        analyticsScope: { type: string, format: uuid, nullable: true }
+        context:
+          type: object
+          additionalProperties: false
+          required: [email, anonymous]
+          properties:
+            email:
+              {
+                type: string,
+                description: Email from the current session or an empty string for a guest.,
+              }
+            anonymous: { type: boolean, description: True for a guest. }
+AnalyticsEvent:
+  allOf:
+    - $ref: '#/AnalyticsEventMetadata'
+    - oneOf:
+        - $ref: '#/AnalyticsInterfaceAction'
+        - $ref: './analytics-actions.yaml#/SearchStarted'
+        - $ref: './analytics-preference-actions.yaml#/LoginSucceeded'
+        - $ref: './analytics-preference-actions.yaml#/LogoutSucceeded'
+        - $ref: './analytics-preference-actions.yaml#/FavoriteChanged'
+    - type: object
+      required: [context]
+      properties:
+        context:
+          type: object
+          required: [anonymous]
+          properties:
+            anonymous: { type: boolean }
+AnalyticsProfile:
+  type: object
+  required: [subjectId, label, eventCount]
+  properties:
+    subjectId: { type: string, pattern: '^[a-f0-9]{64}$' }
+    label: { type: string, pattern: '^[A-F0-9]{12}$' }
+    email: { type: string, format: email }
+    eventCount: { type: integer, minimum: 1 }
+AnalyticsGuests:
+  type: object
+  required: [subjectId, eventCount]
+  properties:
+    subjectId: { type: string, enum: [guests] }
+    eventCount: { type: integer, minimum: 0 }
+AnalyticsSubjectsPage:
+  type: object
+  required: [items, guests, nextCursor]
+  properties:
+    items:
+      type: array
+      items: { $ref: '#/AnalyticsProfile' }
+    guests: { $ref: '#/AnalyticsGuests' }
+    nextCursor: { type: string, nullable: true }
+AnalyticsEventsPage:
+  type: object
+  required: [items, nextCursor]
+  properties:
+    items:
+      type: array
+      items: { $ref: '#/AnalyticsEvent' }
+    nextCursor: { type: string, nullable: true }

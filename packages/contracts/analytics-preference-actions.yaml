@@ -1,0 +1,85 @@
+ThemeChanged:
+  type: object
+  required: [type, params]
+  properties:
+    type: { type: string, enum: [theme_changed] }
+    params:
+      type: object
+      additionalProperties: false
+      required: [mode]
+      properties:
+        mode: { type: string, enum: [system, light, dark] }
+CardLayoutChanged:
+  type: object
+  required: [type, params]
+  properties:
+    type: { type: string, enum: [card_layout_changed] }
+    params:
+      type: object
+      additionalProperties: false
+      required: [layout]
+      properties:
+        layout: { type: string, enum: [list, grid] }
+CatalogSourceOpened:
+  type: object
+  required: [type, params]
+  properties:
+    type: { type: string, enum: [catalog_source_opened] }
+    params:
+      type: object
+      additionalProperties: false
+      required: [source]
+      properties:
+        source: { type: string, enum: [tvmaze] }
+HistorySelected:
+  type: object
+  required: [type, params]
+  properties:
+    type: { type: string, enum: [analytics_history_selected] }
+    params:
+      type: object
+      additionalProperties: false
+      required: [group]
+      properties:
+        group: { type: string, enum: [profile, guests] }
+PageRequested:
+  type: object
+  required: [type, params]
+  properties:
+    type: { type: string, enum: [analytics_page_requested] }
+    params:
+      type: object
+      additionalProperties: false
+      required: [area]
+      properties:
+        area: { type: string, enum: [subjects, events] }
+LoginSucceeded:
+  type: object
+  required: [type, params]
+  properties:
+    type: { type: string, enum: [login_succeeded] }
+    params:
+      type: object
+      additionalProperties: false
+      maxProperties: 0
+LogoutSucceeded:
+  type: object
+  required: [type, params]
+  properties:
+    type: { type: string, enum: [logout_succeeded] }
+    params:
+      type: object
+      additionalProperties: false
+      maxProperties: 0
+FavoriteChanged:
+  type: object
+  required: [type, params]
+  properties:
+    type: { type: string, enum: [favorite_changed] }
+    params:
+      type: object
+      additionalProperties: false
+      required: [showId, action]
+      properties:
+        showId: { $ref: './analytics-values.yaml#/AnalyticsShowId' }
+        action: { type: string, enum: [add, remove] }

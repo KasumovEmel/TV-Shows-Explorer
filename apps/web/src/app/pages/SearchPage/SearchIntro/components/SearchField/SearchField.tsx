@@ -7,7 +7,7 @@ import styles from './styles.module.css';
 
 
 export function SearchField(props: SearchFieldProps) {
-  const { value, change, submit, clear, inputRef, label, placeholder, clearLabel } =
+  const { value, change, resetEdit, submit, clear, inputRef, label, placeholder, clearLabel } =
     usePresenter(props);
 
   return (
@@ -20,6 +20,7 @@ export function SearchField(props: SearchFieldProps) {
         aria-label={label}
         placeholder={placeholder}
         onChange={change}
+        onBlur={resetEdit}
       />
       {value && <Button variant="icon" icon="close" aria-label={clearLabel} onClick={clear} />}
     </form>

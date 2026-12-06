@@ -2,6 +2,13 @@ import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { HTTPException } from 'hono/http-exception';
 
+import {
+  AnalyticsStore,
+  createConfirmedAnalyticsRecorder,
+  limitAnalyticsBody,
+  requireAnalyticsSession,
+  validateAnalyticsMediaType,
+} from './analytics';
 import { normalizeCspReport } from './cspReports';
 import { ApiFailure } from './errors';
 import { createFavoriteSessionMiddleware } from './favorites';
@@ -13,11 +20,13 @@ import type { AppOptions, ServerEnv } from './types';
 export function createApp({
   catalog,
   favorites,
+  analytics = new AnalyticsStore(),
   featureFlags = new FeatureFlags(),
   flagAdmin,
   isCookieSecure = false,
 }: AppOptions) {
   const app = new Hono<ServerEnv>();
+  const recordConfirmedAnalytics = createConfirmedAnalyticsRecorder(analytics);
 
   // oxlint-disable-next-line project/object-parameters -- Hono передаёт контекст и next отдельно.
   app.use('/api/*', async (c, next) => {
@@ -27,6 +36,8 @@ export function createApp({
     c.set('isCookieSecure', isCookieSecure);
     c.set('catalog', catalog);
     c.set('favorites', favorites);
+    c.set('analytics', analytics);
+    c.set('recordConfirmedAnalytics', recordConfirmedAnalytics);
     c.set('featureFlags', featureFlags);
     await next();
     if (c.res.status === 400) {
@@ -38,6 +49,10 @@ export function createApp({
 
   app.post('/api/csp-reports', bodyLimit({ maxSize: 16 * 1024 }), normalizeCspReport);
   app.patch('/api/feature-flags', createFlagAdminMiddleware(flagAdmin));
+  app.post('/api/analytics/events', limitAnalyticsBody, validateAnalyticsMediaType);
+  app.get('/api/analytics/subjects', requireAnalyticsSession);
+  app.get('/api/analytics/subjects/:subjectId/events', requireAnalyticsSession);
+  app.get('/api/analytics/report', requireAnalyticsSession);
 
   app.use('/api/auth/*', session);
 

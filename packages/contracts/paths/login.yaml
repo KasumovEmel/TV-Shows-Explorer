@@ -17,7 +17,8 @@ post:
         application/json:
           schema:
             type: object
-            required: [email]
+            required: [email, analyticsScope]
             properties:
               email: { type: string, format: email }
+              analyticsScope: { type: string, format: uuid }
     '400': { $ref: '../errors.yaml#/E400' }

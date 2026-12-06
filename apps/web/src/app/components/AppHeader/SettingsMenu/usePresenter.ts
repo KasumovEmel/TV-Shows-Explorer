@@ -1,12 +1,14 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { FocusEvent, KeyboardEvent } from 'react';
 
+import { EVENTS, useTrackAnalytics } from '@/lib/analytics';
 import { useTranslation } from '@/lib/localization';
 import type { SettingsMenuProps } from './types';
 
 
 export function usePresenter({ account }: SettingsMenuProps) {
   const { t } = useTranslation();
+  const { track } = useTrackAnalytics();
   const panelId = useId();
   const [isOpen, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -55,6 +57,11 @@ export function usePresenter({ account }: SettingsMenuProps) {
     account.logout();
   }
 
+  function toggle() {
+    track({ event: EVENTS.headerMenuClicked, context: { isOpen: !isOpen } });
+    setOpen(!isOpen);
+  }
+
   return {
     root,
     trigger,
@@ -62,7 +69,7 @@ export function usePresenter({ account }: SettingsMenuProps) {
     panelId,
     menuLabel: t('settings.menu'),
     logoutLabel: t('auth.logout'),
-    toggle: () => setOpen((open) => !open),
+    toggle,
     onBlur,
     onKeyDown,
     logout,

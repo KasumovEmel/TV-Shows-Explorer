@@ -1,0 +1,73 @@
+AppOpened:
+  type: object
+  required: [type, params]
+  properties:
+    type: { type: string, enum: [app_opened] }
+    params:
+      type: object
+      additionalProperties: false
+      maxProperties: 0
+PageLeft:
+  type: object
+  required: [type, params]
+  properties:
+    type: { type: string, enum: [page_left] }
+    params:
+      type: object
+      additionalProperties: false
+      required: [screen, reason, sessionDurationMs]
+      properties:
+        screen: { type: string, enum: [search, login, favorites, analytics] }
+        reason: { type: string, enum: [navigation, pagehide] }
+        sessionDurationMs: { type: integer, minimum: 0, maximum: 9007199254740991 }
+HomeClicked:
+  type: object
+  required: [type, params]
+  properties:
+    type: { type: string, enum: [home_clicked] }
+    params:
+      type: object
+      additionalProperties: false
+      maxProperties: 0
+FavoritesClicked:
+  type: object
+  required: [type, params]
+  properties:
+    type: { type: string, enum: [favorites_clicked] }
+    params:
+      type: object
+      additionalProperties: false
+      maxProperties: 0
+HeaderMenuClicked:
+  type: object
+  required: [type, params]
+  properties:
+    type: { type: string, enum: [header_menu_clicked] }
+    params:
+      type: object
+      additionalProperties: false
+      required: [isOpen]
+      properties:
+        isOpen: { type: boolean }
+GenreFilterClicked:
+  type: object
+  required: [type, params]
+  properties:
+    type: { type: string, enum: [genre_filter_clicked] }
+    params:
+      type: object
+      additionalProperties: false
+      required: [genre]
+      properties:
+        genre: { $ref: './analytics-values.yaml#/AnalyticsGenre' }
+PaginationClicked:
+  type: object
+  required: [type, params]
+  properties:
+    type: { type: string, enum: [pagination_clicked] }
+    params:
+      type: object
+      additionalProperties: false
+      required: [page]
+      properties:
+        page: { $ref: './analytics-values.yaml#/AnalyticsPageNumber' }

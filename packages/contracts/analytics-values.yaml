@@ -1,0 +1,35 @@
+AnalyticsShowId: { type: string, pattern: '^[1-9][0-9]*$', maxLength: 16 }
+AnalyticsPageNumber: { type: integer, minimum: 1, maximum: 2147483647 }
+AnalyticsGenre:
+  type: string
+  enum:
+    - Drama
+    - Crime
+    - Thriller
+    - Action
+    - Adventure
+    - Anime
+    - Children
+    - Comedy
+    - DIY
+    - Espionage
+    - Family
+    - Fantasy
+    - Food
+    - History
+    - Horror
+    - Legal
+    - Medical
+    - Music
+    - Mystery
+    - Nature
+    - Romance
+    - Science-Fiction
+    - Sports
+    - Supernatural
+    - Travel
+    - War
+    - Western
+    - Adult
+    - all
+    - other

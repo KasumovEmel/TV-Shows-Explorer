@@ -1,0 +1,116 @@
+.reports {
+  display: grid;
+  gap: clamp(24px, 5vw, 48px);
+}
+.reports h2 {
+  margin-bottom: 10px;
+}
+.note {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.presets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  align-items: start;
+  gap: 16px;
+  margin-top: 16px;
+}
+.builder {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: start;
+  gap: 16px;
+}
+.settings {
+  display: grid;
+  gap: 14px;
+  padding: clamp(14px, 2vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  align-content: start;
+  font-weight: 500;
+}
+.wideField {
+  composes: field;
+  grid-column: 1 / -1;
+}
+.field input,
+.field select {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--target);
+  padding: 8px 10px;
+  border: 1px solid var(--field-border);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 400;
+}
+.selectControl {
+  position: relative;
+}
+.selectControl select {
+  appearance: none;
+  padding-inline: 12px 40px;
+  text-overflow: ellipsis;
+}
+.selectControl::after {
+  position: absolute;
+  inset-inline-end: 16px;
+  inset-block-start: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: translateY(-70%) rotate(45deg);
+  content: '';
+  pointer-events: none;
+}
+@media (forced-colors: active) {
+  .selectControl select {
+    appearance: auto;
+  }
+  .selectControl::after {
+    display: none;
+  }
+}
+.save {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.build {
+  justify-self: start;
+}
+.success {
+  color: var(--success-accent);
+}
+@media (max-width: 850px) {
+  .builder {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 500px) {
+  .fields,
+  .save {
+    grid-template-columns: 1fr;
+  }
+  .save button {
+    justify-self: start;
+  }
+}

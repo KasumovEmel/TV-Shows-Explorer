@@ -8,9 +8,13 @@ export interface FavoritesStoreOptions {
   now?: Clock;
 }
 
-export interface StoredSession {
-  expires: number;
+export interface SessionIdentity {
   email: string;
+  analyticsScope: string;
+}
+
+export interface StoredSession extends SessionIdentity {
+  expires: number;
 }
 
 export type SessionStorage = Record<string, StoredSession>;

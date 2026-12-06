@@ -3,5 +3,7 @@ import type { ServerEnv } from '../../types';
 
 
 export function getSession(c: GetSessionContext<ServerEnv>) {
-  return c.json({ email: c.var.favorites.email(c.var.token) });
+  const session = c.var.favorites.session(c.var.token);
+
+  return c.json({ email: session?.email ?? null, analyticsScope: session?.analyticsScope ?? null });
 }

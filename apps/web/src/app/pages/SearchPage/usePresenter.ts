@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 import { useSearchQuery } from './logic/hooks/useSearchQuery';
 import { useSearchTransition } from './logic/hooks/useSearchTransition';
 import { selectGenre } from './logic/tasks/selectGenre';
+import { getAnalyticsGenre } from './logic/utils/getAnalyticsGenre';
+import { EVENTS, useTrackAnalytics } from '@/lib/analytics';
 import type { SearchFilter } from './logic/types/SearchTransition';
 import type { SearchPageProps } from './types';
 import type { Show } from '@/app/types/show.types';
@@ -13,6 +15,7 @@ export function usePresenter({ isRestored, favorites, account }: SearchPageProps
     page: 1,
     revision: 0,
   });
+  const { track } = useTrackAnalytics();
   const { value, term, search, phase, finishEntrance, onChange, onSubmit, renew } =
     useSearchQuery();
   const isDocked = phase !== 'idle';
@@ -29,6 +32,11 @@ export function usePresenter({ isRestored, favorites, account }: SearchPageProps
   function chooseGenre(value: string) {
     renew();
     const { genre, page } = selectGenre({ criteria, genre: value });
+    const context = { genre: getAnalyticsGenre(value) };
+    track({ event: EVENTS.genreFilterClicked, context });
+    if (genre !== filter.genre) {
+      track({ event: EVENTS.genreChanged, context });
+    }
     setFilter({ genre, page, revision: filter.revision + 1 });
   }
 

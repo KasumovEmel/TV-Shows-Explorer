@@ -16,6 +16,10 @@ import { searchShowsHandlers } from './handlers/searchShows';
 import { loginHandlers } from './handlers/login';
 import { getSessionHandlers } from './handlers/getSession';
 import { logoutHandlers } from './handlers/logout';
+import { trackAnalyticsEventHandlers } from './handlers/trackAnalyticsEvent';
+import { listAnalyticsSubjectsHandlers } from './handlers/listAnalyticsSubjects';
+import { listAnalyticsEventsHandlers } from './handlers/listAnalyticsEvents';
+import { getAnalyticsReportHandlers } from './handlers/getAnalyticsReport';
 import { listFavoritesHandlers } from './handlers/listFavorites';
 import { countFavoritesHandlers } from './handlers/countFavorites';
 import { addFavoriteHandlers } from './handlers/addFavorite';
@@ -46,6 +50,18 @@ const app = new Hono()
 
 
   .post('/api/auth/logout', ...logoutHandlers)
+
+
+  .post('/api/analytics/events', ...trackAnalyticsEventHandlers)
+
+
+  .get('/api/analytics/subjects', ...listAnalyticsSubjectsHandlers)
+
+
+  .get('/api/analytics/subjects/:subjectId/events', ...listAnalyticsEventsHandlers)
+
+
+  .get('/api/analytics/report', ...getAnalyticsReportHandlers)
 
 
   .get('/api/favorites', ...listFavoritesHandlers)

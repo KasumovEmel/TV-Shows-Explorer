@@ -1,0 +1,23 @@
+post:
+  operationId: trackAnalyticsEvent
+  security: [{ session: [] }, {}]
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema: { $ref: '../analytics.yaml#/AnalyticsSubmission' }
+  responses:
+    '204':
+      description: Event recorded, already present, or prepared for a session that is no longer current.
+    '400': { $ref: '../errors.yaml#/E400' }
+    '413':
+      description: Event exceeds 2 KiB.
+      content:
+        application/json:
+          schema: { $ref: '../models.yaml#/ApiError' }
+    '415':
+      description: Event must have an application/json body.
+      content:
+        application/json:
+          schema: { $ref: '../models.yaml#/ApiError' }
+    '500': { $ref: '../errors.yaml#/E500' }

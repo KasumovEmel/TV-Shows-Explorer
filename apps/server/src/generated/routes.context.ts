@@ -7,11 +7,15 @@
 import type { Context, Env } from 'hono';
 
 import type {
-LoginBody,
+GetAnalyticsReportParams,
+  ListAnalyticsEventsParams,
+  ListAnalyticsSubjectsParams,
+  LoginBody,
   MergeFeatureFlagsBody,
   ReportCspViolationBodyOne,
   ReportCspViolationBodyTwo,
-  SearchShowsParams
+  SearchShowsParams,
+  TrackAnalyticsEventBody
 } from './routes.schemas';
 
 export type ReportCspViolationContext<E extends Env = any> = Context<E, '/api/csp-reports', { in: { json: ReportCspViolationBodyOne | ReportCspViolationBodyTwo, }, out: { json: ReportCspViolationBodyOne | ReportCspViolationBodyTwo, } }>
@@ -21,6 +25,14 @@ export type SearchShowsContext<E extends Env = any> = Context<E, '/api/shows', {
 export type LoginContext<E extends Env = any> = Context<E, '/api/auth/login', { in: { json: LoginBody, }, out: { json: LoginBody, } }>
 export type GetSessionContext<E extends Env = any> = Context<E, '/api/auth/session'>
 export type LogoutContext<E extends Env = any> = Context<E, '/api/auth/logout'>
+export type TrackAnalyticsEventContext<E extends Env = any> = Context<E, '/api/analytics/events', { in: { json: TrackAnalyticsEventBody, }, out: { json: TrackAnalyticsEventBody, } }>
+export type ListAnalyticsSubjectsContext<E extends Env = any> = Context<E, '/api/analytics/subjects', { in: { query: ListAnalyticsSubjectsParams, }, out: { query: ListAnalyticsSubjectsParams, } }>
+export type ListAnalyticsEventsContext<E extends Env = any> = Context<E, '/api/analytics/subjects/:subjectId/events', { in: { param: {
+ subjectId: string,
+ },query: ListAnalyticsEventsParams, }, out: { param: {
+ subjectId: string,
+ },query: ListAnalyticsEventsParams, } }>
+export type GetAnalyticsReportContext<E extends Env = any> = Context<E, '/api/analytics/report', { in: { query: GetAnalyticsReportParams, }, out: { query: GetAnalyticsReportParams, } }>
 export type ListFavoritesContext<E extends Env = any> = Context<E, '/api/favorites'>
 export type CountFavoritesContext<E extends Env = any> = Context<E, '/api/favorites/count'>
 export type AddFavoriteContext<E extends Env = any> = Context<E, '/api/favorites/:showId', { in: { param: {

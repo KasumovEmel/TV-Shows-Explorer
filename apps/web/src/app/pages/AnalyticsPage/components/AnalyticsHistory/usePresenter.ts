@@ -1,0 +1,60 @@
+import { useCallback } from 'react';
+
+import { useAnalyticsPages } from '../../logic/hooks/useAnalyticsPages';
+import { loadAnalyticsHistory } from '../../logic/tasks/loadAnalyticsHistory';
+import { describeAnalyticsEvent } from './logic/utils/describeAnalyticsEvent';
+import { EVENTS, useTrackAnalytics } from '@/lib/analytics';
+import { useTranslation } from '@/lib/localization';
+import type { LoadAnalyticsPage } from '../../types';
+import type { AnalyticsHistoryProps } from './types';
+
+
+export function usePresenter({ subjectId, name, signal, onSessionError }: AnalyticsHistoryProps) {
+  const { t, language } = useTranslation();
+  const { track } = useTrackAnalytics();
+
+  const load = useCallback(
+    (options: LoadAnalyticsPage) => loadAnalyticsHistory({ ...options, subjectId }),
+    [subjectId],
+  );
+
+  const { data, isLoading, failure, more, retry } = useAnalyticsPages({
+    signal,
+    load,
+    onError: onSessionError,
+    isKnownMissing: true,
+  });
+  const isMissing = failure?.status === 404 && failure.cursor === null;
+  const formatter = new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeStyle: 'medium' });
+
+  function recordPage(isStarted: boolean) {
+    if (isStarted) {
+      track({ event: EVENTS.analyticsPageRequested, context: { area: 'events' } });
+    }
+  }
+
+  return {
+    title: t('analytics.activity', { name }),
+    events: data?.items.map((event) => ({
+      id: event.eventId,
+      dateTime: new Date(event.occurredAt).toISOString(),
+      time: formatter.format(event.occurredAt),
+      description: describeAnalyticsEvent({ event, t }),
+    })),
+    isMissing,
+    missingLabel: t('analytics.historyMissing'),
+    refreshLabel: t('analytics.refreshSubjects'),
+    emptyLabel: data && !data.items.length ? t('analytics.historyEmpty') : null,
+    status: {
+      isLoading,
+      isFailed: !!failure,
+      isMoreAvailable: !!data?.nextCursor,
+      loadingLabel: t('analytics.loadingEvents'),
+      errorLabel: t(failure?.cursor ? 'analytics.moreEventsError' : 'analytics.eventsError'),
+      retryLabel: t('analytics.retryEvents'),
+      moreLabel: t('analytics.moreEvents'),
+      more: () => recordPage(more()),
+      retry: () => recordPage(retry() && !!failure?.cursor),
+    },
+  };
+}

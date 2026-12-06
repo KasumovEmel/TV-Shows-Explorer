@@ -178,6 +178,7 @@ export type LoginBody = {
 
 export type Login200 = {
   email: string;
+  analyticsScope: string;
 };
 
 export type Login400 = {
@@ -188,6 +189,505 @@ export type Login400 = {
 export type GetSession200 = {
   /** @nullable */
   email: string | null;
+  /** @nullable */
+  analyticsScope: string | null;
+};
+
+export type TrackAnalyticsEventBodyContext = {
+  /** Email from the current session or an empty string for a guest. */
+  email: string;
+  /** True for a guest. */
+  anonymous: boolean;
+};
+
+export type TrackAnalyticsEventBody = ({
+  type: 'app_opened';
+  params: { [key: string]: never };
+} | {
+  type: 'page_viewed';
+  params: {
+  screen: 'search' | 'login' | 'favorites' | 'analytics';
+};
+} | {
+  type: 'page_left';
+  params: {
+  screen: 'search' | 'login' | 'favorites' | 'analytics';
+  reason: 'navigation' | 'pagehide';
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  sessionDurationMs: number;
+};
+} | {
+  type: 'home_clicked';
+  params: { [key: string]: never };
+} | {
+  type: 'favorites_clicked';
+  params: { [key: string]: never };
+} | {
+  type: 'header_menu_clicked';
+  params: {
+  isOpen: boolean;
+};
+} | {
+  type: 'field_edited';
+  params: {
+  field: 'search' | 'email';
+};
+} | {
+  type: 'search_cleared';
+  params: { [key: string]: never };
+} | {
+  type: 'search_retried';
+  params: {
+  area: 'search' | 'pagination';
+};
+} | {
+  type: 'genre_filter_clicked';
+  params: {
+  genre: 'Drama' | 'Crime' | 'Thriller' | 'Action' | 'Adventure' | 'Anime' | 'Children' | 'Comedy' | 'DIY' | 'Espionage' | 'Family' | 'Fantasy' | 'Food' | 'History' | 'Horror' | 'Legal' | 'Medical' | 'Music' | 'Mystery' | 'Nature' | 'Romance' | 'Science-Fiction' | 'Sports' | 'Supernatural' | 'Travel' | 'War' | 'Western' | 'Adult' | 'all' | 'other';
+};
+} | {
+  type: 'genre_changed';
+  params: {
+  genre: 'Drama' | 'Crime' | 'Thriller' | 'Action' | 'Adventure' | 'Anime' | 'Children' | 'Comedy' | 'DIY' | 'Espionage' | 'Family' | 'Fantasy' | 'Food' | 'History' | 'Horror' | 'Legal' | 'Medical' | 'Music' | 'Mystery' | 'Nature' | 'Romance' | 'Science-Fiction' | 'Sports' | 'Supernatural' | 'Travel' | 'War' | 'Western' | 'Adult' | 'all' | 'other';
+};
+} | {
+  type: 'pagination_clicked';
+  params: {
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  page: number;
+};
+} | {
+  type: 'page_opened';
+  params: {
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  page: number;
+  method: 'number' | 'scroll';
+};
+} | {
+  type: 'favorite_clicked';
+  params: {
+  /**
+     * @maxLength 16
+     * @pattern ^[1-9][0-9]*$
+     */
+  showId: string;
+  action: 'add' | 'remove' | 'retry';
+};
+} | {
+  type: 'language_changed';
+  params: {
+  language: 'en' | 'ru';
+};
+} | {
+  type: 'theme_changed';
+  params: {
+  mode: 'system' | 'light' | 'dark';
+};
+} | {
+  type: 'card_layout_changed';
+  params: {
+  layout: 'list' | 'grid';
+};
+} | {
+  type: 'catalog_source_opened';
+  params: {
+  source: 'tvmaze';
+};
+} | {
+  type: 'analytics_history_selected';
+  params: {
+  group: 'profile' | 'guests';
+};
+} | {
+  type: 'analytics_page_requested';
+  params: {
+  area: 'subjects' | 'events';
+};
+} | {
+  type: 'search_started';
+  params: {
+  method: 'enter' | 'debounce';
+  /**
+     * @minLength 1
+     * @maxLength 400
+     */
+  query?: string;
+};
+}) & ({
+  eventId: string;
+  /**
+     * @minimum 0
+     * @maximum 8640000000000000
+     */
+  occurredAt: number;
+  /** @nullable */
+  analyticsScope: string | null;
+  context: TrackAnalyticsEventBodyContext;
+});
+
+export type TrackAnalyticsEvent400 = {
+  code: string;
+  message: string;
+};
+
+export type TrackAnalyticsEvent413 = {
+  code: string;
+  message: string;
+};
+
+export type TrackAnalyticsEvent415 = {
+  code: string;
+  message: string;
+};
+
+export type TrackAnalyticsEvent500 = {
+  code: string;
+  message: string;
+};
+
+export type ListAnalyticsSubjectsParams = {
+  /**
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
+  /**
+   * @minLength 1
+   * @maxLength 512
+   */
+  cursor?: string;
+};
+
+export type ListAnalyticsSubjects200ItemsItem = {
+  /** @pattern ^[a-f0-9]{64}$ */
+  subjectId: string;
+  /** @pattern ^[A-F0-9]{12}$ */
+  label: string;
+  email?: string;
+  /** @minimum 1 */
+  eventCount: number;
+};
+
+export type ListAnalyticsSubjects200GuestsSubjectId = typeof ListAnalyticsSubjects200GuestsSubjectId[keyof typeof ListAnalyticsSubjects200GuestsSubjectId];
+
+
+export const ListAnalyticsSubjects200GuestsSubjectId = {
+  guests: 'guests',
+} as const;
+
+export type ListAnalyticsSubjects200Guests = {
+  subjectId: ListAnalyticsSubjects200GuestsSubjectId;
+  /** @minimum 0 */
+  eventCount: number;
+};
+
+export type ListAnalyticsSubjects200 = {
+  items: ListAnalyticsSubjects200ItemsItem[];
+  guests: ListAnalyticsSubjects200Guests;
+  /** @nullable */
+  nextCursor: string | null;
+};
+
+export type ListAnalyticsSubjects400 = {
+  code: string;
+  message: string;
+};
+
+export type ListAnalyticsSubjects401 = {
+  code: string;
+  message: string;
+};
+
+export type ListAnalyticsSubjects500 = {
+  code: string;
+  message: string;
+};
+
+export type ListAnalyticsEventsParams = {
+  /**
+   * @minimum 1
+   * @maximum 100
+   */
+  limit?: number;
+  /**
+   * @minLength 1
+   * @maxLength 512
+   */
+  cursor?: string;
+};
+
+export type ListAnalyticsEvents200ItemsItemContext = {
+  anonymous: boolean;
+};
+
+export type ListAnalyticsEvents200ItemsItem = ({
+  type: 'app_opened';
+  params: { [key: string]: never };
+} | {
+  type: 'page_viewed';
+  params: {
+  screen: 'search' | 'login' | 'favorites' | 'analytics';
+};
+} | {
+  type: 'page_left';
+  params: {
+  screen: 'search' | 'login' | 'favorites' | 'analytics';
+  reason: 'navigation' | 'pagehide';
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  sessionDurationMs: number;
+};
+} | {
+  type: 'home_clicked';
+  params: { [key: string]: never };
+} | {
+  type: 'favorites_clicked';
+  params: { [key: string]: never };
+} | {
+  type: 'header_menu_clicked';
+  params: {
+  isOpen: boolean;
+};
+} | {
+  type: 'field_edited';
+  params: {
+  field: 'search' | 'email';
+};
+} | {
+  type: 'search_cleared';
+  params: { [key: string]: never };
+} | {
+  type: 'search_retried';
+  params: {
+  area: 'search' | 'pagination';
+};
+} | {
+  type: 'genre_filter_clicked';
+  params: {
+  genre: 'Drama' | 'Crime' | 'Thriller' | 'Action' | 'Adventure' | 'Anime' | 'Children' | 'Comedy' | 'DIY' | 'Espionage' | 'Family' | 'Fantasy' | 'Food' | 'History' | 'Horror' | 'Legal' | 'Medical' | 'Music' | 'Mystery' | 'Nature' | 'Romance' | 'Science-Fiction' | 'Sports' | 'Supernatural' | 'Travel' | 'War' | 'Western' | 'Adult' | 'all' | 'other';
+};
+} | {
+  type: 'genre_changed';
+  params: {
+  genre: 'Drama' | 'Crime' | 'Thriller' | 'Action' | 'Adventure' | 'Anime' | 'Children' | 'Comedy' | 'DIY' | 'Espionage' | 'Family' | 'Fantasy' | 'Food' | 'History' | 'Horror' | 'Legal' | 'Medical' | 'Music' | 'Mystery' | 'Nature' | 'Romance' | 'Science-Fiction' | 'Sports' | 'Supernatural' | 'Travel' | 'War' | 'Western' | 'Adult' | 'all' | 'other';
+};
+} | {
+  type: 'pagination_clicked';
+  params: {
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  page: number;
+};
+} | {
+  type: 'page_opened';
+  params: {
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  page: number;
+  method: 'number' | 'scroll';
+};
+} | {
+  type: 'favorite_clicked';
+  params: {
+  /**
+     * @maxLength 16
+     * @pattern ^[1-9][0-9]*$
+     */
+  showId: string;
+  action: 'add' | 'remove' | 'retry';
+};
+} | {
+  type: 'language_changed';
+  params: {
+  language: 'en' | 'ru';
+};
+} | {
+  type: 'theme_changed';
+  params: {
+  mode: 'system' | 'light' | 'dark';
+};
+} | {
+  type: 'card_layout_changed';
+  params: {
+  layout: 'list' | 'grid';
+};
+} | {
+  type: 'catalog_source_opened';
+  params: {
+  source: 'tvmaze';
+};
+} | {
+  type: 'analytics_history_selected';
+  params: {
+  group: 'profile' | 'guests';
+};
+} | {
+  type: 'analytics_page_requested';
+  params: {
+  area: 'subjects' | 'events';
+};
+} | {
+  type: 'search_started';
+  params: {
+  method: 'enter' | 'debounce';
+};
+} | {
+  type: 'login_succeeded';
+  params: { [key: string]: never };
+} | {
+  type: 'logout_succeeded';
+  params: { [key: string]: never };
+} | {
+  type: 'favorite_changed';
+  params: {
+  /**
+     * @maxLength 16
+     * @pattern ^[1-9][0-9]*$
+     */
+  showId: string;
+  action: 'add' | 'remove';
+};
+}) & {
+  eventId: string;
+  /**
+     * @minimum 0
+     * @maximum 8640000000000000
+     */
+  occurredAt: number;
+  context: ListAnalyticsEvents200ItemsItemContext;
+};
+
+export type ListAnalyticsEvents200 = {
+  items: ListAnalyticsEvents200ItemsItem[];
+  /** @nullable */
+  nextCursor: string | null;
+};
+
+export type ListAnalyticsEvents400 = {
+  code: string;
+  message: string;
+};
+
+export type ListAnalyticsEvents401 = {
+  code: string;
+  message: string;
+};
+
+export type ListAnalyticsEvents404 = {
+  code: string;
+  message: string;
+};
+
+export type ListAnalyticsEvents500 = {
+  code: string;
+  message: string;
+};
+
+export type GetAnalyticsReportParams = {
+  metric: GetAnalyticsReportMetric;
+  period: GetAnalyticsReportPeriod;
+  groupBy: GetAnalyticsReportGroupBy;
+  audience: GetAnalyticsReportAudience;
+  /** @pattern ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ */
+  from?: string;
+  /** @pattern ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ */
+  to?: string;
+  /**
+   * @minLength 1
+   * @maxLength 32
+   */
+  detail?: string;
+};
+
+export type GetAnalyticsReportMetric = typeof GetAnalyticsReportMetric[keyof typeof GetAnalyticsReportMetric];
+
+
+export const GetAnalyticsReportMetric = {
+  visits: 'visits',
+  searches: 'searches',
+  favoritesAdded: 'favoritesAdded',
+  favoritesRemoved: 'favoritesRemoved',
+  screenViews: 'screenViews',
+  genres: 'genres',
+  pagination: 'pagination',
+  duration: 'duration',
+  language: 'language',
+  theme: 'theme',
+  layout: 'layout',
+} as const;
+
+export type GetAnalyticsReportPeriod = typeof GetAnalyticsReportPeriod[keyof typeof GetAnalyticsReportPeriod];
+
+
+export const GetAnalyticsReportPeriod = {
+  week: 'week',
+  month: 'month',
+  quarter: 'quarter',
+  custom: 'custom',
+} as const;
+
+export type GetAnalyticsReportGroupBy = typeof GetAnalyticsReportGroupBy[keyof typeof GetAnalyticsReportGroupBy];
+
+
+export const GetAnalyticsReportGroupBy = {
+  day: 'day',
+  audience: 'audience',
+  detail: 'detail',
+} as const;
+
+export type GetAnalyticsReportAudience = typeof GetAnalyticsReportAudience[keyof typeof GetAnalyticsReportAudience];
+
+
+export const GetAnalyticsReportAudience = {
+  all: 'all',
+  guests: 'guests',
+  accounts: 'accounts',
+} as const;
+
+export type GetAnalyticsReport200RowsItem = {
+  key: string;
+  /** @nullable */
+  value: number | null;
+  /** @minimum 0 */
+  sampleCount: number;
+};
+
+export type GetAnalyticsReport200 = {
+  /** @nullable */
+  total: number | null;
+  /** @minimum 0 */
+  sampleCount: number;
+  rows: GetAnalyticsReport200RowsItem[];
+};
+
+export type GetAnalyticsReport400 = {
+  code: string;
+  message: string;
+};
+
+export type GetAnalyticsReport401 = {
+  code: string;
+  message: string;
+};
+
+export type GetAnalyticsReport500 = {
+  code: string;
+  message: string;
 };
 
 export type ListFavorites200ItemsItem = {

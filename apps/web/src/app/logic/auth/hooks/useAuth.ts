@@ -6,7 +6,7 @@ import * as api from '@/api/generated/catalog';
 import { useRequestError } from '@/app/notifications';
 import { runAbortableRequest, useAbortScope } from '@/lib/abortableRequest';
 import { getHttpFailure } from '@/lib/http';
-import type { UserSession } from '../types';
+import type { SessionIdentity, UserSession } from '../types';
 import type { AbortRequest } from '@/lib/abortableRequest';
 import type { PageNavigationOptions } from '@/lib/navigation';
 
@@ -14,13 +14,15 @@ import type { PageNavigationOptions } from '@/lib/navigation';
 export function useAuth() {
   const [, navigate] = useLocation();
   const [session, setSession] = useState<UserSession | null>();
+  const [analyticsScope, setAnalyticsScope] = useState<SessionIdentity['analyticsScope']>();
   const [isPending, setPending] = useState(false);
   const abortOperation = useRef<AbortRequest | null>(null);
   const { renew, abort } = useAbortScope();
   const onError = useRequestError();
 
   const accept = useCallback(
-    (email: string | null) => {
+    ({ email, analyticsScope }: SessionIdentity) => {
+      setAnalyticsScope(analyticsScope);
       if (email) {
         setSession({ email, signal: renew() });
       } else {
@@ -34,9 +36,9 @@ export function useAuth() {
   useEffect(() => {
     abortOperation.current = runAbortableRequest({
       run: (signal) => api.getSession({ signal }),
-      onSuccess: ({ data }) => accept(data.email),
+      onSuccess: ({ data }) => accept(data),
       onError: (error) => {
-        accept(null);
+        accept({ email: null, analyticsScope: false });
         onError(error);
       },
     }).abort;
@@ -49,15 +51,18 @@ export function useAuth() {
       return;
     }
     abortOperation.current?.();
+    if (analyticsScope === undefined) {
+      setAnalyticsScope(false);
+    }
     setPending(true);
     abortOperation.current = runAbortableRequest({
       run: async (signal) => {
         if (email !== undefined) {
-          return (await api.login({ email }, { signal })).email;
+          return await api.login({ email }, { signal });
         }
         await api.logout({ signal });
 
-        return null;
+        return { email: null, analyticsScope: null };
       },
       onSuccess: ({ data, signal }) => {
         const options: PageNavigationOptions = {
@@ -81,10 +86,10 @@ export function useAuth() {
     }).abort;
   }
 
-  const onFavoriteError = useCallback(
+  const onSessionError = useCallback(
     (error: unknown) => {
       if (getHttpFailure(error)?.status === 401) {
-        accept(null);
+        accept({ email: null, analyticsScope: null });
       } else {
         onError(error);
       }
@@ -94,9 +99,10 @@ export function useAuth() {
 
   return {
     session,
+    analyticsScope,
     isPending,
     login: (email: string) => change(email),
     logout: () => change(),
-    onFavoriteError,
+    onSessionError,
   };
 }

@@ -1,0 +1,111 @@
+PageViewed:
+  type: object
+  required: [type, params]
+  properties:
+    type: { type: string, enum: [page_viewed] }
+    params:
+      type: object
+      additionalProperties: false
+      required: [screen]
+      properties:
+        screen: { type: string, enum: [search, login, favorites, analytics] }
+FieldEdited:
+  type: object
+  required: [type, params]
+  properties:
+    type: { type: string, enum: [field_edited] }
+    params:
+      type: object
+      additionalProperties: false
+      required: [field]
+      properties:
+        field: { type: string, enum: [search, email] }
+SearchCleared:
+  type: object
+  required: [type, params]
+  properties:
+    type: { type: string, enum: [search_cleared] }
+    params:
+      type: object
+      additionalProperties: false
+      maxProperties: 0
+SearchStarted:
+  type: object
+  required: [type, params]
+  properties:
+    type: { type: string, enum: [search_started] }
+    params:
+      type: object
+      additionalProperties: false
+      required: [method]
+      properties:
+        method: { type: string, enum: [enter, debounce] }
+SearchSubmitted:
+  type: object
+  required: [type, params]
+  properties:
+    type: { type: string, enum: [search_started] }
+    params:
+      type: object
+      additionalProperties: false
+      required: [method]
+      properties:
+        method: { type: string, enum: [enter, debounce] }
+        query: { type: string, minLength: 1, maxLength: 400 }
+SearchRetried:
+  type: object
+  required: [type, params]
+  properties:
+    type: { type: string, enum: [search_retried] }
+    params:
+      type: object
+      additionalProperties: false
+      required: [area]
+      properties:
+        area: { type: string, enum: [search, pagination] }
+GenreChanged:
+  type: object
+  required: [type, params]
+  properties:
+    type: { type: string, enum: [genre_changed] }
+    params:
+      type: object
+      additionalProperties: false
+      required: [genre]
+      properties:
+        genre: { $ref: './analytics-values.yaml#/AnalyticsGenre' }
+PageOpened:
+  type: object
+  required: [type, params]
+  properties:
+    type: { type: string, enum: [page_opened] }
+    params:
+      type: object
+      additionalProperties: false
+      required: [page, method]
+      properties:
+        page: { $ref: './analytics-values.yaml#/AnalyticsPageNumber' }
+        method: { type: string, enum: [number, scroll] }
+FavoriteClicked:
+  type: object
+  required: [type, params]
+  properties:
+    type: { type: string, enum: [favorite_clicked] }
+    params:
+      type: object
+      additionalProperties: false
+      required: [showId, action]
+      properties:
+        showId: { $ref: './analytics-values.yaml#/AnalyticsShowId' }
+        action: { type: string, enum: [add, remove, retry] }
+LanguageChanged:
+  type: object
+  required: [type, params]
+  properties:
+    type: { type: string, enum: [language_changed] }
+    params:
+      type: object
+      additionalProperties: false
+      required: [language]
+      properties:
+        language: { type: string, enum: [en, ru] }

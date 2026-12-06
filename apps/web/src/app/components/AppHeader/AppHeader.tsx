@@ -13,16 +13,17 @@ import styles from './styles.module.css';
 
 
 export function AppHeader({
+  isAnalyticsPage,
   isFavoritesPage = false,
   isLoginPage,
   count,
   account,
 }: AppHeaderProps) {
-  const { path, login } = usePresenter();
+  const { path, login, adminConsole, onHomeClick } = usePresenter();
 
   return (
     <header className={styles.toolbar}>
-      <Link href="/" asChild>
+      <Link href="/" asChild onClick={onHomeClick}>
         <Brand isCompactOnMobile={!!account.email} />
       </Link>
       <div className={styles.controls}>
@@ -46,7 +47,12 @@ export function AppHeader({
         <SettingsMenu key={path} account={account}>
           <LanguageSelector />
           <ThemeSelector />
-          <CardLayoutSelector />
+          <CardLayoutSelector isAnalyticsPage={isAnalyticsPage} />
+          {account.email && (
+            <Link href="/admin/analytics" aria-current={isAnalyticsPage ? 'page' : undefined}>
+              {adminConsole}
+            </Link>
+          )}
         </SettingsMenu>
       </div>
     </header>

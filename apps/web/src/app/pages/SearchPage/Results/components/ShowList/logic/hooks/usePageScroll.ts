@@ -12,8 +12,14 @@ export function usePageScroll({ list, jumpY, opened, pages, open }: PageScrollPa
     let touchY = 0;
 
     // Each boundary belongs to one rendered group. Repeated events before a render are idempotent.
-    const atEnd = () =>
-      (list.current?.getBoundingClientRect().bottom ?? Infinity) <= window.innerHeight + 2;
+    function atEnd() {
+      const groups = list.current;
+
+      return (
+        !!groups?.getClientRects().length &&
+        groups.getBoundingClientRect().bottom <= window.innerHeight + 2
+      );
+    }
 
     function advance() {
       if (atEnd()) {

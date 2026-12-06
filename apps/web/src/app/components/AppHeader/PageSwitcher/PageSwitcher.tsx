@@ -11,10 +11,10 @@ import styles from './styles.module.css';
 const favoritesPath = '/favorites';
 
 export function PageSwitcher(props: PageSwitcherProps) {
-  const { current, label, count } = usePresenter(props);
+  const { current, label, count, onClick } = usePresenter(props);
 
   return (
-    <Link href={favoritesPath} asChild>
+    <Link href={favoritesPath} asChild onClick={onClick}>
       <Button
         variant="framedIcon"
         isTransparent

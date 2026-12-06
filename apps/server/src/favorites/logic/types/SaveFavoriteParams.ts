@@ -7,4 +7,5 @@ export interface SaveFavoriteParams {
   session: string;
   id: string;
   loadShow: (id: string) => Promise<Show>;
+  onSaved: (email: string) => void;
 }

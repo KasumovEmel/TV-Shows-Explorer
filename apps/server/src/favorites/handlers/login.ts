@@ -12,7 +12,7 @@ export function login(c: LoginContext<ServerEnv>) {
   if (!z.email().safeParse(email).success) {
     throw new ApiFailure({ status: 400, code: 'invalid_input', message: 'Invalid email' });
   }
-  const token = c.var.favorites.login(email);
+  const { token, analyticsScope } = c.var.favorites.login(email);
   c.var.favorites.logout(c.var.token);
   writeSessionCookie({
     context: c,
@@ -20,6 +20,7 @@ export function login(c: LoginContext<ServerEnv>) {
     isSecure: c.var.isCookieSecure,
     maxAge: sessionLifetimeSeconds,
   });
+  c.var.recordConfirmedAnalytics({ email, action: { type: 'login_succeeded', params: {} } });
 
-  return c.json({ email });
+  return c.json({ email, analyticsScope });
 }

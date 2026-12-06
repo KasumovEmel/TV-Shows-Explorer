@@ -3,6 +3,8 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { useMorePages } from './logic/hooks/useMorePages';
 import { usePageScroll } from './logic/hooks/usePageScroll';
 import { usePageViewport } from './logic/hooks/usePageViewport';
+import { isAnalyticsSearchVisible } from '@/app/logic/analytics';
+import { EVENTS, useTrackAnalytics } from '@/lib/analytics';
 import { useTranslation } from '@/lib/localization';
 import type { PageJump } from './components/PageNav';
 import type { ShowListProps } from './types';
@@ -10,12 +12,14 @@ import type { ShowListProps } from './types';
 
 export function usePresenter(props: ShowListProps) {
   const { t } = useTranslation();
+  const { track } = useTrackAnalytics();
   const { isLoading } = props;
   const { groups: pageCards, total, pages, open, isFailed, retry } = useMorePages(props);
   const [current, setCurrent] = useState(1);
   const list = useRef<HTMLDivElement>(null),
     bar = useRef<HTMLDivElement>(null);
   const pendingJump = useRef<PageJump | null>(null);
+  const pendingScroll = useRef<number | null>(null);
   const shown = pageCards.reduce((sum, group) => sum + group.items.length, 0);
   const visible = pageCards.length;
   const groups = pageCards.map(({ items: cards }, i) => ({
@@ -26,10 +30,15 @@ export function usePresenter(props: ShowListProps) {
   }));
 
   function jump({ page, isKeyboardNavigation }: PageJump) {
+    track({ event: EVENTS.paginationClicked, context: { page } });
+    pendingScroll.current = null;
     open(page);
     if (page <= visible) {
       pendingJump.current = null;
-      jumpToPage({ page, isKeyboardNavigation });
+      const isJumped = jumpToPage({ page, isKeyboardNavigation });
+      if (isJumped && page !== current && isAnalyticsSearchVisible()) {
+        track({ event: EVENTS.pageOpened, context: { page, method: 'number' } });
+      }
     } else {
       pendingJump.current = { page, isKeyboardNavigation };
     }
@@ -50,6 +59,7 @@ export function usePresenter(props: ShowListProps) {
     pages,
     open: (page) => {
       if (!pendingJump.current) {
+        pendingScroll.current = page;
         open(page);
       }
     },
@@ -57,15 +67,27 @@ export function usePresenter(props: ShowListProps) {
 
   useLayoutEffect(() => {
     const target = pendingJump.current;
-    if (target && target.page <= visible) {
+    if (target && target.page <= visible && jumpToPage(target)) {
       pendingJump.current = null;
-      jumpToPage({ page: target.page, isKeyboardNavigation: target.isKeyboardNavigation });
+      if (isAnalyticsSearchVisible()) {
+        track({ event: EVENTS.pageOpened, context: { page: target.page, method: 'number' } });
+      }
     }
-  }, [visible, jumpToPage]);
+    const scrolledPage = pendingScroll.current;
+    if (scrolledPage && scrolledPage <= visible) {
+      pendingScroll.current = null;
+      if (isAnalyticsSearchVisible()) {
+        track({ event: EVENTS.pageOpened, context: { page: scrolledPage, method: 'scroll' } });
+      }
+    }
+  }, [visible, jumpToPage, track]);
 
   return {
     isFailed,
-    retry,
+    retry: () => {
+      track({ event: EVENTS.searchRetried, context: { area: 'pagination' } });
+      retry();
+    },
     isLoading,
     heading: t('catalog.results'),
     count: t('catalog.count', { count: total }),

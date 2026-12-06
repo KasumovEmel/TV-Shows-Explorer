@@ -6,8 +6,14 @@
  */
 import type {
   CountFavorites200,
+  GetAnalyticsReport200,
+  GetAnalyticsReportParams,
   GetSession200,
   Health200,
+  ListAnalyticsEvents200,
+  ListAnalyticsEventsParams,
+  ListAnalyticsSubjects200,
+  ListAnalyticsSubjectsParams,
   ListFavorites200,
   Login200,
   LoginBody,
@@ -17,7 +23,8 @@ import type {
   ReportCspViolationBodyOne,
   ReportCspViolationBodyTwo,
   SearchShows200,
-  SearchShowsParams
+  SearchShowsParams,
+  TrackAnalyticsEventBody
 } from './catalog.schemas';
 
 import { request } from '@/lib/http';
@@ -98,6 +105,48 @@ export const logout = (
       options);
     }
 
+export const trackAnalyticsEvent = (
+    trackAnalyticsEventBody: TrackAnalyticsEventBody,
+ options?: SecondParameter<typeof request<void>>,) => {
+      return request<void>(
+      {url: `/api/analytics/events`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: trackAnalyticsEventBody
+    },
+      options);
+    }
+
+export const listAnalyticsSubjects = (
+    params?: ListAnalyticsSubjectsParams,
+ options?: SecondParameter<typeof request<ListAnalyticsSubjects200>>,) => {
+      return request<ListAnalyticsSubjects200>(
+      {url: `/api/analytics/subjects`, method: 'GET',
+        params
+    },
+      options);
+    }
+
+export const listAnalyticsEvents = (
+    subjectId: string,
+    params?: ListAnalyticsEventsParams,
+ options?: SecondParameter<typeof request<ListAnalyticsEvents200>>,) => {
+      return request<ListAnalyticsEvents200>(
+      {url: `/api/analytics/subjects/${subjectId}/events`, method: 'GET',
+        params
+    },
+      options);
+    }
+
+export const getAnalyticsReport = (
+    params: GetAnalyticsReportParams,
+ options?: SecondParameter<typeof request<GetAnalyticsReport200>>,) => {
+      return request<GetAnalyticsReport200>(
+      {url: `/api/analytics/report`, method: 'GET',
+        params
+    },
+      options);
+    }
+
 export const listFavorites = (
 
  options?: SecondParameter<typeof request<ListFavorites200>>,) => {
@@ -150,6 +199,10 @@ export type SearchShowsResult = NonNullable<Awaited<ReturnType<typeof searchShow
 export type LoginResult = NonNullable<Awaited<ReturnType<typeof login>>>
 export type GetSessionResult = NonNullable<Awaited<ReturnType<typeof getSession>>>
 export type LogoutResult = NonNullable<Awaited<ReturnType<typeof logout>>>
+export type TrackAnalyticsEventResult = NonNullable<Awaited<ReturnType<typeof trackAnalyticsEvent>>>
+export type ListAnalyticsSubjectsResult = NonNullable<Awaited<ReturnType<typeof listAnalyticsSubjects>>>
+export type ListAnalyticsEventsResult = NonNullable<Awaited<ReturnType<typeof listAnalyticsEvents>>>
+export type GetAnalyticsReportResult = NonNullable<Awaited<ReturnType<typeof getAnalyticsReport>>>
 export type ListFavoritesResult = NonNullable<Awaited<ReturnType<typeof listFavorites>>>
 export type CountFavoritesResult = NonNullable<Awaited<ReturnType<typeof countFavorites>>>
 export type AddFavoriteResult = NonNullable<Awaited<ReturnType<typeof addFavorite>>>

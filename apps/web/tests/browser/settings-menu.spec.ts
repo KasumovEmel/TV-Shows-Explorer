@@ -18,6 +18,7 @@ for (const width of [320, 1280]) {
     await expect(header.getByRole('link', { name: 'Избранное' })).toHaveCount(0);
     await menu.press('Space');
     await expect(panel.getByRole('button')).toHaveCount(2);
+    await expect(panel.getByRole('link', { name: 'Админ-консоль' })).toHaveCount(0);
     await expect(panel.getByText('Русский', { exact: true })).toBeVisible();
     await expect(panel.getByText('Системная', { exact: true })).toBeVisible();
     await expect(panel.getByRole('switch', { name: 'Сетка афиш' })).not.toBeChecked();
@@ -41,6 +42,10 @@ for (const width of [320, 1280]) {
     await menu.click();
     await expect(panel.getByRole('button')).toHaveCount(3);
     await expect(panel.getByRole('button', { name: 'Выйти' })).toBeVisible();
+    await expect(panel.getByRole('link', { name: 'Админ-консоль' })).toHaveAttribute(
+      'href',
+      '/admin/analytics',
+    );
     const bounds = await panel.boundingBox();
     expect(bounds!.x).toBeGreaterThanOrEqual(0);
     expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width);

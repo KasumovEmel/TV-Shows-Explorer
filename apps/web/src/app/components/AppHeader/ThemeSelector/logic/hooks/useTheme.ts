@@ -11,6 +11,8 @@ export function useTheme() {
     const next = cycleTheme(mode);
     applyTheme(next);
     setMode(next);
+
+    return next;
   }
 
   return { mode, onToggleTheme };

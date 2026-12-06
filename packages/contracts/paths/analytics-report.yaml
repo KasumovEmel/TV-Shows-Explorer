@@ -1,0 +1,67 @@
+get:
+  operationId: getAnalyticsReport
+  security: [{ session: [] }]
+  parameters:
+    - name: metric
+      in: query
+      required: true
+      schema:
+        type: string
+        enum:
+          [
+            visits,
+            searches,
+            favoritesAdded,
+            favoritesRemoved,
+            screenViews,
+            genres,
+            pagination,
+            duration,
+            language,
+            theme,
+            layout,
+          ]
+    - name: period
+      in: query
+      required: true
+      schema: { type: string, enum: [week, month, quarter, custom] }
+    - name: groupBy
+      in: query
+      required: true
+      schema: { type: string, enum: [day, audience, detail] }
+    - name: audience
+      in: query
+      required: true
+      schema: { type: string, enum: [all, guests, accounts] }
+    - name: from
+      in: query
+      schema: { type: string, pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' }
+    - name: to
+      in: query
+      schema: { type: string, pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' }
+    - name: detail
+      in: query
+      schema: { type: string, minLength: 1, maxLength: 32 }
+  responses:
+    '200':
+      description: Aggregated events in the selected UTC period.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [total, sampleCount, rows]
+            properties:
+              total: { type: number, nullable: true }
+              sampleCount: { type: integer, minimum: 0 }
+              rows:
+                type: array
+                items:
+                  type: object
+                  required: [key, value, sampleCount]
+                  properties:
+                    key: { type: string }
+                    value: { type: number, nullable: true }
+                    sampleCount: { type: integer, minimum: 0 }
+    '400': { $ref: '../errors.yaml#/E400' }
+    '401': { $ref: '../errors.yaml#/E401' }
+    '500': { $ref: '../errors.yaml#/E500' }

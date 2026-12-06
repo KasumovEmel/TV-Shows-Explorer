@@ -1,12 +1,14 @@
 import { useState } from 'react';
 
 import { useSearchPage } from './logic/hooks/useSearchPage';
+import { EVENTS, useTrackAnalytics } from '@/lib/analytics';
 import { useTranslation } from '@/lib/localization';
 import type { ResultsProps } from './types';
 
 
 export function usePresenter({ search, criteria, isEntering, selectGenre }: ResultsProps) {
   const { t } = useTranslation();
+  const { track } = useTrackAnalytics();
   const { data, isFailed, retry } = useSearchPage({
     criteria: search ? criteria : null,
     signal: search?.signal,
@@ -53,6 +55,9 @@ export function usePresenter({ search, criteria, isEntering, selectGenre }: Resu
       hint: t('catalog.retrySearch'),
       retry: t('catalog.retry'),
     },
-    retry,
+    retry: () => {
+      track({ event: EVENTS.searchRetried, context: { area: 'search' } });
+      retry();
+    },
   };
 }

@@ -71,7 +71,7 @@ export function usePageViewport({ list, bar, opened, pages, select }: PageViewpo
       const group = list.current?.children[page - 1];
       const toolbar = bar.current;
       if (!(group instanceof HTMLElement) || !toolbar) {
-        return;
+        return false;
       }
       window.scrollTo(0, window.scrollY + group.getBoundingClientRect().top - toolbar.offsetHeight);
       jumpY.current = window.scrollY;
@@ -79,6 +79,8 @@ export function usePageViewport({ list, bar, opened, pages, select }: PageViewpo
       if (isKeyboardNavigation) {
         group.focus({ preventScroll: true });
       }
+
+      return true;
     },
     [list, bar, select],
   );

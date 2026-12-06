@@ -1,0 +1,85 @@
+{
+  "title": "Analytics",
+  "adminConsole": "Admin console",
+  "subjects": "Users",
+  "guests": "Guests",
+  "profile": "User {{label}}",
+  "cardGrid": "Card grid",
+  "eventCount_one": "{{count}} event",
+  "eventCount_other": "{{count}} events",
+  "pickSubject": "Select a user or Guests to see their activity.",
+  "noProfiles": "No signed-in users have activity yet.",
+  "loadingSubjects": "Loading users…",
+  "subjectsError": "Could not load users.",
+  "moreSubjectsError": "Could not load more users.",
+  "moreSubjects": "Show more users",
+  "retrySubjects": "Retry loading users",
+  "refreshSubjects": "Refresh users",
+  "activity": "Activity for {{name}}",
+  "loadingEvents": "Loading activity…",
+  "historyEmpty": "No activity yet.",
+  "historyMissing": "This user’s activity is no longer available.",
+  "eventsError": "Could not load activity.",
+  "moreEventsError": "Could not load more activity.",
+  "moreEvents": "Show more activity",
+  "retryEvents": "Retry loading activity",
+  "event": {
+    "appOpened": "Opened the app",
+    "pageLeft": "Left {{screen}} after {{seconds}} s in the app",
+    "leftScreen": {
+      "search": "search",
+      "login": "the sign-in page",
+      "favorites": "favorites",
+      "analytics": "analytics"
+    },
+    "homeClicked": "Clicked Home in the header",
+    "favoritesClicked": "Clicked Favorites in the header",
+    "menu": { "opened": "Opened the header menu", "closed": "Closed the header menu" },
+    "paginationClicked": "Clicked page {{page}}",
+    "genreClick": {
+      "all": "Clicked All genres",
+      "other": "Clicked another genre",
+      "selected": "Clicked the {{genre}} filter"
+    },
+    "screen": {
+      "search": "Opened search",
+      "login": "Opened the sign-in page",
+      "favorites": "Opened favorites",
+      "analytics": "Opened analytics"
+    },
+    "field": { "search": "Edited the search field", "email": "Edited the email field" },
+    "clear": "Cleared the search field",
+    "search": {
+      "enter": "Started a search with Enter",
+      "debounce": "Started a search after typing"
+    },
+    "retry": { "search": "Retried the search", "pagination": "Retried loading a page" },
+    "genre": {
+      "all": "Cleared the genre filter",
+      "other": "Selected another genre",
+      "selected": "Selected the {{genre}} genre"
+    },
+    "page": { "number": "Opened page {{page}}", "scroll": "Opened page {{page}} by scrolling" },
+    "favoriteClick": {
+      "add": "Clicked Save for show #{{showId}}",
+      "remove": "Clicked Remove for show #{{showId}}",
+      "retry": "Retried loading favorites from show #{{showId}}"
+    },
+    "favoriteChange": {
+      "add": "Added show #{{showId}} to favorites",
+      "remove": "Removed show #{{showId}} from favorites"
+    },
+    "language": { "en": "Switched to English", "ru": "Switched to Russian" },
+    "theme": {
+      "system": "Selected the system theme",
+      "light": "Selected the light theme",
+      "dark": "Selected the dark theme"
+    },
+    "layout": { "list": "Switched cards to a list", "grid": "Switched cards to a grid" },
+    "source": "Opened the TVmaze link",
+    "history": { "profile": "Selected a user’s activity", "guests": "Selected guest activity" },
+    "more": { "subjects": "Requested more users", "events": "Requested more activity" },
+    "login": "Signed in",
+    "logout": "Signed out"
+  }
+}
