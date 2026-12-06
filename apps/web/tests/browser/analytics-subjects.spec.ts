@@ -79,7 +79,9 @@ test('следующая страница профилей сохраняет в
 test('потеря действующей сессии закрывает панель при чтении следующей истории', async ({
   page,
 }) => {
+  const profiles = page.waitForResponse('**/api/analytics/subjects');
   await page.goto('/admin/analytics');
+  expect((await profiles).status()).toBe(200);
   const guest = page.getByRole('button', { name: 'Guests', exact: true });
   await expect(guest).toBeVisible();
   expect((await page.request.post('/api/auth/logout')).status()).toBe(204);
