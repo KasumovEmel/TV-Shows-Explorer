@@ -5,7 +5,7 @@ import { languageNames, languageStorageKey } from '../constants';
 import { getPreferredLanguage } from '../core/getPreferredLanguage';
 import { setLanguage } from '../core/setLanguage';
 import en from '../locales/en';
-import { readStoredValue } from '@/lib/storage';
+import { readStoredValue } from '~/lib/storage';
 
 
 export async function initializeI18n() {

@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { changeFavorite } from '../src/app/logic/favorites/tasks/changeFavorite';
-import { listFavorites } from '../src/app/logic/favorites/tasks/listFavorites';
-import { selectGenre } from '../src/app/pages/SearchPage/logic/tasks/selectGenre';
-import { loadSearchPage } from '../src/app/pages/SearchPage/Results/logic/tasks/loadSearchPage';
+import { changeFavorite } from '~/domains/catalog/features/favorites/logic/tasks/changeFavorite';
+import { listFavorites } from '~/domains/catalog/features/favorites/logic/tasks/listFavorites';
+import { selectGenre } from '~/routes/SearchPage/logic/tasks/selectGenre';
+import { loadSearchPage } from '~/routes/SearchPage/Results/logic/tasks/loadSearchPage';
 
 
 void test('search and genre tasks operate on plain criteria', async () => {

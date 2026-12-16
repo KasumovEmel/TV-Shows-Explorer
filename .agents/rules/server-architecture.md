@@ -12,7 +12,7 @@ alwaysApply: false
 
 ## Как выбрать владельца
 
-Пути в этом разделе отсчитываются от `apps/server/src/`. Другие модули подключают опубликованные имена через `index.ts` конкретного владельца. Это рабочие модули сервера. Правило об отсутствии сводного входа у клиентской группы `modules/<область>/` здесь не применяется.
+Пути в этом разделе отсчитываются от `apps/server/src/`. Другие модули подключают опубликованные имена через `index.ts` конкретного владельца. Это рабочие модули сервера. Правило об отсутствии сводного входа у клиентской группы `domains/<область>/` здесь не применяется.
 
 | Где менять                                                   | Что принадлежит модулю                                  |
 | ------------------------------------------------------------ | ------------------------------------------------------- |
@@ -37,13 +37,13 @@ alwaysApply: false
 
 1. [searchShows](../../apps/server/src/catalog/handlers/searchShows.ts) получает проверенные параметры из контекста и возвращает JSON.
 2. [ShowCatalog.search](../../apps/server/src/catalog/ShowCatalog.ts) передаёт критерии, кеши и источник данных в `searchCatalog`.
-3. [searchCatalog](../../apps/server/src/catalog/logic/tasks/searchCatalog.ts) ищет выдачу по названию без крайних пробелов. При отсутствии готового результата [CatalogCache](../../apps/server/src/catalog/CatalogCache.ts) переиспользует активную загрузку по тому же ключу либо запускает новую через `api.search`.
+3. [searchCatalog](../../apps/server/src/catalog/logic/tasks/searchCatalog/index.ts) ищет выдачу по названию без крайних пробелов. При отсутствии готового результата [CatalogCache](../../apps/server/src/catalog/CatalogCache.ts) переиспользует активную загрузку по тому же ключу либо запускает новую через `api.search`.
 4. Источником по умолчанию служит `TvMazeClient`. После загрузки Task сохраняет карточки по ID. Из полной выдачи `paginateShows` собирает доступные жанры, применяет фильтр и только затем выделяет нужную страницу.
 
 Для теста передай фиктивный источник, повтори поиск по тому же названию с другим жанром до истечения кеша. Внешний запрос должен быть один, а отбор выполняется заново. При 429 от TVmaze проверь статус и передачу `Retry-After`, если поставщик его вернул. Текст предупреждения выбирает клиент.
 
 ## Утилиты каталога
 
-[TvMazeClient](../../apps/server/src/catalog/logic/api/TvMazeClient.ts) вызывает [normalizeShow](../../apps/server/src/catalog/logic/helpers/normalizeShow.ts) при поиске и при получении по ID. Оба вызова переводят формат одного поставщика в карточку каталога. Изменение полей TVmaze относится к этому конвертеру. Новый приватный конвертер того же адаптера размести рядом с `TvMazeClient.ts` в `catalog/logic/api/`. Для извлечения текста из HTML у конвертера есть отдельная зависимость с собственным контрактом — [lib/htmlText](../../apps/server/src/lib/htmlText/index.ts).
+[TvMazeClient](../../apps/server/src/catalog/logic/api/TvMazeClient.ts) вызывает [normalizeShow](../../apps/server/src/catalog/logic/api/normalizeShow.ts) при поиске и при получении по ID. Оба вызова переводят формат одного поставщика в карточку каталога. Изменение полей TVmaze относится к этому конвертеру. Новый приватный конвертер того же адаптера размести рядом с `TvMazeClient.ts` в `catalog/logic/api/`. Для извлечения текста из HTML у конвертера есть отдельная зависимость с собственным контрактом — [lib/htmlText](../../apps/server/src/lib/htmlText/index.ts).
 
-Правило отбора по жанру и размер страницы принадлежат сценарию [searchCatalog](../../apps/server/src/catalog/logic/tasks/searchCatalog.ts). Сейчас этот шаг выполняет [paginateShows](../../apps/server/src/catalog/logic/helpers/paginateShows.ts). Прежнее имя папки `helpers/` встречается и у конвертера, и у шага сценария. Для нового серверного кода выбирай размещение по ответственности. Путь `logic/utils/` из примеров React относится к Presenter.
+Правило отбора по жанру и размер страницы принадлежат сценарию [searchCatalog](../../apps/server/src/catalog/logic/tasks/searchCatalog/index.ts). Сейчас этот шаг выполняет [paginateShows](../../apps/server/src/catalog/logic/tasks/searchCatalog/paginateShows.ts). Шаг остаётся приватным внутри папки сценария. Обработчики и адаптер TVmaze не зависят от размера страницы. Путь `logic/utils/` из примеров React относится к Presenter.

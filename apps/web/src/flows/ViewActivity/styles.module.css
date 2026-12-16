@@ -1,0 +1,21 @@
+.content {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+  gap: clamp(16px, 3vw, 32px);
+}
+.content h2 {
+  margin: 0 0 12px;
+}
+.prompt {
+  color: var(--muted);
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+@media (max-width: 700px) {
+  .content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

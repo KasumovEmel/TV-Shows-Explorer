@@ -14,7 +14,7 @@ View отвечает за то, какой элемент увидит поль
 
 `onClick={select}` привязывает готовое действие. Вызов API, выбор текста по состоянию, фильтрация списка и переход после успеха принадлежат другим ролям. Когда кнопке требуется значение строки, Presenter может положить в модель строки готовый `select`. Размещение обработчика проверь по [правилу Presenter](sa-presenter.md).
 
-Пример контракта для [GenreChip](../../../apps/web/src/app/pages/SearchPage/Results/components/GenreChip/GenreChip.tsx). Presenter готовит подпись, View задаёт доступную семантику кнопки.
+Пример контракта для [GenreChip](../../../apps/web/src/routes/SearchPage/Results/GenreChip/GenreChip.tsx). Presenter готовит подпись, View задаёт доступную семантику кнопки.
 
 ```tsx
 export function GenreChip(props: GenreChipProps) {

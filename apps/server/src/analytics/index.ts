@@ -9,4 +9,4 @@ export {
   limitAnalyticsBody,
   validateAnalyticsMediaType,
 } from './middleware/validateAnalyticsMediaType';
-export type { ConfirmedAnalyticsRecorder } from './types';
+export type { ConfirmedAnalyticsRecorder, RecordedAnalyticsEvent } from './types';

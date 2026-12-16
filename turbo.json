@@ -66,7 +66,7 @@
       "inputs": ["src/**", "tests/*.test.ts", "tsconfig.json"]
     },
     "@season-one/web#unit": {
-      "inputs": ["src/app/**/logic/tasks/**", "src/lib/**", "tests/*.test.ts", "tsconfig.json"]
+      "inputs": ["src/**", "tests/*.ts", "tsconfig.json"]
     },
     "@season-one/server#build": {
       "inputs": ["src/**", "tsconfig.json"],
@@ -80,7 +80,7 @@
         "rsbuild.config.ts",
         "tsconfig.json",
         "$TURBO_ROOT$/docs/design/fonts/**",
-        "$TURBO_ROOT$/docs/design/tokens.json"
+        "$TURBO_ROOT$/docs/design/*tokens.json"
       ],
       "outputs": ["dist/**"]
     },
@@ -92,9 +92,10 @@
         "rsbuild.config.ts",
         "tsconfig.json",
         "$TURBO_ROOT$/docs/design/fonts/**",
-        "$TURBO_ROOT$/docs/design/tokens.json",
+        "$TURBO_ROOT$/docs/design/*tokens.json",
         "tests/rsbuild.config.ts",
         "tests/browser/fixture.tsx",
+        "tests/UiKitPreview/**",
         "tests/public/**",
         "$TURBO_ROOT$/scripts/export-tested-web.mjs"
       ],

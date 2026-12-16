@@ -4,9 +4,9 @@
 
 ## Как выбрать место
 
-В клиенте отделяй внутреннее поведение продукта от механизма интеграции. Например, [getHttpFailure](../../../apps/web/src/lib/http/core/getHttpFailure.ts) извлекает статус и признак отмены, а [useRequestError](../../../apps/web/src/app/notifications/logic/hooks/useRequestError.ts) решает, нужно ли показать сообщение и какого вида. Сквозная фича может сама использовать библиотеку.
+В клиенте отделяй внутреннее поведение продукта от механизма интеграции. Например, [getHttpFailure](../../../apps/web/src/lib/http/core/getHttpFailure.ts) извлекает статус и признак отмены, а [useRequestError](../../../apps/web/src/features/notifications/logic/hooks/useRequestError.ts) решает, нужно ли показать сообщение и какого вида. Сквозная фича может сама использовать библиотеку.
 
-Используй одну `src/lib/` на приложение. Не размножай протокол в `modules/<область>/lib/`. Разные потребители могут получить свои адаптеры общего ядра. [Фича, процесс и домен](sa-root-folders.md)
+Используй одну `src/lib/` на приложение. Не размножай протокол в `domains/<область>/lib/`. Разные потребители могут получить свои адаптеры общего ядра. [Фича, процесс и домен](sa-root-folders.md)
 
 В `lib/` также можно собрать переиспользуемые операции одной области. Например, в `lib/dates/` календарные вычисления ядра могут обслуживать два адаптера, один для времени публикации, другой для даты события. Внутри небольшой интеграции преобразование ответа лежит рядом с потребляющим его адаптером. [Размещение утилит](sa-utils.md)
 
@@ -16,12 +16,12 @@
 
 В TV Shows Explorer [applyTheme](../../../apps/web/src/lib/theme/adapters/applyTheme.ts) задаёт ключ настройки и применяет тему, а [writeStoredValue](../../../apps/web/src/lib/storage/core/writeStoredValue.ts) отвечает за запись переданного значения. Новая настройка использует тот же механизм хранения, но выбирает собственный ключ.
 
-| Что требуется                                                                           | Куда положить                                                                               |
-| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Получить текущий адрес, скрыв разрешения браузера, координаты и формат ответа геокодера | `lib/location/`                                                                             |
-| Прочитать и преобразовать ответ TVmaze для серверного каталога                          | [Адаптер каталога](../../../apps/server/src/catalog/logic/api/TvMazeClient.ts)              |
-| Выбрать жанр и сбросить номер страницы по правилу продукта                              | [Task экрана поиска](../../../apps/web/src/app/pages/SearchPage/logic/tasks/selectGenre.ts) |
-| Нормализовать ввод или восстановить фокус в Presenter одной формы                       | `logic/utils/normalizeQuery.ts` или `logic/utils/restoreFocus.ts` этой формы                |
+| Что требуется                                                                           | Куда положить                                                                            |
+| --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Получить текущий адрес, скрыв разрешения браузера, координаты и формат ответа геокодера | `lib/location/`                                                                          |
+| Прочитать и преобразовать ответ TVmaze для серверного каталога                          | [Адаптер каталога](../../../apps/server/src/catalog/logic/api/TvMazeClient.ts)           |
+| Выбрать жанр и сбросить номер страницы по правилу продукта                              | [Task экрана поиска](../../../apps/web/src/routes/SearchPage/logic/tasks/selectGenre.ts) |
+| Нормализовать ввод или восстановить фокус в Presenter одной формы                       | `logic/utils/normalizeQuery.ts` или `logic/utils/restoreFocus.ts` этой формы             |
 
 ## Как разложить файлы
 
@@ -62,6 +62,6 @@ lib/location/
 
 ## Как это применяется в TV Shows Explorer
 
-- На клиенте [ядро featureFlags](../../../apps/web/src/lib/featureFlags/core/subscribeToFeatureFlags.ts) читает события SSE, проверяет снимок и возвращает отписку. [useFeatureFlags](../../../apps/web/src/lib/featureFlags/adapters/useFeatureFlags.ts) связывает подписку с жизненным циклом React через `useEffect`. Некорректный JSON или снимок со значением другого типа пропускаются. При очистке эффекта вызывается `source.close()`. Выбор вида карточки по флагу и локальной настройке остаётся у [потребителя](../../../apps/web/src/app/logic/cardLayout/hooks/useCardLayoutSettings.ts).
-- На сервере [extractHtmlText](../../../apps/server/src/lib/htmlText/core/extractHtmlText.ts) скрывает парсер за контрактом «HTML → текст». [normalizeShow](../../../apps/server/src/catalog/logic/helpers/normalizeShow.ts) использует этот текст при сборке карточки TVmaze. Изменение полей карточки относится к каталогу, изменение разбора HTML — к библиотеке. Путь `catalog/logic/api/` для поставщика каталога задаёт [локальное правило сервера](../server-architecture.md#утилиты-каталога).
-- [Публичный вход аналитики](../../../apps/web/src/lib/analytics/index.ts) экспортирует `createAnalytics` из ядра, обычные `prepareEvent` и `track` из адаптера, `AnalyticsProvider` и `useTrackAnalytics` для React. [Presenter поиска](../../../apps/web/src/app/pages/SearchPage/usePresenter.ts) определяет, произошло ли изменение жанра. Страница просмотра отчёта остаётся в `app/pages/AnalyticsPage/`.
+- На клиенте [ядро featureFlags](../../../apps/web/src/lib/featureFlags/core/subscribeToFeatureFlags.ts) читает события SSE, проверяет снимок и возвращает отписку. [useFeatureFlags](../../../apps/web/src/lib/featureFlags/adapters/useFeatureFlags.ts) связывает подписку с жизненным циклом React через `useEffect`. Некорректный JSON или снимок со значением другого типа пропускаются. При очистке эффекта вызывается `source.close()`. Выбор вида карточки по флагу и локальной настройке остаётся у [потребителя](../../../apps/web/src/features/cardLayout/CardLayoutProvider/usePresenter.ts).
+- На сервере [extractHtmlText](../../../apps/server/src/lib/htmlText/core/extractHtmlText.ts) скрывает парсер за контрактом «HTML → текст». [normalizeShow](../../../apps/server/src/catalog/logic/api/normalizeShow.ts) использует этот текст при сборке карточки TVmaze. Изменение полей карточки относится к каталогу, изменение разбора HTML — к библиотеке. Путь `catalog/logic/api/` для поставщика каталога задаёт [локальное правило сервера](../server-architecture.md#утилиты-каталога).
+- [Публичный вход аналитики](../../../apps/web/src/lib/analytics/index.ts) экспортирует `createAnalytics` из ядра, обычные `prepareEvent` и `track` из адаптера, `AnalyticsProvider` и `useTrackAnalytics` для React. [Presenter поиска](../../../apps/web/src/routes/SearchPage/usePresenter.ts) определяет, произошло ли изменение жанра. Страница просмотра отчёта остаётся в `routes/AnalyticsPage/`.

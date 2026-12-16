@@ -1,5 +1,5 @@
 import { languageStorageKey } from '../constants';
-import { writeStoredValue } from '@/lib/storage';
+import { writeStoredValue } from '~/lib/storage';
 import type { Language } from '../types';
 
 

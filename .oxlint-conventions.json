@@ -6,7 +6,8 @@
   },
   "rules": {
     "project/object-parameters": "error",
-    "project/type-files": "error"
+    "project/type-files": "error",
+    "project/web-boundaries": "error"
   },
   "ignorePatterns": ["**/dist/**", "**/.rsbuild/**", "**/src/generated/**", "**/api/generated/**"]
 }

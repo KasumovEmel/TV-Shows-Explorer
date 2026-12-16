@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
 
 import palette from '../../../../docs/design/notification-tokens.json' with { type: 'json' };
-import en from '../../src/lib/localization/locales/en.json' with { type: 'json' };
-import ru from '../../src/lib/localization/locales/ru.json' with { type: 'json' };
 import { notify } from './notify';
-import type { NotificationKind } from '@/app/notifications';
+import en from '~/lib/localization/locales/en.json' with { type: 'json' };
+import ru from '~/lib/localization/locales/ru.json' with { type: 'json' };
+import type { NotificationKind } from '~/features/notifications';
 
 
 for (const [locale, strings] of Object.entries({ en, ru })) {

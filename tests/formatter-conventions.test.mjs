@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
 
 
@@ -10,7 +10,9 @@ function lint(files) {
   const dir = mkdtempSync(join(tmpdir(), 'season-one-conventions-'));
   try {
     for (const [name, source] of Object.entries(files)) {
-      writeFileSync(join(dir, name), source);
+      const file = join(dir, name);
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, source);
     }
     const result = spawnSync(
       resolve('node_modules/.bin/oxlint'),
@@ -52,4 +54,64 @@ void test('именованные параметры, локальные фай�
     }),
     [],
   );
+});
+
+void test('между ветками клиента используются публичные входы, внутри ветки относительные пути', () => {
+  assert.deepEqual(
+    lint({
+      'apps/web/src/routes/SearchPage/index.ts': `
+      import { ShowCard } from '~/domains/catalog/components/ShowCard';
+      import type { Show } from '~/domains/catalog/types/Show';
+      export { Results } from './Results';
+    `,
+      'apps/web/src/flows/ViewActivity/routes/SelectSubject/index.ts':
+        "import { PageControls } from '../../components/PageControls';",
+      'apps/server/src/app.ts': "import { catalog } from './catalog';",
+    }),
+    [],
+  );
+});
+
+void test('приватные пути запрещены для типов, реэкспортов и отложенных импортов клиента', () => {
+  const issues = lint({
+    'apps/web/src/routes/AnalyticsPage/index.ts': `
+      import type { Details } from '~/features/notifications/types';
+      export * from '~/domains/auth/features/session/logic/hooks/useAuth';
+      export { PageControls } from '~/flows/ViewActivity/components/PageControls';
+      void import('../../components/AppHeader');
+      import { usePresenter } from '~/routes/AnalyticsPage/usePresenter';
+    `,
+  });
+  assert.equal(issues.length, 5);
+  assert.ok(issues.every((code) => code.includes('web-boundaries')));
+});
+
+void test('домен группирует ветки, а примитивы UI остаются независимыми', () => {
+  const issues = lint({
+    'apps/web/src/domains/catalog/index.ts': 'export {};',
+    'apps/web/src/domains/auth/types/Example.ts':
+      "import type { Show } from '../../catalog/types/Show';",
+    'apps/web/src/domains/auth/lib/storage.ts': 'export const key = "session";',
+    'apps/web/src/App/pages/SearchPage/index.ts': 'export {};',
+    'apps/web/src/ui-kit/Button/types.ts':
+      "import type { Show } from '~/domains/catalog/types/Show';",
+  });
+  assert.equal(issues.length, 5);
+  assert.ok(issues.every((code) => code.includes('web-boundaries')));
+});
+
+void test('Task независима от React и Presenter, а библиотека от экранов и фич', () => {
+  const issues = lint({
+    'apps/web/src/features/sample/logic/tasks/run.ts': `
+      import { useEffect } from 'react';
+      import { useThing } from '../hooks/useThing';
+      import { usePresenter } from '../../usePresenter';
+      void import('wouter');
+    `,
+    'apps/web/src/lib/sample/core/load.ts': "export * from '../adapters/useLoader';",
+    'apps/web/src/lib/sample/adapters/useLoader.ts': "import { Page } from '~/routes/Page';",
+    'apps/web/src/lib/other/index.ts': "import { useNotify } from '~/features/notifications';",
+  });
+  assert.equal(issues.length, 7);
+  assert.ok(issues.every((code) => code.includes('web-boundaries')));
 });

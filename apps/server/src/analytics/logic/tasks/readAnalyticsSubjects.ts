@@ -1,6 +1,6 @@
 import { invalidCursor } from '../../cursor/CursorCodec';
 import { guestSubjectId } from '../../cursor/schema';
-import type { ProfileEventCount, ReadAnalyticsSubjectsInput } from '../types';
+import type { ProfileEventCount, ReadAnalyticsSubjectsInput } from '../types/ReadAnalyticsSubjects';
 
 
 export function readAnalyticsSubjects({

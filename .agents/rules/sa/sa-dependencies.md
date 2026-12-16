@@ -39,38 +39,39 @@
 
 Сначала определи, перемещаются ли файлы вместе при переносе компонента или модуля. Если да, путь остаётся локальным. Когда зависимость принадлежит другой ветке, подключай её публичный вход через `~/`. Не поднимайся к соседней ветке цепочкой `../`.
 
-| Что подключаешь                                | Как записать импорт                                                                                              |
-| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Файл своей ветки                               | От текущего файла через `./` или `../`. Например, `./usePresenter`, `./types`, `../tasks/loadSearchPage`.        |
-| Дочерний компонент или модуль из его владельца | Относительный путь к папке с публичным `index.ts`. Например, из `SearchPage/` — `./Results` или `./SearchIntro`. |
-| Общий модуль из другой ветки                   | От `src/` через `~/`. Например, `~/app/components/ShowCard`, `~/app/notifications` или `~/lib/motion`.           |
-| Внешний пакет                                  | Сохрани имя пакета, например `react` или `@rsbuild/core`.                                                        |
+| Что подключаешь                                | Как записать импорт                                                                                                     |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Файл своей ветки                               | От текущего файла через `./` или `../`. Например, `./usePresenter`, `./types`, `../tasks/loadSearchPage`.               |
+| Дочерний компонент или модуль из его владельца | Относительный путь к папке с публичным `index.ts`. Например, из `SearchPage/` — `./Results` или `./SearchIntro`.        |
+| Общий модуль из другой ветки                   | От `src/` через `~/`. Например, `~/domains/catalog/components/ShowCard`, `~/features/notifications` или `~/lib/motion`. |
+| Внешний пакет                                  | Сохрани имя пакета, например `react` или `@rsbuild/core`.                                                               |
 
-Пример для `app/pages/SearchPage/SearchPage.tsx` по новому правилу.
+Пример из `routes/SearchPage/SearchPage.tsx`.
 
 ```ts
-import { ShowCard } from '~/app/components/ShowCard';
-
 import { Results } from './Results';
 import { usePresenter } from './usePresenter';
+import { ShowCard } from '~/domains/catalog/components/ShowCard';
 import type { SearchPageProps } from './types';
 ```
 
-Длина пути сама по себе не определяет нарушение. [useMorePages](../../../apps/web/src/app/pages/SearchPage/Results/components/ShowList/logic/hooks/useMorePages.ts) берёт общую Task из `../../../../logic/tasks/loadSearchPage` внутри владельца `Results`. Это допустимая зависимость от общей логики предка. Импорт родительской View или её Presenter из дочернего компонента создаёт обратную связь. Передай нужное значение или обработчик через props.
+Длина пути сама по себе не определяет нарушение. [useMorePages](../../../apps/web/src/routes/SearchPage/Results/ShowList/logic/hooks/useMorePages.ts) берёт общую Task из `../../../logic/tasks/loadSearchPage` внутри владельца `Results`. Это допустимая зависимость от общей логики предка. Импорт родительской View или её Presenter из дочернего компонента создаёт обратную связь. Передай нужное значение или обработчик через props.
 
-У конкретного компонента, фичи или библиотеки есть публичный вход. Доменная папка `modules/<область>/` только группирует код. Не собирай у неё общий `index.ts`. Например, экран историй может подключить публичный `~/modules/relations/components/UserList`. Сам список подключает `./usePresenter`. Если список импортирует индекс области, который экспортирует этот список, получится цикл.
+У конкретного компонента, фичи или библиотеки есть публичный вход. Доменная папка `domains/<область>/` только группирует код. Не собирай у неё общий `index.ts`. Например, экран поиска подключает `~/domains/catalog/components/ShowCard`. Сама карточка подключает `./usePresenter`. Если карточка импортирует индекс области, который экспортирует эту карточку, получится цикл.
 
-Например, из `app/pages/SearchPage/` вместо `../../components/ShowCard` используй `~/app/components/ShowCard`. При переносе `SearchPage/` этот импорт останется прежним. [Выбор владельца](sa-root-folders.md)
+Например, из `routes/SearchPage/` вместо `../../domains/catalog/components/ShowCard` используй `~/domains/catalog/components/ShowCard`. При переносе `SearchPage/` этот импорт останется прежним. [Выбор владельца](sa-root-folders.md)
 
-**Состояние миграции.** В [tsconfig клиента](../../../apps/web/tsconfig.json) пока настроены `@/` и `@components/`. Перед применением `~/` проверь, что `compilerOptions.paths` содержит `"~/*": ["./src/*"]` и сборка с тестами разрешает такие пути. До подключения `~/` в коде используй настроенные алиасы. В примерах этой папки `~/` показывает целевой путь.
+**Настройка алиаса.** В [tsconfig клиента](../../../apps/web/tsconfig.json) задано `"~/*": ["./src/*"]`. Эту настройку используют сборка и тесты. Подключай транспорт через `~/lib/http`, а карточку через `~/domains/catalog/components/ShowCard`.
 
-При переходе на `~/` путь `@/lib/http` станет `~/lib/http`, а `@components/ShowCard` — `~/app/components/ShowCard`. Сохрани подкаталог `app/components/`. Согласуй группы импортов [Oxfmt](../../../.oxfmtrc.json), диагностику [Oxlint](../../../.oxlintrc.json) и путь к `request` в [Orval](../../../orval.config.ts). Обновляй клиент через `pnpm api:generate` и проверяй `pnpm api:check`.
+При изменении путей согласуй группы импортов [Oxfmt](../../../.oxfmtrc.json), диагностику [Oxlint](../../../.oxlintrc.json) и путь к `request` в [Orval](../../../orval.config.ts). Обновляй клиент через `pnpm api:generate` и проверяй `pnpm api:check`.
 
 На сервере используй относительные пути к публичным входам модулей. Клиентские алиасы сервером не разрешаются. [Архитектура сервера](../server-architecture.md)
 
+В `pnpm check` [правило Oxlint](../../../scripts/oxlint/web-boundaries.mjs) проверяет пути между ветками клиента, включая типы, реэкспорты и динамические импорты со строковым путём. Оно также выявляет прямые импорты React, Wouter и хуков из Task, зависимости библиотек от экранов и импорт собственного адаптера из ядра. Для частных компонентов внутри одной ветки проверь границы на ревью.
+
 При переносе ветки поправь импорты у внешних потребителей. Если приходится править её внутренний импорт, проверь, не ссылается ли он на прежнее положение самой ветки. Например, в `SearchPage/usePresenter.ts` импортируй `selectGenre` из `./logic/tasks/selectGenre`.
 
-Алиас даёт короткий путь, но не открывает приватные файлы. Если другой экран хочет импортировать `~/app/components/ShowCard/usePresenter`, сначала определи, какую операцию или данные стоит сделать общими.
+Алиас даёт короткий путь, но не открывает приватные файлы. Если другой экран хочет импортировать `~/domains/catalog/components/ShowCard/usePresenter`, сначала определи, какую операцию или данные стоит сделать общими.
 
 ## Кто задаёт контракт
 
@@ -84,7 +85,7 @@ import type { SearchPageProps } from './types';
 
 До реализации запиши вызов со стороны потребителя. Например, поиску нужны `items` и `genres` для переданных критериев. При изменении общего контракта найди его потребителей и проверь их ожидания, включая обработку сбоя.
 
-Проследи импорты от [точки входа клиента](../../../apps/web/src/index.tsx) через App, Pages и экран поиска до [Results](../../../apps/web/src/app/pages/SearchPage/Results/Results.tsx). View запрашивает у Presenter флаг `isLoadError` и обработчик `retry`. Presenter получает факты о запросе и функцию повтора из [useSearchPage](../../../apps/web/src/app/pages/SearchPage/Results/logic/hooks/useSearchPage.ts). При щелчке кнопка вызывает переданный `retry`. Для этого хуку достаточно вернуть функцию.
+Проследи импорты от [точки входа клиента](../../../apps/web/src/index.tsx) через App, Routes и экран поиска до [Results](../../../apps/web/src/routes/SearchPage/Results/Results.tsx). View запрашивает у Presenter флаг `isLoadError` и обработчик `retry`. Presenter получает факты о запросе и функцию повтора из [useSearchPage](../../../apps/web/src/routes/SearchPage/Results/logic/hooks/useSearchPage.ts). При щелчке кнопка вызывает переданный `retry`. Для этого хуку достаточно вернуть функцию.
 
 ```ts
 // Внутри эффекта useSearchPage, когда request уже определён.
@@ -93,12 +94,12 @@ return runAbortableRequest({
   run: (signal) => loadSearchPage({ criteria: request.criteria, signal }),
   onSuccess: ({ data }) => setResponse({ request, data }),
   onError: (error) => {
-    setResponse({ request, error });
+    setResponse({ request, isFailed: true });
     onError(error);
   },
 }).abort;
 ```
 
-Хук импортирует [loadSearchPage](../../../apps/web/src/app/pages/SearchPage/Results/logic/tasks/loadSearchPage.ts). Сама Task импортирует `searchShows` и использует её по умолчанию. [Тест](../../../apps/web/tests/tasks.test.ts) передаёт другую `requestPage` и проверяет критерии, сигнал отмены и результат. При успехе Promise возвращает страницу. При отказе Task передаёт ошибку вызывающему коду, чтобы хук мог отличить сбой от успешной пустой выдачи. При сбое актуального запроса хук получает ошибку через `onError`.
+Хук импортирует [loadSearchPage](../../../apps/web/src/routes/SearchPage/Results/logic/tasks/loadSearchPage.ts). Сама Task импортирует `searchShows` и использует её по умолчанию. [Тест](../../../apps/web/tests/tasks.test.ts) передаёт другую `requestPage` и проверяет критерии, сигнал отмены и результат. При успехе Promise возвращает страницу. При отказе Task передаёт ошибку вызывающему коду, чтобы хук мог отличить сбой от успешной пустой выдачи. При сбое актуального запроса хук получает ошибку через `onError`.
 
-Смена транспорта при прежнем контракте относится к реализации загрузки, перенос момента запуска — к Presenter. Если меняешь вход, результат или способ сообщить об ошибке, проверь также подгрузку страниц: [useMorePages](../../../apps/web/src/app/pages/SearchPage/Results/components/ShowList/logic/hooks/useMorePages.ts) передаёт ту же Task как `loadPage` в этот сценарий. Возврат данных и вызов переданной функции во время выполнения сами по себе не образуют цикл импортов.
+Смена транспорта при прежнем контракте относится к реализации загрузки, перенос момента запуска — к Presenter. Если меняешь вход, результат или способ сообщить об ошибке, проверь также подгрузку страниц: [useMorePages](../../../apps/web/src/routes/SearchPage/Results/ShowList/logic/hooks/useMorePages.ts) передаёт ту же Task как `loadPage` в этот сценарий. Возврат данных и вызов переданной функции во время выполнения сами по себе не образуют цикл импортов.

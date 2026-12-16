@@ -6,7 +6,7 @@ import type {
   ListAnalyticsEvents200,
   ListAnalyticsSubjects200,
   TrackAnalyticsEventBody,
-} from '@/api/generated/catalog.schemas';
+} from '~/api/generated/catalog.schemas';
 
 
 test('аналитика показывает цепочку действий гостя и пользователя в другом браузерном контексте', async ({

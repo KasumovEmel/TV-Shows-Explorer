@@ -2,6 +2,7 @@ import { objectParameters } from './object-parameters.mjs';
 import { requireRequestCatch } from './require-request-catch.mjs';
 import { requireSharedRequest } from './require-shared-request.mjs';
 import { typeFiles } from './type-files.mjs';
+import { webBoundaries } from './web-boundaries.mjs';
 
 
 const noNestedTernary = {
@@ -27,6 +28,7 @@ export default {
   rules: {
     'object-parameters': objectParameters,
     'type-files': typeFiles,
+    'web-boundaries': webBoundaries,
     'require-shared-request': requireSharedRequest,
     'no-nested-ternary': noNestedTernary,
     'require-request-catch': requireRequestCatch,

@@ -48,7 +48,7 @@ export default defineConfig({
       mode: 'split',
       tsconfig: './apps/web/tsconfig.json',
       // Orval must inspect the re-exported function to preserve its options argument.
-      override: { mutator: { path: '@/lib/http', name: 'request', external: ['axios'] } },
+      override: { mutator: { path: '~/lib/http', name: 'request', external: ['axios'] } },
     },
   },
   server: {

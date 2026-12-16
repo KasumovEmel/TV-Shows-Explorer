@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { test as authenticatedTest } from './authenticatedTest';
 import { holdRequests } from './holdRequests';
 import { mockSearch } from './mockSearch';
-import type { TrackAnalyticsEventBody } from '../../src/api/generated/catalog.schemas';
+import type { TrackAnalyticsEventBody } from '~/api/generated/catalog.schemas';
 
 
 test('очередь ждёт сессию, а Enter и debounce передают поисковую фразу один раз', async ({

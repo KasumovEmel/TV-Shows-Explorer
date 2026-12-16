@@ -7,7 +7,7 @@ import type {
   ListAnalyticsEvents200,
   ListAnalyticsSubjects200,
   TrackAnalyticsEventBody,
-} from '../../src/api/generated/catalog.schemas';
+} from '~/api/generated/catalog.schemas';
 
 
 authenticatedTest(

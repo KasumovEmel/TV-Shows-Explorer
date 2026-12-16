@@ -33,13 +33,14 @@ void test('типы завершают свою группу импортов в
     ],
     [
       "import { button } from './button';",
+      "import { request } from '~/lib/http';",
       "import type { A } from './a';",
       "import type { Z } from './z';",
     ],
     ["import './page.css';"],
   ];
   const code =
-    'export type { A, AxiosError, ReactNode, TFunction, Z };\nexport { axios, button, useState };\n';
+    'export type { A, AxiosError, ReactNode, TFunction, Z };\nexport { axios, button, request, useState };\n';
   const input = groups.flat().reverse().join('\n') + '\n' + code;
   const expected = groups.map((group) => group.join('\n')).join('\n\n') + '\n\n\n' + code;
   assert.equal(await formatSource({ filename: 'imports.ts', input }), expected);

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 
-for (const asset of ['index', 'catalog']) {
+for (const asset of ['index', 'lib-react', 'catalog']) {
   test('повтор запуска после ошибки загрузки ' + asset, async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('tv-shows-explorer.language', 'ru'));
     await page.route(new RegExp('/' + asset + '\\.[^/]+\\.js$'), (route) => route.abort());

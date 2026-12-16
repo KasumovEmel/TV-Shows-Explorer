@@ -41,9 +41,9 @@ test('при добавлении и закрытии обе карточки д
   const stack = page.locator('[data-kind]');
   const previous = stack.locator('[data-tone="info"]');
   const latest = stack.locator('[data-tone="warning"]');
-  await previous.evaluate(async (el) =>
-    Promise.all(el.getAnimations().map((m) => m.finished)).then(() => {}),
-  );
+  await previous.evaluate(async (el) => {
+    await Promise.all(el.getAnimations().map((motion) => motion.finished));
+  });
   const push = await pauseNextMove(stack);
   await notify({ page, events: [{ kind: 'warning' }] });
   await expect.poll(() => push.evaluate((moves) => moves.length)).toBe(2);

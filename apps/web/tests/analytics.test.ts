@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { createAnalytics, EVENTS } from '../src/lib/analytics';
-import type { AnalyticsAction } from '../src/lib/analytics';
+import { createAnalytics, EVENTS } from '~/lib/analytics';
+import type { AnalyticsAction } from '~/lib/analytics';
 
 
 void test('analytics works outside React and keeps the scope of a prepared event', () => {

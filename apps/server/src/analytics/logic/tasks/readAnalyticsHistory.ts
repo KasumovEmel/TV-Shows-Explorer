@@ -2,7 +2,7 @@ import { ApiFailure } from '../../../errors';
 import { invalidCursor } from '../../cursor/CursorCodec';
 import { guestSubjectId } from '../../cursor/schema';
 import type { AnalyticsEvent, StoredAnalyticsEvent } from '../../types';
-import type { ReadAnalyticsHistoryInput } from '../types';
+import type { ReadAnalyticsHistoryInput } from '../types/ReadAnalyticsHistory';
 
 
 export function readAnalyticsHistory({

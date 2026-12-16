@@ -1,9 +1,11 @@
 import { useEffect } from 'react';
+import { createRoot } from 'react-dom/client';
 
-import { App } from '@/app';
-import { useNotify } from '@/app/notifications';
-import { initializeI18n } from '@/lib/localization';
-import type { NotificationEvent } from '@/app/notifications';
+import { UiKitPreview } from '../UiKitPreview';
+import { App } from '~/App';
+import { useNotify } from '~/features/notifications';
+import { initializeI18n } from '~/lib/localization';
+import type { NotificationEvent } from '~/features/notifications';
 
 
 function FixtureEvents() {
@@ -24,5 +26,20 @@ function FixtureEvents() {
   return null;
 }
 
-const root = document.getElementById('root')!;
-void initializeI18n().then(() => App({ root, children: <FixtureEvents /> }));
+async function startFixture() {
+  const root = document.getElementById('root')!;
+  await initializeI18n();
+  const client = createRoot(root);
+  if (new URLSearchParams(location.search).has('ui-kit')) {
+    client.render(<UiKitPreview />);
+
+    return;
+  }
+  client.render(
+    <App>
+      <FixtureEvents />
+    </App>,
+  );
+}
+
+void startFixture();

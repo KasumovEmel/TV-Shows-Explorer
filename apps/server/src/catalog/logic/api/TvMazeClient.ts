@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 import { ApiFailure } from '../../../errors';
-import { normalizeShow } from '../helpers/normalizeShow';
+import { normalizeShow } from './normalizeShow';
 import { tvShow } from './tvShow';
 import type { TvMazeClientOptions, TvMazeRequest } from '../types/TvMazeRequest';
 

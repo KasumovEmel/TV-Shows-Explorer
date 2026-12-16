@@ -19,8 +19,10 @@ export class FeatureFlags {
   }
 
   merge(changes: FlagSnapshot) {
-    const hasChanges = Object.entries(changes).some(([key, value]) => this.values[key] !== value);
-    if (hasChanges) {
+    const isChanged = Object.entries(changes).some(
+      ([key, isEnabled]) => this.values[key] !== isEnabled,
+    );
+    if (isChanged) {
       this.values = Object.freeze({ ...this.values, ...changes });
       for (const listener of this.listeners) {
         listener(this.values);

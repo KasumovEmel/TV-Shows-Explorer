@@ -37,3 +37,8 @@ export interface CacheLookup<T> {
   key: string;
   load: () => Promise<T>;
 }
+
+export interface CacheResponse<T> {
+  key: string;
+  response: Promise<T>;
+}

@@ -2,7 +2,7 @@ import { flushSync } from 'react-dom';
 
 import type { AroundNavHandler } from 'wouter';
 
-import { isReducedMotionPreferred } from '@/lib/motion';
+import { isReducedMotionPreferred } from '~/lib/motion';
 import type { PageNavigationOptions } from '../types';
 
 

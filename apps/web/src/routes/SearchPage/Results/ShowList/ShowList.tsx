@@ -1,0 +1,68 @@
+import { CardListSkeleton } from './CardListSkeleton';
+import { CountSkeleton } from './CountSkeleton';
+import { ListBoundary } from './ListBoundary';
+import { PageNav } from './PageNav';
+import { usePresenter } from './usePresenter';
+import { ShowCardList } from '~/domains/catalog/components/ShowCardList';
+import type { ShowListProps } from './types';
+
+import styles from './styles.module.css';
+
+
+export function ShowList(props: ShowListProps) {
+  const {
+    heading,
+    count,
+    pages,
+    current,
+    groups,
+    jump,
+    bar,
+    list,
+    shown,
+    total,
+    isLoading,
+    isPageNavVisible,
+    isFailed,
+    retry,
+  } = usePresenter(props);
+
+  return (
+    <>
+      <div className={styles.heading} ref={bar}>
+        <div>
+          <h2>{heading}</h2>
+          {isLoading ? (
+            <CountSkeleton />
+          ) : (
+            <span className={styles.count} role="status">
+              {count}
+            </span>
+          )}
+        </div>
+        {isPageNavVisible && (
+          <PageNav isLoading={isLoading} pages={pages} current={current} jump={jump} />
+        )}
+      </div>
+      {isLoading ? (
+        <CardListSkeleton listClassName={styles.list} />
+      ) : (
+        <div ref={list}>
+          {groups.map(({ page, cards, id, label }) => (
+            <ShowCardList
+              key={page}
+              id={id}
+              tabIndex={-1}
+              aria-label={label}
+              className={styles.list}
+            >
+              {cards.map(props.renderCard)}
+            </ShowCardList>
+          ))}
+        </div>
+      )}
+      {isFailed && props.renderPageError(retry)}
+      <ListBoundary isLoading={isLoading} shown={shown} total={total} />
+    </>
+  );
+}

@@ -1,7 +1,7 @@
 import { createAnalytics } from '../core/createAnalytics';
-import { trackAnalyticsEvent } from '@/api/generated/catalog';
+import { trackAnalyticsEvent } from '~/api/generated/catalog';
 import type { AnalyticsAction, CatalogAnalyticsBinding, CatalogAnalyticsScope } from './types';
-import type { TrackAnalyticsEventBody } from '@/api/generated/catalog.schemas';
+import type { TrackAnalyticsEventBody } from '~/api/generated/catalog.schemas';
 
 
 const catalogAnalytics = createAnalytics<AnalyticsAction, CatalogAnalyticsScope>({

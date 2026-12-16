@@ -1,4 +1,4 @@
-import type { RecordedAnalyticsEvent } from '../../src/analytics/types';
+import type { RecordedAnalyticsEvent } from '../../src/analytics';
 import type { createApp } from '../../src/app';
 import type {
   ListAnalyticsEventsParams,

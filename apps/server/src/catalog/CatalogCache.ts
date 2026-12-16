@@ -1,5 +1,11 @@
 import type { Clock } from '../types';
-import type { CacheEntries, CacheLookup, CacheWrite, CatalogCacheOptions } from './types';
+import type {
+  CacheEntries,
+  CacheLookup,
+  CacheResponse,
+  CacheWrite,
+  CatalogCacheOptions,
+} from './types';
 
 
 const ttl = 300_000;
@@ -36,15 +42,20 @@ export class CatalogCache<T> {
       return pending;
     }
     delete this.entries[key];
-    const request = load()
-      .then((value) => {
-        this.store({ key, value });
-
-        return value;
-      })
-      .finally(() => this.pending.delete(key));
+    const request = this.storeResponse({ key, response: load() });
     this.pending.set(key, request);
 
     return request;
+  }
+
+  private async storeResponse({ key, response }: CacheResponse<T>) {
+    try {
+      const value = await response;
+      this.store({ key, value });
+
+      return value;
+    } finally {
+      this.pending.delete(key);
+    }
   }
 }

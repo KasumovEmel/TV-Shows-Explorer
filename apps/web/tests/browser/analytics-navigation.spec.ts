@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 import { mockSearch, searchRoute } from './mockSearch';
 import { startFlagServer } from './startFlagServer';
-import type { TrackAnalyticsEventBody } from '../../src/api/generated/catalog.schemas';
+import type { TrackAnalyticsEventBody } from '~/api/generated/catalog.schemas';
 
 
 test('записывает только открытые страницы и явный повтор после ошибки подгрузки', async ({
@@ -81,8 +81,8 @@ test('панель использует локальный вид вкладки
     const siblingCards = sibling.locator('main ul[data-layout]');
     await expect(siblingCards).toHaveAttribute('data-layout', 'classic');
 
-    const setFlag = (value: boolean) =>
-      admin.patch('/api/feature-flags', { data: { isShowCardV2Enabled: value } });
+    const setFlag = (isEnabled: boolean) =>
+      admin.patch('/api/feature-flags', { data: { isShowCardV2Enabled: isEnabled } });
 
     await expect(await setFlag(true)).toBeOK();
     await expect(siblingCards).toHaveAttribute('data-layout', 'poster');

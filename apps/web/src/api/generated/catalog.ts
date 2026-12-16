@@ -27,7 +27,7 @@ import type {
   TrackAnalyticsEventBody
 } from './catalog.schemas';
 
-import { request } from '@/lib/http';
+import { request } from '~/lib/http';
 
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];

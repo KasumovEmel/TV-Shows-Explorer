@@ -1,7 +1,7 @@
 import type { JSHandle, Locator, Page, Route } from '@playwright/test';
 
-import type { NotificationEvent } from '@/app/notifications';
-import type { Show } from '@/app/types/show.types';
+import type { Show } from '~/domains/catalog/types/Show';
+import type { NotificationEvent } from '~/features/notifications';
 
 
 export type ReleaseRequest = () => void;

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 import type { AnalyticsBinding } from '../core/types';
 import type { EVENTS } from '../events.types';
-import type { TrackAnalyticsEventBody } from '@/api/generated/catalog.schemas';
+import type { TrackAnalyticsEventBody } from '~/api/generated/catalog.schemas';
 
 
 type WithContext<T> = T extends TrackAnalyticsEventBody
