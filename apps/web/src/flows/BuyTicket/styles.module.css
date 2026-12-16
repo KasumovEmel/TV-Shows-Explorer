@@ -1,0 +1,43 @@
+.header {
+  background: var(--masthead);
+  color: var(--masthead-text);
+}
+.page {
+  width: min(var(--page-width), 43rem);
+  margin: 24px auto 48px;
+}
+.page h1,
+.page h2 {
+  font-family: var(--font-display);
+}
+.page h1 {
+  margin-block: 4px 0;
+}
+.show {
+  margin-block: 4px 20px;
+  color: var(--muted);
+}
+.exit {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target);
+  color: inherit;
+}
+.progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding-inline-start: 22px;
+  margin-block: 0 24px;
+  color: var(--muted);
+}
+.progress li[aria-current='step'] {
+  color: var(--ink);
+  font-weight: 650;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}

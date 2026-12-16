@@ -12,6 +12,7 @@ GetAnalyticsReportParams,
   ListAnalyticsSubjectsParams,
   LoginBody,
   MergeFeatureFlagsBody,
+  PurchaseTicketBody,
   ReportCspViolationBodyOne,
   ReportCspViolationBodyTwo,
   SearchShowsParams,
@@ -41,6 +42,13 @@ export type AddFavoriteContext<E extends Env = any> = Context<E, '/api/favorites
  showId: string,
  }, } }>
 export type RemoveFavoriteContext<E extends Env = any> = Context<E, '/api/favorites/:showId', { in: { param: {
+ showId: string,
+ }, }, out: { param: {
+ showId: string,
+ }, } }>
+export type ListUpcomingTicketsContext<E extends Env = any> = Context<E, '/api/tickets'>
+export type PurchaseTicketContext<E extends Env = any> = Context<E, '/api/tickets', { in: { json: PurchaseTicketBody, }, out: { json: PurchaseTicketBody, } }>
+export type GetTicketOptionsContext<E extends Env = any> = Context<E, '/api/tickets/options/:showId', { in: { param: {
  showId: string,
  }, }, out: { param: {
  showId: string,

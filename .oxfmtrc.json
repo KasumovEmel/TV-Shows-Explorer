@@ -45,6 +45,7 @@
     "pnpm-lock.yaml",
     "**/src/generated/**",
     "**/api/generated/**",
-    ".agents/skills/openspec-*/**"
+    ".agents/skills/openspec-*/**",
+    ".agents/skills/modern-web-guidance/**"
   ]
 }

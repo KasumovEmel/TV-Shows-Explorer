@@ -18,6 +18,7 @@ export function Results(props: ResultsProps) {
     isLoadError,
     isEmpty,
     isGenreSectionVisible,
+    resultsLabel,
     genreLabel,
     emptyCopy,
     errorCopy,
@@ -37,7 +38,7 @@ export function Results(props: ResultsProps) {
   }
 
   return (
-    <section className={styles.results}>
+    <section className={styles.results} aria-label={resultsLabel}>
       {isGenreSectionVisible && (
         <div className={styles.genres} aria-hidden={!isGenreListPopulated}>
           {(isLoading || isGenreListPopulated) && (

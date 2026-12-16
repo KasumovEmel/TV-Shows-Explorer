@@ -17,6 +17,8 @@ UMask=0007
 NoNewPrivileges=yes
 PrivateTmp=yes
 ProtectSystem=strict
+StateDirectory=season-one
+StateDirectoryMode=0700
 
 [Install]
 WantedBy=multi-user.target

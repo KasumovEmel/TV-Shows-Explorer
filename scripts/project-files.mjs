@@ -9,6 +9,7 @@ export function projectFiles() {
     ':!apps/server/src/generated/**',
     ':!apps/web/src/api/generated/**',
     ':!.agents/skills/openspec-*/**',
+    ':!.agents/skills/modern-web-guidance/**',
   ];
 
   return execFileSync(

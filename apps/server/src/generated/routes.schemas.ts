@@ -797,6 +797,128 @@ export type RemoveFavorite500 = {
   message: string;
 };
 
+export type ListUpcomingTickets200ItemsItem = {
+  id: string;
+  showId: string;
+  showTitle: string;
+  hallName: string;
+  startsAt: string;
+  seat: string;
+};
+
+export type ListUpcomingTickets200 = {
+  items: ListUpcomingTickets200ItemsItem[];
+};
+
+export type ListUpcomingTickets401 = {
+  code: string;
+  message: string;
+};
+
+export type ListUpcomingTickets500 = {
+  code: string;
+  message: string;
+};
+
+export type PurchaseTicketBody = {
+  id: string;
+  /** @pattern ^[1-9][0-9]*$ */
+  showId: string;
+  /** @maxLength 32 */
+  hallId: string;
+  startsAt: string;
+  /** @maxLength 8 */
+  seat: string;
+};
+
+export type PurchaseTicket400 = {
+  code: string;
+  message: string;
+};
+
+export type PurchaseTicket401 = {
+  code: string;
+  message: string;
+};
+
+export type PurchaseTicket404 = {
+  code: string;
+  message: string;
+};
+
+export type PurchaseTicket429 = {
+  code: string;
+  message: string;
+};
+
+export type PurchaseTicket500 = {
+  code: string;
+  message: string;
+};
+
+export type PurchaseTicket502 = {
+  code: string;
+  message: string;
+};
+
+export type PurchaseTicket504 = {
+  code: string;
+  message: string;
+};
+
+export type GetTicketOptions200HallsItemSeatsItem = {
+  id: string;
+  isAvailable: boolean;
+};
+
+export type GetTicketOptions200HallsItem = {
+  id: string;
+  name: string;
+  screenings: string[];
+  seats: GetTicketOptions200HallsItemSeatsItem[];
+};
+
+export type GetTicketOptions200 = {
+  showId: string;
+  showTitle: string;
+  halls: GetTicketOptions200HallsItem[];
+};
+
+export type GetTicketOptions400 = {
+  code: string;
+  message: string;
+};
+
+export type GetTicketOptions401 = {
+  code: string;
+  message: string;
+};
+
+export type GetTicketOptions404 = {
+  code: string;
+  message: string;
+};
+
+export type GetTicketOptions429 = {
+  code: string;
+  message: string;
+};
+
+export type GetTicketOptions500 = {
+  code: string;
+  message: string;
+};
+
+export type GetTicketOptions502 = {
+  code: string;
+  message: string;
+};
+
+export type GetTicketOptions504 = {
+  code: string;
+  message: string;
+};
+
 export type Health200Status = typeof Health200Status[keyof typeof Health200Status];
 
 

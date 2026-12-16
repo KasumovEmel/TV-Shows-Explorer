@@ -7,6 +7,7 @@ import { SettingsMenu } from './SettingsMenu';
 import { ThemeSelector } from './ThemeSelector';
 import { usePresenter } from './usePresenter';
 import { Brand } from '~/components/Brand';
+import { upcomingShowsPath } from '~/domains/tickets/navigation';
 import type { AppHeaderProps } from './types';
 
 import styles from './styles.module.css';
@@ -18,11 +19,15 @@ export function AppHeader({
   isLoginPage,
   count,
   account,
+  contentHeadingId,
 }: AppHeaderProps) {
-  const { path, login, adminConsole, onHomeClick } = usePresenter();
+  const { path, login, tickets, adminConsole, skipToContent, onHomeClick } = usePresenter();
 
   return (
     <header className={styles.toolbar}>
+      <a className={styles.skipLink} href={'#' + contentHeadingId}>
+        {skipToContent}
+      </a>
       <Link href="/" asChild onClick={onHomeClick}>
         <Brand isCompactOnMobile={!!account.email} />
       </Link>
@@ -51,6 +56,14 @@ export function AppHeader({
           {account.email && (
             <Link href="/admin/analytics" aria-current={isAnalyticsPage ? 'page' : undefined}>
               {adminConsole}
+            </Link>
+          )}
+          {account.email && (
+            <Link
+              href={upcomingShowsPath}
+              aria-current={path === upcomingShowsPath ? 'page' : undefined}
+            >
+              {tickets}
             </Link>
           )}
         </SettingsMenu>

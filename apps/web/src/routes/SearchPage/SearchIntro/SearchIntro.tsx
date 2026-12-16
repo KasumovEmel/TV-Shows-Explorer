@@ -9,10 +9,10 @@ export function SearchIntro(props: SearchIntroProps) {
   const { introRef, label, heading, field } = usePresenter(props);
 
   return (
-    <section ref={introRef} className={styles.intro} aria-labelledby="search-heading">
+    <section ref={introRef} className={styles.intro} aria-labelledby={props.headingId}>
       <div>
         <p className={styles.eyebrow}>{label}</p>
-        <h1 tabIndex={-1} id="search-heading">
+        <h1 tabIndex={-1} id={props.headingId}>
           {heading}
         </h1>
       </div>

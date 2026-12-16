@@ -10,14 +10,15 @@ import styles from './styles.module.css';
 export function AnalyticsPage({ account, signal, onSessionError }: AnalyticsPageProps) {
   const { title, tabsLabel, tab, tabs, onTabKeyDown } = usePresenter();
   const access = { signal, onSessionError };
+  const headingId = 'analytics-heading';
 
   return (
     <>
       <div className={styles.header}>
-        <AppHeader account={account} isAnalyticsPage />
+        <AppHeader account={account} isAnalyticsPage contentHeadingId={headingId} />
       </div>
       <main className={styles.page}>
-        <h1 id="analytics-heading" tabIndex={-1}>
+        <h1 id={headingId} tabIndex={-1}>
           {title}
         </h1>
         <div className={styles.tabs} role="tablist" aria-label={tabsLabel} onKeyDown={onTabKeyDown}>

@@ -5,8 +5,14 @@ export class FeatureFlags {
   private values: FlagSnapshot;
   private readonly listeners = new Set<FlagListener>();
 
-  constructor(defaults: FlagSnapshot = { isShowCardV2Enabled: false }) {
+  constructor(
+    defaults: FlagSnapshot = { isShowCardV2Enabled: false, isTicketPurchaseEnabled: false },
+  ) {
     this.values = Object.freeze({ ...defaults });
+  }
+
+  isEnabled(name: string) {
+    return this.values[name] === true;
   }
 
   subscribe(listener: FlagListener) {

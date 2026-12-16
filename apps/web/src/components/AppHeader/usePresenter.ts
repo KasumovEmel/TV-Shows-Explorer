@@ -11,7 +11,9 @@ export function usePresenter() {
 
   return {
     path,
+    skipToContent: t('skipToContent'),
     login: t('auth.login'),
+    tickets: t('tickets.nav'),
     adminConsole: t('analytics.adminConsole'),
     onHomeClick: () => track({ event: EVENTS.homeClicked, context: {} }),
   };

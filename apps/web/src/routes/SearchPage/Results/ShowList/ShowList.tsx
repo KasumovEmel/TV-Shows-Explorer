@@ -56,7 +56,9 @@ export function ShowList(props: ShowListProps) {
               aria-label={label}
               className={styles.list}
             >
-              {cards.map(props.renderCard)}
+              {cards.map((show, index) =>
+                props.renderCard({ show, isFirstCard: page === 1 && index === 0 }),
+              )}
             </ShowCardList>
           ))}
         </div>

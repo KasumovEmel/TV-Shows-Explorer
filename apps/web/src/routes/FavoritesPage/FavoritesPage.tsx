@@ -11,14 +11,20 @@ import styles from './styles.module.css';
 
 export function FavoritesPage(props: FavoritesPageProps) {
   const { title, headingLabel, count, rows, isFailed, retry, label, message } = usePresenter(props);
+  const headingId = 'favorites-heading';
 
   return (
     <>
       <div className={styles.header}>
-        <AppHeader account={props.account} count={count} isFavoritesPage />
+        <AppHeader
+          account={props.account}
+          count={count}
+          isFavoritesPage
+          contentHeadingId={headingId}
+        />
       </div>
       <main className={styles.page}>
-        <h1 id="favorites-heading" tabIndex={-1} aria-label={headingLabel}>
+        <h1 id={headingId} tabIndex={-1} aria-label={headingLabel}>
           {title}
           {count !== undefined && (
             <>
@@ -29,8 +35,15 @@ export function FavoritesPage(props: FavoritesPageProps) {
         </h1>
         {rows.length ? (
           <ShowCardList data-empty-label={message}>
-            {rows.map(({ show, onAction }) => (
-              <ShowCard key={show.id} show={show} headingTag="h2" isSaved onAction={onAction} />
+            {rows.map(({ show, onAction }, index) => (
+              <ShowCard
+                key={show.id}
+                show={show}
+                headingTag="h2"
+                isSaved
+                isPosterPriority={index === 0}
+                onAction={onAction}
+              />
             ))}
           </ShowCardList>
         ) : (

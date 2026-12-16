@@ -31,6 +31,10 @@ paths:
     $ref: './paths/favorites-count.yaml'
   /api/favorites/{showId}:
     $ref: './paths/favorite.yaml'
+  /api/tickets:
+    $ref: './paths/tickets.yaml'
+  /api/tickets/options/{showId}:
+    $ref: './paths/ticket-options.yaml'
   /api/health:
     $ref: './paths/health.yaml'
 components:

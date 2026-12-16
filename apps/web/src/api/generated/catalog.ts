@@ -9,16 +9,19 @@ import type {
   GetAnalyticsReport200,
   GetAnalyticsReportParams,
   GetSession200,
+  GetTicketOptions200,
   Health200,
   ListAnalyticsEvents200,
   ListAnalyticsEventsParams,
   ListAnalyticsSubjects200,
   ListAnalyticsSubjectsParams,
   ListFavorites200,
+  ListUpcomingTickets200,
   Login200,
   LoginBody,
   MergeFeatureFlags200,
   MergeFeatureFlagsBody,
+  PurchaseTicketBody,
   RemoveFavorite200,
   ReportCspViolationBodyOne,
   ReportCspViolationBodyTwo,
@@ -183,6 +186,35 @@ export const removeFavorite = (
       options);
     }
 
+export const listUpcomingTickets = (
+
+ options?: SecondParameter<typeof request<ListUpcomingTickets200>>,) => {
+      return request<ListUpcomingTickets200>(
+      {url: `/api/tickets`, method: 'GET'
+    },
+      options);
+    }
+
+export const purchaseTicket = (
+    purchaseTicketBody: PurchaseTicketBody,
+ options?: SecondParameter<typeof request<void>>,) => {
+      return request<void>(
+      {url: `/api/tickets`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: purchaseTicketBody
+    },
+      options);
+    }
+
+export const getTicketOptions = (
+    showId: string,
+ options?: SecondParameter<typeof request<GetTicketOptions200>>,) => {
+      return request<GetTicketOptions200>(
+      {url: `/api/tickets/options/${showId}`, method: 'GET'
+    },
+      options);
+    }
+
 export const health = (
 
  options?: SecondParameter<typeof request<Health200>>,) => {
@@ -207,4 +239,7 @@ export type ListFavoritesResult = NonNullable<Awaited<ReturnType<typeof listFavo
 export type CountFavoritesResult = NonNullable<Awaited<ReturnType<typeof countFavorites>>>
 export type AddFavoriteResult = NonNullable<Awaited<ReturnType<typeof addFavorite>>>
 export type RemoveFavoriteResult = NonNullable<Awaited<ReturnType<typeof removeFavorite>>>
+export type ListUpcomingTicketsResult = NonNullable<Awaited<ReturnType<typeof listUpcomingTickets>>>
+export type PurchaseTicketResult = NonNullable<Awaited<ReturnType<typeof purchaseTicket>>>
+export type GetTicketOptionsResult = NonNullable<Awaited<ReturnType<typeof getTicketOptions>>>
 export type HealthResult = NonNullable<Awaited<ReturnType<typeof health>>>

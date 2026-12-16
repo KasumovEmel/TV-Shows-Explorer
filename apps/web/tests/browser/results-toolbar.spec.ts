@@ -34,45 +34,45 @@ for (const width of [320, 1440]) {
       await field.fill(String(total));
       await field.press('Enter');
       await request;
-      const main = page.getByRole('main');
-      const skeleton = main.locator('ul[aria-hidden="true"] > li').first();
+      const results = page.getByRole('region', { name: 'Results', exact: true });
+      const skeleton = results.locator('ul[aria-hidden="true"] > li').first();
       await expect(skeleton).toBeVisible();
       const before = await skeleton.boundingBox();
-      await expect(main.locator('[inert] i').first()).toBeVisible();
-      await expect(main.getByRole('group')).toHaveCount(0);
-      await expect(main.getByRole('navigation')).toHaveCount(0);
-      await expect(main.getByRole('button')).toHaveCount(0);
-      const footer = main.locator('footer');
+      await expect(results.locator('[inert] i').first()).toBeVisible();
+      await expect(results.getByRole('group')).toHaveCount(0);
+      await expect(results.getByRole('navigation')).toHaveCount(0);
+      await expect(results.getByRole('button')).toHaveCount(0);
+      const footer = results.locator('footer');
       await expect(footer).toHaveAttribute('aria-hidden', 'true');
       await expect(footer.locator('a, [tabindex]')).toHaveCount(0);
       const loadingFooter = await footer.boundingBox();
       release();
-      const firstCard = main.getByRole('listitem').first();
+      const firstCard = results.getByRole('listitem').first();
       await expect(firstCard).toBeVisible();
       const card = await firstCard.boundingBox();
       if (width === 1440 || total === 30) {
         expect(card!.y).toBe(before!.y);
       } else {
-        const count = await main.getByRole('status').boundingBox();
+        const count = await results.getByRole('status').boundingBox();
         expect(card!.y - count!.y - count!.height).toBeLessThanOrEqual(8);
       }
       await expect(footer.getByRole('link', { name: 'Data from TVmaze' })).toBeVisible();
       if (total === 30) {
         await expect(footer.getByRole('status')).toContainText('Showing 3 of 30');
         expect((await footer.boundingBox())!.height).toBe(loadingFooter!.height);
-        const last = main.getByRole('button', { name: 'Genre 29', exact: true });
+        const last = results.getByRole('button', { name: 'Genre 29', exact: true });
         await last.focus();
         await expect(last).toBeInViewport();
         await last.press('Space');
         await expect(last).toHaveAttribute('aria-pressed', 'true');
       } else {
-        await expect(main.getByRole('navigation')).toHaveCount(0);
-        const chips = main.getByRole('group');
+        await expect(results.getByRole('navigation')).toHaveCount(0);
+        const chips = results.getByRole('group');
         if (total === 2) {
           await expect(chips).toHaveCount(0);
           if (width === 320) {
             const intro = await page.getByRole('region', { name: 'What to watch?' }).boundingBox();
-            const heading = await main.getByRole('heading', { level: 2 }).boundingBox();
+            const heading = await results.getByRole('heading', { level: 2 }).boundingBox();
             expect(heading!.y - intro!.y - intro!.height).toBeLessThanOrEqual(12);
           }
         } else if (width === 320) {
