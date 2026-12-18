@@ -11,5 +11,4 @@ export default {
   analytics: { ...analytics, reports, flags },
   startup: { failed: 'Не удалось загрузить Season One.' },
   skipToContent: 'Перейти к основному содержимому',
-  posterGrid: 'Сетка афиш',
 };

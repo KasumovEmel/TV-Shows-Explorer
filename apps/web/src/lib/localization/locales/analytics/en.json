@@ -4,7 +4,6 @@
   "subjects": "Users",
   "guests": "Guests",
   "profile": "User {{label}}",
-  "cardGrid": "Card grid",
   "eventCount_one": "{{count}} event",
   "eventCount_other": "{{count}} events",
   "pickSubject": "Select a user or Guests to see their activity.",

@@ -14,14 +14,16 @@ for (const width of [320, 1280]) {
     const header = page.getByRole('banner');
     const menu = header.getByRole('button', { name: 'Ещё', exact: true });
     const panel = header.getByRole('group', { name: 'Ещё' });
+    const tickets = header.getByRole('link', { name: 'Билеты' });
     await expect(header.getByRole('link', { name: 'Войти' })).toBeVisible();
     await expect(header.getByRole('link', { name: 'Избранное' })).toHaveCount(0);
+    await expect(tickets).toHaveCount(0);
     await menu.press('Space');
     await expect(panel.getByRole('button')).toHaveCount(2);
     await expect(panel.getByRole('link', { name: 'Админ-консоль' })).toHaveCount(0);
     await expect(panel.getByText('Русский', { exact: true })).toBeVisible();
     await expect(panel.getByText('Системная', { exact: true })).toBeVisible();
-    await expect(panel.getByRole('switch', { name: 'Сетка афиш' })).not.toBeChecked();
+    await expect(panel.getByRole('switch')).toHaveCount(0);
     await page.keyboard.press(nextControlKey(browserName));
     await page.keyboard.press('Escape');
     await expect(panel).toBeHidden();
@@ -38,10 +40,13 @@ for (const width of [320, 1280]) {
     const heart = header.getByRole('link', { name: 'Избранное (0)' });
     await expect(address).toBeVisible();
     await expect(heart).toBeVisible();
+    await expect(tickets).toHaveAttribute('href', '/tickets/upcoming');
     await expect(header.getByRole('button', { name: 'Выйти' })).toHaveCount(0);
     await menu.click();
     await expect(panel.getByRole('button')).toHaveCount(3);
     await expect(panel.getByRole('button', { name: 'Выйти' })).toBeVisible();
+    await expect(panel.getByRole('link', { name: 'Билеты' })).toHaveCount(0);
+    await expect(panel.getByRole('switch')).toHaveCount(0);
     await expect(panel.getByRole('link', { name: 'Админ-консоль' })).toHaveAttribute(
       'href',
       '/admin/analytics',
@@ -50,26 +55,26 @@ for (const width of [320, 1280]) {
     expect(bounds!.x).toBeGreaterThanOrEqual(0);
     expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width);
     const controls = await Promise.all(
-      [address, heart, menu].map((control) => control.boundingBox()),
+      [address, heart, tickets, menu].map((control) => control.boundingBox()),
     );
-    expect(controls[0]!.width).toBeGreaterThan(100);
-    expect(controls[0]!.x + controls[0]!.width).toBeLessThanOrEqual(controls[1]!.x);
-    expect(controls[1]!.x + controls[1]!.width).toBeLessThanOrEqual(controls[2]!.x);
+    expect(controls[0]!.width).toBeGreaterThan(width === 320 ? 50 : 100);
+    for (const [index, control] of controls.slice(0, -1).entries()) {
+      expect(control!.x + control!.width).toBeLessThanOrEqual(controls[index + 1]!.x);
+    }
+    expect(controls[2]!.width).toBe(controls[1]!.width);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-    const start = width === 320 ? 0 : Math.floor(controls[0]!.x) - 24;
-    await page.screenshot({
-      path: test.info().outputPath('header.png'),
-      clip: {
-        x: start,
-        y: 0,
-        width: width - start,
-        height: Math.ceil(bounds!.y + bounds!.height) + 20,
-      },
-    });
+    await page.screenshot({ path: test.info().outputPath('header.png') });
     await heart.click();
     await expect(page).toHaveURL(/\/favorites$/);
     await expect(heart).toHaveAttribute('aria-current', 'page');
     await expect(menu).toHaveAttribute('aria-expanded', 'false');
+    await heart.press(nextControlKey(browserName));
+    await expect(tickets).toBeFocused();
+    await page.keyboard.press(nextControlKey(browserName));
+    await expect(menu).toBeFocused();
+    await tickets.press('Enter');
+    await expect(page).toHaveURL(/\/tickets\/upcoming$/);
+    await expect(tickets).toHaveAttribute('aria-current', 'page');
   });
 }
 

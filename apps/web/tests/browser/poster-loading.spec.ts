@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 
+import { mockPosterGrid } from './mockPosterGrid';
 import { mockSearch } from './mockSearch';
 
 
@@ -18,8 +19,9 @@ test('основная обложка получает приоритет, ос�
   await expect(first.locator('img')).toHaveAttribute('fetchpriority', 'high');
   await expect(next.locator('img')).toHaveAttribute('loading', 'lazy');
 
-  await page.getByRole('button', { name: 'More options' }).click();
-  await page.getByRole('switch', { name: 'Poster grid' }).click();
+  await mockPosterGrid(page);
+  await page.reload();
+  await page.getByRole('searchbox').fill('night');
   await expect(first.locator('img[loading="eager"]')).toHaveCount(2);
   await expect(first.locator('img[fetchpriority="high"]')).toHaveCount(1);
   await expect(first.locator('img[fetchpriority="high"]')).toHaveCSS('object-fit', 'cover');

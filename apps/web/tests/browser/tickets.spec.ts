@@ -99,8 +99,7 @@ test('покупка из карточки сохраняется после п�
     await page.goto('/tickets/upcoming');
     await enterEmail({ page, email });
     await expect(page.getByRole('heading', { name: 'Night Flight' })).toBeVisible();
-    await page.getByRole('button', { name: 'More options' }).click();
-    await expect(page.getByRole('link', { name: 'Tickets' })).toHaveAttribute(
+    await expect(page.getByRole('banner').getByRole('link', { name: 'Tickets' })).toHaveAttribute(
       'aria-current',
       'page',
     );

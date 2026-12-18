@@ -54,6 +54,13 @@
   /* iOS browsers can draw the email underline with an inline border. */
   border-bottom: 0 !important;
 }
+.ticketLink {
+  flex: none;
+}
+.ticketLink[aria-current='page'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
 .login {
   display: inline-flex;
   align-items: center;

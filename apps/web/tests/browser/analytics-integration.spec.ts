@@ -88,22 +88,6 @@ test('аналитика показывает цепочку действий г
     await expect(viewer.getByText('Signed out', { exact: true })).toBeVisible();
     await expect(viewer.getByRole('heading', { name: 'Activity for ' + email })).toBeVisible();
 
-    const reads: string[] = [];
-    viewer.on('request', (request) => {
-      if (request.method() === 'GET' && request.url().includes(subjects)) {
-        reads.push(request.url());
-      }
-    });
-    await viewer.getByRole('button', { name: 'More options' }).press('Enter');
-    const layout = viewer.getByRole('switch', { name: 'Card grid' });
-    await layout.press('Space');
-    await expect(layout).toBeChecked();
-    await expect(layout).toBeFocused();
-    await expect(user).toHaveAttribute('aria-pressed', 'true');
-    await expect(viewer.getByText('Signed out', { exact: true })).toBeVisible();
-    expect(reads).toEqual([]);
-    await layout.press('Escape');
-
     await viewer.getByRole('button', { name: /Guests/ }).click();
     await expect(viewer.getByText('Started a search with Enter', { exact: true })).toBeVisible();
     await expect(viewer.getByText('Opened page 3', { exact: true })).toBeVisible();

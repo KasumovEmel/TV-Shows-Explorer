@@ -51,7 +51,7 @@ test('записывает только открытые страницы и я�
     .toEqual([{ page: 3 }, { page: 1 }]);
 });
 
-test('панель использует локальный вид вкладки, а соседняя вкладка продолжает получать SSE', async ({
+test('флаг сетки меняет вид аналитики в обеих вкладках без сброса выбранной истории', async ({
   browser,
   playwright,
 }) => {
@@ -69,10 +69,9 @@ test('панель использует локальный вид вкладки
     ).toBeOK();
     await page.goto('/');
     await page.getByRole('button', { name: 'More options' }).press('Enter');
-    await page.getByRole('switch', { name: 'Poster grid' }).press('Space');
     await page.getByRole('link', { name: 'Admin console' }).press('Enter');
     const cards = page.locator('main ul[data-layout]');
-    await expect(cards).toHaveAttribute('data-layout', 'poster');
+    await expect(cards).toHaveAttribute('data-layout', 'classic');
     const guests = page.getByRole('button', { name: 'Guests' });
     await guests.press('Enter');
     await expect(page.getByRole('heading', { name: 'Activity for Guests' })).toBeVisible();
@@ -81,24 +80,24 @@ test('панель использует локальный вид вкладки
     const siblingCards = sibling.locator('main ul[data-layout]');
     await expect(siblingCards).toHaveAttribute('data-layout', 'classic');
 
-    const setFlag = (isEnabled: boolean) =>
-      admin.patch('/api/feature-flags', { data: { isShowCardV2Enabled: isEnabled } });
-
-    await expect(await setFlag(true)).toBeOK();
-    await expect(siblingCards).toHaveAttribute('data-layout', 'poster');
-    await expect(await setFlag(false)).toBeOK();
-    await expect(siblingCards).toHaveAttribute('data-layout', 'classic');
-    await expect(cards).toHaveAttribute('data-layout', 'poster');
-    await expect(guests).toBeFocused();
-    await expect(guests).toHaveAttribute('aria-pressed', 'true');
-
-    await page.getByRole('link', { name: 'Favorites' }).click();
-    await page.getByRole('button', { name: 'More options' }).press('Enter');
-    await expect(page.getByRole('switch', { name: 'Poster grid' })).toBeChecked();
-    await page.getByRole('link', { name: 'Admin console' }).click();
-    await expect(cards).toHaveAttribute('data-layout', 'poster');
-    await page.reload();
-    await expect(cards).toHaveAttribute('data-layout', 'classic');
+    const reads: string[] = [];
+    page.on('request', (request) => {
+      if (request.method() === 'GET' && request.url().includes('/api/analytics/subjects')) {
+        reads.push(request.url());
+      }
+    });
+    for (const isEnabled of [true, false]) {
+      await expect(
+        await admin.patch('/api/feature-flags', { data: { isShowCardV2Enabled: isEnabled } }),
+      ).toBeOK();
+      const layout = isEnabled ? 'poster' : 'classic';
+      await expect(cards).toHaveAttribute('data-layout', layout);
+      await expect(siblingCards).toHaveAttribute('data-layout', layout);
+      await expect(guests).toBeFocused();
+      await expect(guests).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.getByRole('heading', { name: 'Activity for Guests' })).toBeVisible();
+    }
+    expect(reads).toEqual([]);
   } finally {
     await Promise.all([context.close(), admin.dispose()]);
     await server.stop();

@@ -6,7 +6,7 @@
   "unavailable": "На этом сервере управление флагами отключено.",
   "failed": "Не удалось сохранить фича-флаги. Попробуйте ещё раз.",
   "names": {
-    "isShowCardV2Enabled": "Сетка афиш по умолчанию",
+    "isShowCardV2Enabled": "Сетка афиш",
     "isTicketPurchaseEnabled": "Покупка билетов"
   }
 }

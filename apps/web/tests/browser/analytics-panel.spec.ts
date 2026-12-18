@@ -92,10 +92,6 @@ test('ждёт проверки сессии, игнорирует старый 
   expect(cursors).toEqual([null, 'next', 'next']);
 
   await page.getByRole('button', { name: 'More options' }).press('Enter');
-  const grid = page.getByRole('switch', { name: 'Card grid' });
-  await grid.press('Space');
-  await expect(grid).toBeFocused();
-  await expect(page.locator('main ul[data-layout]')).toHaveAttribute('data-layout', 'poster');
   await expect(user).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByText('Signed in', { exact: true })).toBeVisible();
   expect(listRequests).toBe(1);

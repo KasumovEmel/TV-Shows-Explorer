@@ -1,13 +1,8 @@
-import { useContext } from 'react';
-
-import { CardLayoutContext } from '../../context';
+import { useFeatureFlags } from '~/lib/featureFlags';
 
 
 export function useCardLayout() {
-  const settings = useContext(CardLayoutContext);
-  if (!settings) {
-    throw new Error('Missing card layout provider');
-  }
+  const { isShowCardV2Enabled } = useFeatureFlags();
 
-  return settings;
+  return { isPoster: isShowCardV2Enabled === true };
 }

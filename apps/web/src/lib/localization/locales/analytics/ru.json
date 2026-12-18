@@ -4,7 +4,6 @@
   "subjects": "Пользователи",
   "guests": "Гости",
   "profile": "Пользователь {{label}}",
-  "cardGrid": "Сетка карточек",
   "eventCount_one": "{{count}} событие",
   "eventCount_few": "{{count}} события",
   "eventCount_many": "{{count}} событий",

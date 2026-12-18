@@ -85,11 +85,11 @@ apps/web/src/
 | Меняется набор доступных переходов | Варианты таблицы маршрутов у Router. Одинаковые страницы переиспользуются.                                    | Прямая ссылка открывает ожидаемый экран в каждом варианте. |
 | Появился самостоятельный клиент    | Отдельная точка запуска. Общие Task и библиотеки оставь независимыми от разметки.                             | Правило отбора работает на одних входах без браузера.      |
 
-В TV Shows Explorer выбор списка или сетки задают серверный флаг и локальное предпочтение. [Presenter провайдера](../../apps/web/src/features/cardLayout/CardLayoutProvider/usePresenter.ts) отдаёт локальный выбор, если он задан. Ширина окна отвечает за размещение карточек. Сужение окна не должно менять выбранный пользователем вид.
+В TV Shows Explorer выбор списка или сетки задаёт серверный флаг. Ширина окна определяет размещение карточек в выбранном виде.
 
 ## Что получает потребитель фичи
 
-- [App](../../apps/web/src/App/App.tsx) монтирует `CardLayoutProvider`. Карточка и переключатель вызывают `useCardLayout()`. Контекст и [правило переключения](../../apps/web/src/features/cardLayout/CardLayoutProvider/logic/tasks/toggleCardLayout.ts) остаются внутри `features/cardLayout/`.
+- [App](../../apps/web/src/App/App.tsx) монтирует `FeatureFlagsProvider`. Карточки получают вид через [useCardLayout](../../apps/web/src/features/cardLayout/logic/hooks/useCardLayout.ts), который читает общий снимок флагов.
 - [Presenter маршрутов](../../apps/web/src/App/Routes/usePresenter.ts) передаёт в `useFavorites` сигнал сессии, обработчик ошибки и признак необходимости счётчика. На странице избранного сразу нужен список. [Фича](../../apps/web/src/domains/catalog/features/favorites/logic/hooks/useFavorites.ts) связывает список и подтверждённые записи. Экраны получают один снимок через props.
 - [Каталог примитивов](../design/system-components.md#ui-kit) показывает варианты элементов из `ui-kit/` без авторизации и запросов данных.
 

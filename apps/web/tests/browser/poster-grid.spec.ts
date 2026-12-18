@@ -1,15 +1,16 @@
 import { expect, test } from './authenticatedTest';
+import { mockPosterGrid } from './mockPosterGrid';
 import { respond, searchRoute } from './mockSearch';
 import type { ReleaseRequest } from './types';
 
 
 test('сетка для трёх ширин, скелетоны, подгрузка, обложки и обе темы', async ({ page }) => {
   await page.setViewportSize({ width: 1200, height: 900 });
+  await mockPosterGrid(page);
   let release!: ReleaseRequest;
   const gate = new Promise<void>((resolve) => {
     release = resolve;
   });
-  let requests = 0;
   const items = Array.from({ length: 7 }, (_, index) => ({
     id: String(index + 1),
     originalTitle: index === 0 ? '123 saker' : 'Night Flight ' + index,
@@ -17,17 +18,12 @@ test('сетка для трёх ширин, скелетоны, подгруз�
     poster: index === 0 ? undefined : '/missing-poster.jpg',
   }));
   await page.route(searchRoute, async (route) => {
-    requests++;
     await gate;
     await respond({ route, items });
   });
   await page.goto('/');
   await page.getByRole('searchbox').fill('night');
   const skeleton = page.locator('[aria-hidden=true][data-layout]');
-  await expect(skeleton).toHaveAttribute('data-layout', 'classic');
-  await page.getByRole('button', { name: 'More options' }).click();
-  const selector = page.getByRole('switch', { name: 'Poster grid' });
-  await selector.click();
   await expect(skeleton).toHaveAttribute('data-layout', 'poster');
   const frame = skeleton.locator('li > div').first();
   const box = await frame.boundingBox();
@@ -51,20 +47,15 @@ test('сетка для трёх ширин, скелетоны, подгруз�
   }
   await page.emulateMedia({ colorScheme: 'dark' });
   await expect(cards.first().getByRole('heading')).toBeVisible();
-  await selector.press('Escape');
   await page.getByRole('link', { name: 'Page 3', exact: true }).press('Enter');
   const last = page.getByRole('list', { name: 'Page 3', exact: true });
   await expect(last).toBeFocused();
   await expect(last.getByRole('listitem')).toHaveCount(1);
-  const count = requests;
-  await page.getByRole('button', { name: 'More options' }).click();
-  await selector.click();
-  await expect(last).toHaveAttribute('data-layout', 'classic');
   await expect(page.getByRole('listitem')).toHaveCount(7);
-  expect(requests).toBe(count);
 });
 
 test('добавление, ошибка удаления и заполнение места в избранном', async ({ page }) => {
+  await mockPosterGrid(page);
   let streams = 0;
   page.on('request', (request) => {
     if (new URL(request.url()).pathname === '/api/feature-flags/events') {
@@ -72,8 +63,6 @@ test('добавление, ошибка удаления и заполнени�
     }
   });
   await page.goto('/');
-  await page.getByRole('button', { name: 'More options' }).click();
-  await page.getByRole('switch', { name: 'Poster grid' }).click();
   await page.getByRole('searchbox').fill('night');
   for (const name of ['Night Flight', 'Night Radio', 'Night Shift']) {
     await page.getByRole('button', { name: 'Save ' + name, exact: true }).click();

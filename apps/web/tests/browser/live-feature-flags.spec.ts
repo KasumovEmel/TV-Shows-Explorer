@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { startFlagServer } from './startFlagServer';
 
 
-test('общий флаг меняет оба профиля на месте, локальный выбор действует до перезагрузки своей вкладки', async ({
+test('общий флаг меняет поиск и избранное на месте и сохраняет другие флаги', async ({
   browser,
   playwright,
 }) => {
@@ -36,11 +36,19 @@ test('общий флаг меняет оба профиля на месте, л
         }
       });
     }
-    for (const value of [true, false]) {
+    await expect(
+      await admin.patch('/api/feature-flags', { data: { isPreviewEnabled: true } }),
+    ).toBeOK();
+    for (const value of [true, false, true]) {
       const response = await admin.patch('/api/feature-flags', {
-        data: { isShowCardV2Enabled: value, isPreviewEnabled: true },
+        data: { isShowCardV2Enabled: value },
       });
       expect(response.status()).toBe(200);
+      expect(await response.json()).toEqual({
+        isShowCardV2Enabled: value,
+        isPreviewEnabled: true,
+        isTicketPurchaseEnabled: false,
+      });
       for (const group of groups) {
         await expect(group).toHaveAttribute('data-layout', value ? 'poster' : 'classic');
       }
@@ -51,38 +59,7 @@ test('общий флаг меняет оба профиля на месте, л
       );
     }
     expect(calls).toEqual([]);
-    const sibling = await search.context().newPage();
-    await sibling.goto('/favorites');
-    await search.getByRole('button', { name: 'More options' }).press('Enter');
-    const toggle = search.getByRole('switch', { name: 'Poster grid' });
-    await expect(toggle).not.toBeChecked();
-    await toggle.press('Space');
-    await expect(toggle).toBeChecked();
-    await expect(groups[0]).toHaveAttribute('data-layout', 'poster');
-    await sibling.getByRole('button', { name: 'More options' }).click();
-    const siblingToggle = sibling.getByRole('switch', { name: 'Poster grid' });
-    await expect(siblingToggle).not.toBeChecked();
-    await expect(groups[1]).toHaveAttribute('data-layout', 'classic');
-
-    for (const value of [true, false, true]) {
-      const response = await admin.patch('/api/feature-flags', {
-        data: { isShowCardV2Enabled: value },
-      });
-      expect(await response.json()).toEqual({
-        isShowCardV2Enabled: value,
-        isPreviewEnabled: true,
-        isTicketPurchaseEnabled: false,
-      });
-      await expect(siblingToggle).toBeChecked({ checked: value });
-      await expect(groups[1]).toHaveAttribute('data-layout', value ? 'poster' : 'classic');
-      await expect(groups[0]).toHaveAttribute('data-layout', 'poster');
-    }
-    await toggle.click();
-    await expect(groups[0]).toHaveAttribute('data-layout', 'classic');
-    await expect(siblingToggle).toBeChecked();
     await search.reload();
-    await search.getByRole('button', { name: 'More options' }).click();
-    await expect(toggle).toBeChecked();
     await search.getByRole('searchbox').fill('night');
     await expect(groups[0]).toHaveAttribute('data-layout', 'poster');
     await admin.patch('/api/feature-flags', { data: { isShowCardV2Enabled: false } });

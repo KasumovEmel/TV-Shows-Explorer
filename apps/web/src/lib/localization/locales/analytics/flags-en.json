@@ -6,7 +6,7 @@
   "unavailable": "Flag administration is disabled on this server.",
   "failed": "Could not save feature flags. Try again.",
   "names": {
-    "isShowCardV2Enabled": "Poster grid by default",
+    "isShowCardV2Enabled": "Poster grid",
     "isTicketPurchaseEnabled": "Ticket purchases"
   }
 }

@@ -11,5 +11,4 @@ export default {
   analytics: { ...analytics, reports, flags },
   startup: { failed: 'Season One couldn’t load.' },
   skipToContent: 'Skip to main content',
-  posterGrid: 'Poster grid',
 };
