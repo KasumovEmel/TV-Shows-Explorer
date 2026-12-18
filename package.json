@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "prepare": "python3 .githooks/install.py",
-    "dev": "pnpm --parallel --filter \"./apps/*\" run dev",
+    "dev": "node scripts/dev.mjs",
     "build": "turbo run build --filter=\"./apps/*\"",
     "preview": "pnpm --filter @season-one/web preview",
     "test:shell": "pnpm --filter @season-one/web test:shell",
