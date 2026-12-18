@@ -28,31 +28,6 @@ export default defineConfig({
   server: {
     host: '127.0.0.1',
     ...(webPort ? { port: Number(webPort), strictPort: true } : {}),
-    proxy: {
-      '/api/': {
-        target: `http://127.0.0.1:${apiPort}`,
-        on: {
-          // oxlint-disable-next-line project/object-parameters -- Rsbuild's proxy passes two Node requests.
-          proxyReq(upstream, request) {
-            const token = process.env.SEASON_ONE_DEV_FLAG_TOKEN;
-            const { authorization, host = '', origin } = request.headers;
-            if (
-              token &&
-              !authorization &&
-              process.env.NODE_ENV === 'development' &&
-              request.socket.remoteAddress === '127.0.0.1' &&
-              /^(?:localhost|127\.0\.0\.1):\d+$/.test(host) &&
-              origin === `http://${host}` &&
-              request.headers['sec-fetch-site'] === 'same-origin' &&
-              request.method === 'PATCH' &&
-              request.url === '/api/feature-flags'
-            ) {
-              const credentials = Buffer.from(`local-dev:${token}`).toString('base64');
-              upstream.setHeader('Authorization', `Basic ${credentials}`);
-            }
-          },
-        },
-      },
-    },
+    proxy: { '/api/': `http://127.0.0.1:${apiPort}` },
   },
 });

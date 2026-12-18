@@ -1,6 +1,6 @@
 patch:
   operationId: mergeFeatureFlags
-  security: [{ flagAdmin: [] }]
+  security: [{ session: [] }]
   requestBody:
     required: true
     content:
@@ -17,4 +17,3 @@ patch:
     '401': { $ref: '../errors.yaml#/E401' }
     '403': { description: Cross-origin request refused. }
     '415': { description: Expected a JSON request body. }
-    '503': { description: Flag administration is disabled. }

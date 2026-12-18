@@ -53,14 +53,9 @@ test('записывает только открытые страницы и я�
 
 test('флаг сетки меняет вид аналитики в обеих вкладках без сброса выбранной истории', async ({
   browser,
-  playwright,
 }) => {
   const server = await startFlagServer();
   const context = await browser.newContext({ baseURL: server.origin, reducedMotion: 'reduce' });
-  const admin = await playwright.request.newContext({
-    baseURL: server.origin,
-    httpCredentials: { ...server.credentials, send: 'always' },
-  });
   try {
     const page = await context.newPage();
     const sibling = await context.newPage();
@@ -88,7 +83,9 @@ test('флаг сетки меняет вид аналитики в обеих �
     });
     for (const isEnabled of [true, false]) {
       await expect(
-        await admin.patch('/api/feature-flags', { data: { isShowCardV2Enabled: isEnabled } }),
+        await page.request.patch('/api/feature-flags', {
+          data: { isShowCardV2Enabled: isEnabled },
+        }),
       ).toBeOK();
       const layout = isEnabled ? 'poster' : 'classic';
       await expect(cards).toHaveAttribute('data-layout', layout);
@@ -99,7 +96,7 @@ test('флаг сетки меняет вид аналитики в обеих �
     }
     expect(reads).toEqual([]);
   } finally {
-    await Promise.all([context.close(), admin.dispose()]);
+    await context.close();
     await server.stop();
   }
 });

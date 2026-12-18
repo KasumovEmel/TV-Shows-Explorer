@@ -16,7 +16,6 @@ const app = createApp({
   favorites: store,
   tickets,
   analytics: new AnalyticsStore(),
-  flagAdmin: { username: process.env.FLAG_ADMIN_USER, password: process.env.FLAG_ADMIN_PASSWORD },
   isCookieSecure: process.env.NODE_ENV === 'production',
 });
 const timer = setInterval(() => {

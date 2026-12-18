@@ -1,11 +1,12 @@
 import { usePresenter } from './usePresenter';
 import { ToggleSwitch } from '~/ui-kit/ToggleSwitch';
+import type { SessionAccess } from '~/domains/auth/features/session';
 
 import styles from './styles.module.css';
 
 
-export function FeatureFlagsPanel() {
-  const { controls, isSaving, labels } = usePresenter();
+export function FeatureFlagsPanel(props: SessionAccess) {
+  const { controls, isSaving, labels } = usePresenter(props);
 
   return (
     <div className={styles.panel}>

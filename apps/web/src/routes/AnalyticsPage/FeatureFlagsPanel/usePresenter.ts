@@ -5,11 +5,10 @@ import { runAbortableRequest, useAbortScope } from '~/lib/abortableRequest';
 import { useFeatureFlags } from '~/lib/featureFlags';
 import { getHttpFailure } from '~/lib/http';
 import { useTranslation } from '~/lib/localization';
+import type { SessionAccess } from '~/domains/auth/features/session';
 
 
-const saveErrors: Partial<Record<number, string>> = { 401: 'unauthorized', 503: 'unavailable' };
-
-export function usePresenter() {
+export function usePresenter({ signal, onSessionError }: SessionAccess) {
   const { t } = useTranslation();
   const flags = useFeatureFlags();
   const { getSignal } = useAbortScope();
@@ -23,12 +22,16 @@ export function usePresenter() {
     setIsSaving(true);
     setFeedback(undefined);
     runAbortableRequest({
-      parentSignal: getSignal(),
+      parentSignal: AbortSignal.any([signal, getSignal()]),
       run: (signal) => mergeFeatureFlags({ [name]: !flags[name] }, { signal }),
       onSuccess: () => setFeedback('saved'),
       onError: (error) => {
-        const status = getHttpFailure(error)?.status ?? 0;
-        setFeedback(saveErrors[status] ?? 'failed');
+        if (getHttpFailure(error)?.status === 401) {
+          onSessionError(error);
+
+          return;
+        }
+        setFeedback('failed');
       },
       onSettled: () => setIsSaving(false),
     });

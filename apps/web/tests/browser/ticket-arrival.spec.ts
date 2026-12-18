@@ -9,17 +9,16 @@ test('после успешной покупки билет уменьшаетс
   const server = await startFlagServer();
   const page = await browser.newPage({
     baseURL: server.origin,
-    httpCredentials: { ...server.credentials, send: 'always' },
     reducedMotion: 'no-preference',
     colorScheme: 'dark',
     viewport: { width: 360, height: 525 },
   });
   try {
     await expect(
-      await page.request.patch('/api/feature-flags', { data: { isTicketPurchaseEnabled: true } }),
+      await page.request.post('/api/auth/login', { data: { email: 'arrival@example.test' } }),
     ).toBeOK();
     await expect(
-      await page.request.post('/api/auth/login', { data: { email: 'arrival@example.test' } }),
+      await page.request.patch('/api/feature-flags', { data: { isTicketPurchaseEnabled: true } }),
     ).toBeOK();
     await page.goto('/tickets/buy/1');
     const advance = page.getByRole('button', { name: 'Continue' });

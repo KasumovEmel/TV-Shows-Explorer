@@ -38,7 +38,6 @@ for (const {
     const server = await startFlagServer();
     const page = await browser.newPage({
       baseURL: server.origin,
-      httpCredentials: { ...server.credentials, send: 'always' },
       reducedMotion,
       locale,
       colorScheme,
@@ -46,10 +45,10 @@ for (const {
     });
     try {
       await expect(
-        await page.request.patch('/api/feature-flags', { data: { isTicketPurchaseEnabled: true } }),
+        await page.request.post('/api/auth/login', { data: { email: 'stepper@example.test' } }),
       ).toBeOK();
       await expect(
-        await page.request.post('/api/auth/login', { data: { email: 'stepper@example.test' } }),
+        await page.request.patch('/api/feature-flags', { data: { isTicketPurchaseEnabled: true } }),
       ).toBeOK();
       await page.goto('/tickets/buy/1');
 

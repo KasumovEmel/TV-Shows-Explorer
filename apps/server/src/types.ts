@@ -3,7 +3,7 @@ import type { ContentfulStatusCode } from 'hono/utils/http-status';
 import type { AnalyticsStore, ConfirmedAnalyticsRecorder } from './analytics';
 import type { ShowCatalog } from './catalog';
 import type { FavoritesStore } from './favorites';
-import type { FeatureFlags, FlagCredentials } from './featureFlags';
+import type { FeatureFlags } from './featureFlags';
 import type { TicketStore } from './tickets';
 
 
@@ -24,7 +24,6 @@ export type Clock = () => number;
 
 export interface AppOptions {
   featureFlags?: FeatureFlags;
-  flagAdmin?: FlagCredentials;
   catalog: ShowCatalog;
   favorites: FavoritesStore;
   tickets?: TicketStore;

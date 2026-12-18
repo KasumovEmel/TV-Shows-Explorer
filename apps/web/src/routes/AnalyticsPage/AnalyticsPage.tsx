@@ -62,7 +62,7 @@ export function AnalyticsPage({ account, signal, onSessionError }: AnalyticsPage
           aria-labelledby="analytics-tab-flags"
           hidden={tab !== 'flags'}
         >
-          {tab === 'flags' && <FeatureFlagsPanel />}
+          {tab === 'flags' && <FeatureFlagsPanel {...access} />}
         </div>
       </main>
     </>

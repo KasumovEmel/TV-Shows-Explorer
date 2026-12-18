@@ -5,16 +5,11 @@ import { startFlagServer } from './startFlagServer';
 
 test('общий флаг меняет поиск и избранное на месте и сохраняет другие флаги', async ({
   browser,
-  playwright,
 }) => {
   const server = await startFlagServer();
   const searchContext = await browser.newContext({ baseURL: server.origin });
   const search = await searchContext.newPage();
   const favorites = await browser.newPage({ baseURL: server.origin });
-  const admin = await playwright.request.newContext({
-    baseURL: server.origin,
-    httpCredentials: { ...server.credentials, send: 'always' },
-  });
   try {
     await search.request.post('/api/auth/login', { data: { email: 'search@example.test' } });
     await favorites.request.post('/api/auth/login', { data: { email: 'favorites@example.test' } });
@@ -37,10 +32,10 @@ test('общий флаг меняет поиск и избранное на м�
       });
     }
     await expect(
-      await admin.patch('/api/feature-flags', { data: { isPreviewEnabled: true } }),
+      await search.request.patch('/api/feature-flags', { data: { isPreviewEnabled: true } }),
     ).toBeOK();
     for (const value of [true, false, true]) {
-      const response = await admin.patch('/api/feature-flags', {
+      const response = await search.request.patch('/api/feature-flags', {
         data: { isShowCardV2Enabled: value },
       });
       expect(response.status()).toBe(200);
@@ -62,10 +57,38 @@ test('общий флаг меняет поиск и избранное на м�
     await search.reload();
     await search.getByRole('searchbox').fill('night');
     await expect(groups[0]).toHaveAttribute('data-layout', 'poster');
-    await admin.patch('/api/feature-flags', { data: { isShowCardV2Enabled: false } });
+    await search.request.patch('/api/feature-flags', { data: { isShowCardV2Enabled: false } });
     await expect(groups[0]).toHaveAttribute('data-layout', 'classic');
   } finally {
-    await Promise.all([search.context().close(), favorites.context().close(), admin.dispose()]);
+    await Promise.all([search.context().close(), favorites.context().close()]);
+    await server.stop();
+  }
+});
+
+test('после выхода из сессии переключение флага возвращает на страницу входа', async ({
+  browser,
+}) => {
+  const server = await startFlagServer();
+  const page = await browser.newPage({ baseURL: server.origin });
+  try {
+    await expect(
+      await page.request.post('/api/auth/login', { data: { email: 'viewer@example.test' } }),
+    ).toBeOK();
+    await Promise.all([
+      page.waitForResponse('**/api/favorites/count'),
+      page.goto('/admin/analytics?tab=flags'),
+    ]);
+    const posters = page.getByRole('switch', { name: 'Poster grid' });
+    await expect(posters).toBeVisible();
+    await expect(await page.request.post('/api/auth/logout')).toBeOK();
+    const [save] = await Promise.all([
+      page.waitForResponse('**/api/feature-flags'),
+      posters.click(),
+    ]);
+    expect(save.status()).toBe(401);
+    await expect(page).toHaveURL(/\/login(?:\?|$)/);
+  } finally {
+    await page.close();
     await server.stop();
   }
 });

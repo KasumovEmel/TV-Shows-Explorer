@@ -34,7 +34,6 @@ const catalog = new ShowCatalog({
 const api = createApp({
   catalog,
   favorites: new FavoritesStore(),
-  flagAdmin: { username: process.env.FLAG_ADMIN_USER, password: process.env.FLAG_ADMIN_PASSWORD },
 });
 const site = new Hono();
 

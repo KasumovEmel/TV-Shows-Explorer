@@ -101,6 +101,4 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }}
           VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
           VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
-          FLAG_ADMIN_USER: ${{ secrets.FLAG_ADMIN_USER }}
-          FLAG_ADMIN_PASSWORD: ${{ secrets.FLAG_ADMIN_PASSWORD }}
         run: bash upload.sh

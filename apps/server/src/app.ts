@@ -12,7 +12,7 @@ import {
 import { normalizeCspReport } from './cspReports';
 import { ApiFailure } from './errors';
 import { createFavoriteSessionMiddleware } from './favorites';
-import { createFlagAdminMiddleware, FeatureFlags } from './featureFlags';
+import { FeatureFlags } from './featureFlags';
 import routes from './generated/routes';
 import { TicketStore } from './tickets';
 import type { AppOptions, ServerEnv } from './types';
@@ -24,7 +24,6 @@ export function createApp({
   tickets = new TicketStore(),
   analytics = new AnalyticsStore(),
   featureFlags = new FeatureFlags(),
-  flagAdmin,
   isCookieSecure = false,
 }: AppOptions) {
   const app = new Hono<ServerEnv>();
@@ -51,7 +50,7 @@ export function createApp({
   const session = createFavoriteSessionMiddleware();
 
   app.post('/api/csp-reports', bodyLimit({ maxSize: 16 * 1024 }), normalizeCspReport);
-  app.patch('/api/feature-flags', createFlagAdminMiddleware(flagAdmin));
+  app.patch('/api/feature-flags', session);
   app.post('/api/analytics/events', limitAnalyticsBody, validateAnalyticsMediaType);
   app.get('/api/analytics/subjects', requireAnalyticsSession);
   app.get('/api/analytics/subjects/:subjectId/events', requireAnalyticsSession);

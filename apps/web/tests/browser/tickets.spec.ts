@@ -16,10 +16,9 @@ test('покупка из карточки сохраняется после п�
   const server = await startFlagServer();
   const context = await browser.newContext({ baseURL: server.origin, reducedMotion: 'reduce' });
   const page = await context.newPage();
-  const admin = await browser.newPage({
+  const viewer = await browser.newPage({
     baseURL: server.origin,
     reducedMotion: 'reduce',
-    httpCredentials: server.credentials,
   });
   const email = 'buyer@example.test';
   try {
@@ -29,29 +28,27 @@ test('покупка из карточки сохраняется после п�
     await expect(page.getByRole('heading', { name: 'Night Flight' })).toBeVisible();
     await expect(buy).toHaveCount(0);
     await expect(
-      await admin.request.post('/api/auth/login', { data: { email: 'admin@example.test' } }),
+      await viewer.request.post('/api/auth/login', { data: { email: 'viewer@example.test' } }),
     ).toBeOK();
-    await admin.goto('/admin/analytics');
-    await admin.getByRole('tab', { name: 'History' }).press('End');
-    const flagsTab = admin.getByRole('tab', { name: 'Feature flags' });
+    await viewer.goto('/admin/analytics');
+    await viewer.getByRole('tab', { name: 'History' }).press('End');
+    const flagsTab = viewer.getByRole('tab', { name: 'Feature flags' });
     await expect(flagsTab).toBeFocused();
     await expect(flagsTab).toHaveAttribute('aria-selected', 'true');
-    await expect(admin).toHaveURL(/\?tab=flags$/);
-    await admin.reload();
+    await expect(viewer).toHaveURL(/\?tab=flags$/);
+    await viewer.reload();
     await expect(flagsTab).toHaveAttribute('aria-selected', 'true');
-    const ticketsFlag = admin.getByRole('switch', { name: 'Ticket purchases' });
-    await admin.route('**/api/feature-flags', (route) => route.fulfill({ status: 401 }), {
+    const ticketsFlag = viewer.getByRole('switch', { name: 'Ticket purchases' });
+    await viewer.route('**/api/feature-flags', (route) => route.fulfill({ status: 503 }), {
       times: 1,
     });
     await ticketsFlag.press('Space');
-    await expect(admin.getByRole('status')).toHaveText(
-      'Only flag administrators can change these settings.',
-    );
+    await expect(viewer.getByRole('status')).toHaveText('Could not save feature flags. Try again.');
     await expect(ticketsFlag).not.toBeChecked();
     await expect(ticketsFlag).toBeFocused();
     await expect(buy).toHaveCount(0);
     await ticketsFlag.press('Space');
-    await expect(admin.getByRole('status')).toHaveText('Feature flags saved.');
+    await expect(viewer.getByRole('status')).toHaveText('Feature flags saved.');
     await expect(ticketsFlag).toBeChecked();
     await buy.click();
     await expect(page).toHaveURL(/\/login\?next=/);
@@ -93,7 +90,7 @@ test('покупка из карточки сохраняется после п�
     await expect(page.getByRole('heading', { name: 'Night Flight' })).toBeVisible();
     await expect(page.locator('time')).toHaveText(date.trim());
     await ticketsFlag.click();
-    await expect(admin.getByRole('status')).toHaveText('Feature flags saved.');
+    await expect(viewer.getByRole('status')).toHaveText('Feature flags saved.');
     await expect(ticketsFlag).not.toBeChecked();
 
     await page.getByRole('button', { name: 'More options' }).click();
@@ -114,7 +111,7 @@ test('покупка из карточки сохраняется после п�
       'page',
     );
   } finally {
-    await Promise.all([context.close(), admin.close()]);
+    await Promise.all([context.close(), viewer.close()]);
     await server.stop();
   }
 });

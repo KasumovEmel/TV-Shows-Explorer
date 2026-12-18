@@ -41,9 +41,6 @@ paths:
     $ref: './paths/health.yaml'
 components:
   securitySchemes:
-    flagAdmin:
-      type: http
-      scheme: basic
     session:
       type: apiKey
       in: cookie

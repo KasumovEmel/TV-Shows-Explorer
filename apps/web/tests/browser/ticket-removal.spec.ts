@@ -9,16 +9,15 @@ test('удаление билета подтверждается в диалог
   const server = await startFlagServer();
   const context = await browser.newContext({
     baseURL: server.origin,
-    httpCredentials: { ...server.credentials, send: 'always' },
     reducedMotion: 'reduce',
   });
   try {
     const page = await context.newPage();
     await expect(
-      await page.request.patch('/api/feature-flags', { data: { isTicketPurchaseEnabled: true } }),
+      await page.request.post('/api/auth/login', { data: { email: 'buyer@example.test' } }),
     ).toBeOK();
     await expect(
-      await page.request.post('/api/auth/login', { data: { email: 'buyer@example.test' } }),
+      await page.request.patch('/api/feature-flags', { data: { isTicketPurchaseEnabled: true } }),
     ).toBeOK();
     const options = await page.request.get('/api/tickets/options/1');
     const { halls } = (await options.json()) as GetTicketOptions200;
