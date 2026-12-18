@@ -35,6 +35,7 @@ export function usePresenter({ signal, onSessionError }: SessionAccess) {
   }
 
   return {
+    subjectsTitle: t('analytics.subjects'),
     selection: {
       subjects,
       selectedId,

@@ -7,20 +7,26 @@ import styles from './styles.module.css';
 
 
 export function ViewActivity(props: SessionAccess) {
-  const { selection, selected, historyPrompt, refreshSubjects } = usePresenter(props);
+  const { subjectsTitle, selection, selected, historyPrompt, refreshSubjects } =
+    usePresenter(props);
 
   return (
     <div className={styles.content}>
-      <SelectSubject {...selection} />
+      <h2 id="analytics-subjects">{subjectsTitle}</h2>
+      <div className={styles.subjects}>
+        <SelectSubject {...selection} />
+      </div>
       {selected ? (
-        <AnalyticsHistory
-          key={selected.subjectId}
-          subjectId={selected.subjectId}
-          name={selected.title}
-          signal={props.signal}
-          onSessionError={props.onSessionError}
-          refreshSubjects={refreshSubjects}
-        />
+        <div className={styles.history}>
+          <AnalyticsHistory
+            key={selected.subjectId}
+            subjectId={selected.subjectId}
+            name={selected.title}
+            signal={props.signal}
+            onSessionError={props.onSessionError}
+            refreshSubjects={refreshSubjects}
+          />
+        </div>
       ) : (
         <p className={styles.prompt}>{historyPrompt}</p>
       )}

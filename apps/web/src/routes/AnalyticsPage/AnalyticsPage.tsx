@@ -1,4 +1,5 @@
 import { AnalyticsReports } from './AnalyticsReports';
+import { FeatureFlagsPanel } from './FeatureFlagsPanel';
 import { usePresenter } from './usePresenter';
 import { AppHeader } from '~/components/AppHeader';
 import { ViewActivity } from '~/flows/ViewActivity';
@@ -54,6 +55,14 @@ export function AnalyticsPage({ account, signal, onSessionError }: AnalyticsPage
           {tab === 'reports' && account.email && (
             <AnalyticsReports {...access} email={account.email} />
           )}
+        </div>
+        <div
+          id="analytics-panel-flags"
+          role="tabpanel"
+          aria-labelledby="analytics-tab-flags"
+          hidden={tab !== 'flags'}
+        >
+          {tab === 'flags' && <FeatureFlagsPanel />}
         </div>
       </main>
     </>

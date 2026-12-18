@@ -1,6 +1,6 @@
 {
   "tabsLabel": "Analytics sections",
-  "tabs": { "history": "History", "reports": "Reports" },
+  "tabs": { "history": "History", "reports": "Reports", "flags": "Feature flags" },
   "ready": "Overview",
   "coverage": "Reports use up to 10,000 recent events from the current API run. Dates use UTC.",
   "builder": "Report builder",

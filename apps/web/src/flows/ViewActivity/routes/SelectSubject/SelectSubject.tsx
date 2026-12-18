@@ -6,11 +6,10 @@ import styles from './styles.module.css';
 
 
 export function SelectSubject(props: SelectSubjectProps) {
-  const { subjectsTitle, cards, isPoster, status, emptyLabel } = usePresenter(props);
+  const { cards, isPoster, status, emptyLabel } = usePresenter(props);
 
   return (
     <section aria-labelledby="analytics-subjects">
-      <h2 id="analytics-subjects">{subjectsTitle}</h2>
       <ul className={styles.cards} data-layout={isPoster ? 'poster' : 'classic'}>
         {cards.map(({ subjectId, title, summary, isSelected, select }) => (
           <li key={subjectId}>

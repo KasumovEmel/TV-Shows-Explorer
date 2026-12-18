@@ -5,4 +5,4 @@ export interface AnalyticsPageProps extends SessionAccess {
   account: AccountControls;
 }
 
-export type AnalyticsTab = 'history' | 'reports';
+export type AnalyticsTab = 'history' | 'reports' | 'flags';

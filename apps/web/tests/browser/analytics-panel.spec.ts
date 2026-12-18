@@ -63,6 +63,17 @@ test('ждёт проверки сессии, игнорирует старый 
   const guest = page.getByRole('button', { name: 'Guests' });
   const user = page.getByRole('button', { name: 'User AAAAAAAAAAAA' });
   await expect(user).toBeVisible();
+  const prompt = page.getByText('Select a user or Guests to see their activity.');
+  const usersTitle = page.getByRole('heading', { name: 'Users' });
+  await expect(prompt).toHaveCSS('text-align', 'center');
+  expect(await prompt.evaluate((element) => element.getBoundingClientRect().top)).toBeGreaterThan(
+    await user.evaluate((element) => element.getBoundingClientRect().bottom),
+  );
+  await page.setViewportSize({ width: 1100, height: 800 });
+  expect(await prompt.evaluate((element) => element.getBoundingClientRect().top)).toBeGreaterThan(
+    await usersTitle.evaluate((element) => element.getBoundingClientRect().bottom),
+  );
+  await page.setViewportSize({ width: 375, height: 800 });
   expect(cursors).toEqual([]);
   await guest.press('Enter');
   await guestRequested;

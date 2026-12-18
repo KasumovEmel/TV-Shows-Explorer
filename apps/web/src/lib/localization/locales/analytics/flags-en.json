@@ -1,0 +1,17 @@
+{
+  "configuration": "Global flags",
+  "loading": "Waiting for the server’s feature flags…",
+  "credentials": "Flag administrator credentials",
+  "username": "Admin username",
+  "passwordLabel": "Admin password",
+  "save": "Save flags",
+  "saving": "Saving…",
+  "saved": "Feature flags saved.",
+  "unauthorized": "Check the flag administrator username and password.",
+  "unavailable": "Flag administration is disabled on this server.",
+  "failed": "Could not save feature flags. Try again.",
+  "names": {
+    "isShowCardV2Enabled": "Poster grid by default",
+    "isTicketPurchaseEnabled": "Ticket purchases"
+  }
+}

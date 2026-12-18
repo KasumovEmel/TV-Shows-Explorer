@@ -2,20 +2,43 @@
   display: grid;
   align-items: start;
   grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
-  gap: clamp(16px, 3vw, 32px);
+  grid-template-areas: 'title history' 'subjects history';
+  grid-template-rows: auto 1fr;
+  gap: 12px clamp(16px, 3vw, 32px);
 }
-.content h2 {
-  margin: 0 0 12px;
+.content > h2 {
+  grid-area: title;
+  margin: 0;
+}
+.subjects {
+  grid-area: subjects;
+}
+.history {
+  grid-area: history;
 }
 .prompt {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: center;
+  max-inline-size: 46ch;
   color: var(--muted);
   margin: 0;
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  text-align: center;
 }
 @media (max-width: 700px) {
   .content {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'title' 'subjects' 'history';
+    grid-template-rows: auto;
+  }
+  .prompt {
+    grid-area: history;
+  }
+  .history,
+  .prompt {
+    margin-block-start: 4px;
   }
 }

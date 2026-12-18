@@ -37,7 +37,6 @@ export function usePresenter({
   }
 
   return {
-    subjectsTitle: t('analytics.subjects'),
     cards: subjects.map(({ subjectId, title, eventCount }) => ({
       subjectId,
       title,

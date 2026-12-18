@@ -6,21 +6,21 @@ import { useTranslation } from '~/lib/localization';
 import type { AnalyticsTab } from './types';
 
 
-const tabIds = ['history', 'reports'] as const;
+const tabIds: AnalyticsTab[] = ['history', 'reports', 'flags'];
 
 export function usePresenter() {
   const { t } = useTranslation();
   const [params, setParams] = useSearchParams();
-  const tab = params.get('tab') === 'reports' ? 'reports' : 'history';
+  const tab = tabIds.find((id) => id === params.get('tab')) ?? 'history';
 
   function selectTab(next: AnalyticsTab) {
     if (next !== tab) {
       setParams((previous) => {
         const search = new URLSearchParams(previous);
-        if (next === 'reports') {
-          search.set('tab', next);
-        } else {
+        if (next === 'history') {
           search.delete('tab');
+        } else {
+          search.set('tab', next);
         }
 
         return search;
@@ -34,8 +34,12 @@ export function usePresenter() {
       return;
     }
     event.preventDefault();
-    const isReports = key === 'End' || (key !== 'Home' && tab === 'history');
-    const next = isReports ? 'reports' : 'history';
+    const current = tabIds.indexOf(tab);
+    const offset = key === 'ArrowLeft' ? -1 : 1;
+    const nextIndex = (current + offset + tabIds.length) % tabIds.length;
+    const edge = key === 'Home' ? 0 : tabIds.length - 1;
+    const index = key === 'Home' || key === 'End' ? edge : nextIndex;
+    const next = tabIds[index];
     document.getElementById(`analytics-tab-${next}`)?.focus();
     selectTab(next);
   }
