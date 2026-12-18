@@ -1,0 +1,110 @@
+.progress {
+  --step-size: 2.375rem;
+  --step-rail: var(--line);
+  --step-fill: var(--accent);
+  --step-surface: var(--surface);
+  --step-text: var(--ink);
+  --step-outline: var(--field-border);
+  --step-filled-text: var(--current-page-text);
+  --step-ring: var(--tint);
+  --rail-duration: 240ms;
+
+  display: flex;
+  max-inline-size: 31rem;
+  padding: 0;
+  margin-block: 22px 26px;
+  list-style: none;
+}
+.progress li {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+}
+.progress li + li {
+  flex: 1;
+}
+.progress li + li::before,
+.progress li + li::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0 var(--step-size);
+  inset-block-start: 50%;
+  block-size: 3px;
+  translate: 0 -50%;
+  background: var(--step-rail);
+}
+.progress li + li::after,
+.marker::before {
+  background: var(--step-fill);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.marker {
+  position: relative;
+  isolation: isolate;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: var(--step-size);
+  block-size: var(--step-size);
+  border-radius: 50%;
+  border: 1px solid var(--step-outline);
+  overflow: hidden;
+  background: var(--step-surface);
+  color: var(--step-text);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.marker::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+}
+.progress li[data-reached]::after,
+.progress li[data-reached] .marker::before {
+  transform: scaleX(1);
+}
+.progress li[data-reached] .marker {
+  border-color: var(--step-fill);
+  color: var(--step-filled-text);
+}
+.progress li[aria-current='step'] .marker {
+  box-shadow: 0 0 0 4px var(--step-ring);
+}
+.stepLabel {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .progress li + li::after {
+    transition: transform var(--rail-duration) ease-in-out;
+  }
+  .marker::before {
+    transition: transform 170ms ease-out;
+  }
+  .progress li + li[data-reached] .marker::before {
+    transition-delay: var(--rail-duration);
+  }
+  .progress li + li[data-reached] .marker {
+    transition:
+      color 0s calc(var(--rail-duration) + 60ms),
+      border-color 0s var(--rail-duration);
+  }
+}
+@media (forced-colors: active) {
+  .progress {
+    forced-color-adjust: none;
+    --step-rail: GrayText;
+    --step-fill: Highlight;
+    --step-surface: Canvas;
+    --step-text: CanvasText;
+    --step-outline: GrayText;
+    --step-filled-text: HighlightText;
+    --step-ring: Highlight;
+  }
+}

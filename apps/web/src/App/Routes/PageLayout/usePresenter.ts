@@ -10,7 +10,7 @@ const titles = {
   login: 'auth.title',
   favorites: 'favorites.title',
   analytics: 'analytics.title',
-  'buy-ticket': 'tickets.buy',
+  'buy-ticket': 'tickets.purchaseTitle',
   'upcoming-shows': 'tickets.upcoming',
 } as const;
 

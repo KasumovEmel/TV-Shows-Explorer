@@ -3,10 +3,9 @@ import type { ChooseOptionProps } from './types';
 import styles from './styles.module.css';
 
 
-export function ChooseOption({ name, legend, value, items, select }: ChooseOptionProps) {
+export function ChooseOption({ name, labelledBy, value, items, select }: ChooseOptionProps) {
   return (
-    <fieldset className={styles.group}>
-      <legend>{legend}</legend>
+    <fieldset className={styles.group} aria-labelledby={labelledBy}>
       <div className={styles.choices}>
         {items.map(({ id, label, isDisabled }) => (
           <label key={id}>

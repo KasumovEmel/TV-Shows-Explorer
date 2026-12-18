@@ -45,13 +45,11 @@ export function usePresenter({ showId, signal, onSessionError }: BuyTicketProps)
     hall: {
       value: hallId,
       select: draft.selectHall,
-      legend: t('tickets.hall'),
       items: options?.halls.map(({ id, name }) => ({ id, label: name, isDisabled: false })) ?? [],
     },
     screening: {
       value: startsAt,
       select: draft.selectScreening,
-      legend: t('tickets.screening'),
       items:
         hall?.screenings.map((id) => ({
           id,
@@ -62,7 +60,6 @@ export function usePresenter({ showId, signal, onSessionError }: BuyTicketProps)
     seat: {
       value: seat,
       select: draft.setSeat,
-      legend: t('tickets.seat'),
       items:
         hall?.seats.map(({ id, isAvailable }) => ({
           id,
@@ -84,9 +81,12 @@ export function usePresenter({ showId, signal, onSessionError }: BuyTicketProps)
   }
 
   return {
-    title: t('tickets.buy'),
-    progressLabel: t('tickets.progress'),
-    progress: steps.map((id) => ({ id, label: titles[id], isCurrent: step === id })),
+    title: t('tickets.purchaseTitle'),
+    progress: {
+      label: t('tickets.progress'),
+      steps: steps.map((id) => ({ id, label: titles[id] })),
+      activePosition: steps.indexOf(step),
+    },
     showTitle,
     stepTitle: titles[step],
     choice: step === 'summary' ? null : choices[step],

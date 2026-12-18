@@ -33,6 +33,7 @@ export function useTicketDraft({ showId, options }: TicketDraftParams) {
     const path = buyTicketPath(showId);
     navigate(next === 'hall' ? path : path + '?' + new URLSearchParams({ step: next }), {
       replace: true,
+      transition: false,
     });
   }
 

@@ -3,6 +3,7 @@ export type IconName =
   | 'logout'
   | 'heart'
   | 'ticket'
+  | 'arrowLeft'
   | 'restore'
   | 'close'
   | 'search'

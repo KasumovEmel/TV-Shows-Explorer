@@ -1,5 +1,6 @@
 {
   "buy": "Buy Ticket",
+  "purchaseTitle": "Ticket purchase",
   "buyFor": "Buy Ticket for {{title}}",
   "nav": "Tickets",
   "upcoming": "Upcoming shows",
