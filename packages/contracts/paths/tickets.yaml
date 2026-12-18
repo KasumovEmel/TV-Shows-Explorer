@@ -1,0 +1,28 @@
+get:
+  operationId: listUpcomingTickets
+  security: [{ session: [] }]
+  responses:
+    '200':
+      description: Signed-in user's tickets for screenings that have not started, earliest first.
+      content:
+        application/json:
+          schema: { $ref: '../ticket-models.yaml#/UpcomingTickets' }
+    '401': { $ref: '../errors.yaml#/E401' }
+    '500': { $ref: '../errors.yaml#/E500' }
+post:
+  operationId: purchaseTicket
+  security: [{ session: [] }]
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema: { $ref: '../ticket-models.yaml#/TicketPurchase' }
+  responses:
+    '204': { description: Purchase recorded or already confirmed for this user and purchase ID. }
+    '400': { $ref: '../errors.yaml#/E400' }
+    '401': { $ref: '../errors.yaml#/E401' }
+    '404': { $ref: '../errors.yaml#/E404' }
+    '429': { $ref: '../errors.yaml#/E429' }
+    '500': { $ref: '../errors.yaml#/E500' }
+    '502': { $ref: '../errors.yaml#/E502' }
+    '504': { $ref: '../errors.yaml#/E504' }

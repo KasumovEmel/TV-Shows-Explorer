@@ -3,6 +3,8 @@ import { randomUUID } from 'node:crypto';
 import { once } from 'node:events';
 import { resolve } from 'node:path';
 
+import { documentCsp } from '../contentSecurityPolicy';
+
 
 export async function startFlagServer() {
   const username = 'preview';
@@ -14,6 +16,7 @@ export async function startFlagServer() {
       BROWSER_API_PORT: '0',
       FLAG_ADMIN_USER: username,
       FLAG_ADMIN_PASSWORD: password,
+      TEST_DOCUMENT_CSP: documentCsp['Content-Security-Policy'],
     },
   });
   const exited = once(child, 'exit');

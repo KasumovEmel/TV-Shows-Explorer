@@ -9,7 +9,7 @@ const duration = 560;
 export function useSearchTransition({ isDocked, finishEntrance }: SearchTransitionParams) {
   const introRef = useRef<HTMLElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const resultsRef = useRef<HTMLElement>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
   const motion = useRef<Animation | null>(null);
 
   useLayoutEffect(() => {

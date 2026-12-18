@@ -5,13 +5,16 @@ import { createApp } from './app';
 import { ShowCatalog } from './catalog';
 import { FavoritesStore } from './favorites';
 import { cache, favorite, sessions } from './storage';
+import { openTicketStore } from './tickets';
 
 
 const store = new FavoritesStore({ storage: favorite, sessions });
 const catalog = new ShowCatalog({ storage: cache });
+const tickets = openTicketStore(process.env.STATE_DIRECTORY ?? 'data');
 const app = createApp({
   catalog,
   favorites: store,
+  tickets,
   analytics: new AnalyticsStore(),
   flagAdmin: { username: process.env.FLAG_ADMIN_USER, password: process.env.FLAG_ADMIN_PASSWORD },
   isCookieSecure: process.env.NODE_ENV === 'production',

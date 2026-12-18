@@ -1,13 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useContext } from 'react';
 
-import { subscribeToFeatureFlags } from '../core/subscribeToFeatureFlags';
-import type { FeatureFlagSnapshot } from '../types';
+import { FeatureFlagsContext } from './context';
 
 
 export function useFeatureFlags() {
-  const [flags, setFlags] = useState<FeatureFlagSnapshot>({});
-
-  useEffect(() => subscribeToFeatureFlags(setFlags), []);
-
-  return flags;
+  return useContext(FeatureFlagsContext);
 }

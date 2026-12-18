@@ -4,8 +4,13 @@ import type { SearchCriteria } from '../logic/types/SearchCriteria';
 import type { Show } from '~/domains/catalog/types/Show';
 
 
+export interface SearchCardParams {
+  show: Show;
+  isFirstCard: boolean;
+}
+
 export interface SearchCardList {
-  renderCard: (show: Show) => ReactNode;
+  renderCard: (params: SearchCardParams) => ReactNode;
 }
 
 export interface ResultsProps extends SearchCardList {

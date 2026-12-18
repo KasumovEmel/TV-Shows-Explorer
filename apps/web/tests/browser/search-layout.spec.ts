@@ -17,9 +17,7 @@ for (const width of [1440, 390]) {
     const field = intro.getByRole('searchbox', { name: 'Поиск сериалов' });
     const login = banner.getByRole('link', { name: 'Войти' });
     await expect(login).toBeVisible();
-    await page.keyboard.press('Tab');
-    await expect(banner.getByRole('link', { name: 'Season One' })).toBeFocused();
-    await page.keyboard.press('Tab');
+    await banner.getByRole('link', { name: 'Season One' }).press('Tab');
     await expect(login).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(banner.getByRole('button', { name: 'Ещё' })).toBeFocused();
@@ -46,7 +44,7 @@ for (const width of [1440, 390]) {
     const skeletons = page.getByRole('status').locator('li > [aria-hidden="true"]');
     await expect(skeletons).toHaveCount(3);
     const skeleton = await skeletons.first().boundingBox();
-    const container = page.locator('main > section');
+    const container = page.getByRole('region', { name: 'Результаты', exact: true });
     await expectRows({ rows: skeletons.locator('..'), container });
     await expect(skeletons.first()).toHaveCSS('border-radius', '12px');
     await form.evaluate(async (el) => {
@@ -59,7 +57,7 @@ for (const width of [1440, 390]) {
       expect(docked!.x).toBeGreaterThan(initial!.x);
     }
     await expect(skeletons).toHaveCount(3);
-    await expect(page.getByRole('main')).toHaveCSS('opacity', '1');
+    await expect(container.locator('..')).toHaveCSS('opacity', '1');
     await page.screenshot({ path: test.info().outputPath('loading.png') });
     release();
     await expect(page.getByRole('listitem')).toHaveCount(3);

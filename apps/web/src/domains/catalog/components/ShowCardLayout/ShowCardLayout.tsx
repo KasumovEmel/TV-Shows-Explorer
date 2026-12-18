@@ -8,6 +8,8 @@ export function ShowCardLayout({
   action,
   poster,
   posterUrl,
+  isPosterPriority = false,
+  onPosterError,
   coverText,
   headingTag: Heading = 'h3',
   title,
@@ -15,17 +17,42 @@ export function ShowCardLayout({
   rating,
   summary,
   genres,
+  purchase,
 }: ShowCardLayoutProps) {
-  const { tile, frame, layout: styles, isPoster } = usePresenter();
+  const {
+    tile,
+    frame,
+    layout: styles,
+    isPoster,
+    loading,
+    backdropPriority,
+    imagePriority,
+  } = usePresenter(isPosterPriority);
+  const placeholder =
+    isPoster && coverText ? <span className={art.cover}>{coverText}</span> : poster;
 
   return (
     <li className={tile}>
       <div aria-hidden="true" className={frame}>
-        {isPoster && posterUrl && <img alt="" className={art.backdrop} src={posterUrl} />}
-        {isPoster && coverText && !posterUrl ? (
-          <span className={art.cover}>{coverText}</span>
+        {isPoster && posterUrl && (
+          <img
+            alt=""
+            className={art.backdrop}
+            src={posterUrl}
+            loading={loading}
+            fetchPriority={backdropPriority}
+          />
+        )}
+        {posterUrl ? (
+          <img
+            alt=""
+            src={posterUrl}
+            onError={onPosterError}
+            loading={loading}
+            fetchPriority={imagePriority}
+          />
         ) : (
-          poster
+          placeholder
         )}
       </div>
       <div className={styles.intro}>
@@ -39,6 +66,7 @@ export function ShowCardLayout({
       <div className={styles.details}>
         <p>{summary}</p>
         <p className={styles.genres}>{genres}</p>
+        {purchase}
       </div>
     </li>
   );

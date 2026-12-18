@@ -4,6 +4,6 @@ import type { AnalyticsScreen } from '~/lib/analytics';
 
 
 export interface PageLayoutProps extends PropsWithChildren {
-  screen: AnalyticsScreen | null;
+  screen: AnalyticsScreen | 'buy-ticket' | 'upcoming-shows' | null;
   search: ReactElement;
 }

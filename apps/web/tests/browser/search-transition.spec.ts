@@ -22,7 +22,8 @@ for (const reducedMotion of ['reduce', 'no-preference'] as const) {
     const field = page.getByRole('searchbox');
     const intro = page.getByRole('region', { name: 'What to watch?' });
     const input = await field.elementHandle();
-    const results = page.getByRole('main');
+    const results = page.getByRole('region', { name: 'Results', exact: true });
+    const entrance = results.locator('..');
     const skeletons = results.getByRole('status').locator('ul[aria-hidden="true"] > li');
     const motions = await intro.evaluateHandle((el) => {
       const motions: Animation[] = [];
@@ -54,14 +55,15 @@ for (const reducedMotion of ['reduce', 'no-preference'] as const) {
     expect(await motions.evaluate((list) => list.length)).toBe(isMotionEnabled ? 2 : 0);
     if (isMotionEnabled) {
       expect(await form.boundingBox()).toEqual(start);
-      await expect(results).toHaveCSS('opacity', '0');
+      await expect(entrance).toHaveCSS('opacity', '0');
+      await expect(intro).toHaveCSS('opacity', '1');
       await motions.evaluate((list) => {
         for (const motion of list) {
           motion.currentTime = Number(motion.effect!.getComputedTiming().duration) / 2;
         }
       });
       const middle = await form.boundingBox();
-      const opacity = await results.evaluate((el) => Number(getComputedStyle(el).opacity));
+      const opacity = await entrance.evaluate((el) => Number(getComputedStyle(el).opacity));
       expect(opacity).toBeGreaterThan(0);
       expect(opacity).toBeLessThan(1);
       const response = page.waitForResponse(searchRoute);
@@ -74,7 +76,7 @@ for (const reducedMotion of ['reduce', 'no-preference'] as const) {
       expect(middle!.y).toBeLessThan(start!.y);
       expect(middle!.y).toBeGreaterThan(end!.y);
     } else {
-      await expect(results).toHaveCSS('opacity', '1');
+      await expect(entrance).toHaveCSS('opacity', '1');
       release();
     }
     await expect(page.getByRole('listitem')).toHaveCount(3);

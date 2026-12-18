@@ -1,0 +1,54 @@
+TicketOptions:
+  type: object
+  required: [showId, showTitle, halls]
+  properties:
+    showId: { type: string }
+    showTitle: { type: string }
+    halls:
+      type: array
+      items: { $ref: '#/TicketHall' }
+TicketHall:
+  type: object
+  required: [id, name, screenings, seats]
+  properties:
+    id: { type: string }
+    name: { type: string }
+    screenings:
+      type: array
+      items: { type: string, format: date-time }
+    seats:
+      type: array
+      items: { $ref: '#/TicketSeat' }
+TicketSeat:
+  type: object
+  required: [id, isAvailable]
+  properties:
+    id: { type: string }
+    isAvailable: { type: boolean }
+TicketPurchase:
+  type: object
+  additionalProperties: false
+  required: [id, showId, hallId, startsAt, seat]
+  properties:
+    id: { type: string, format: uuid }
+    showId: { type: string, pattern: '^[1-9][0-9]*$' }
+    hallId: { type: string, maxLength: 32 }
+    startsAt: { type: string, format: date-time }
+    seat: { type: string, maxLength: 8 }
+Ticket:
+  type: object
+  required: [id, showId, showTitle, hallName, startsAt, seat]
+  properties:
+    id: { type: string, format: uuid }
+    showId: { type: string }
+    showTitle: { type: string }
+    hallName: { type: string }
+    startsAt: { type: string, format: date-time }
+    seat: { type: string }
+UpcomingTickets:
+  type: object
+  required: [items]
+  properties:
+    items:
+      type: array
+      items: { $ref: '#/Ticket' }

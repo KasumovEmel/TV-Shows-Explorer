@@ -45,6 +45,7 @@ export function usePresenter({ search, criteria, isEntering, selectGenre }: Resu
     isLoadError,
     isEmpty,
     isGenreSectionVisible: !isLoadError && (!isEmpty || isGenreListPopulated),
+    resultsLabel: t('catalog.results'),
     genreLabel: t('catalog.genres'),
     emptyCopy: {
       title: t(selectedGenre ? 'catalog.noGenreMatches' : 'catalog.noMatches'),

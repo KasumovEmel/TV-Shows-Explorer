@@ -1,0 +1,21 @@
+get:
+  operationId: getTicketOptions
+  security: [{ session: [] }]
+  parameters:
+    - name: showId
+      in: path
+      required: true
+      schema: { type: string, pattern: '^[1-9][0-9]*$' }
+  responses:
+    '200':
+      description: Demo halls, screenings, and seats for a show.
+      content:
+        application/json:
+          schema: { $ref: '../ticket-models.yaml#/TicketOptions' }
+    '400': { $ref: '../errors.yaml#/E400' }
+    '401': { $ref: '../errors.yaml#/E401' }
+    '404': { $ref: '../errors.yaml#/E404' }
+    '429': { $ref: '../errors.yaml#/E429' }
+    '500': { $ref: '../errors.yaml#/E500' }
+    '502': { $ref: '../errors.yaml#/E502' }
+    '504': { $ref: '../errors.yaml#/E504' }

@@ -532,6 +532,58 @@ export const RemoveFavoriteResponse = zod.object({
 })
 
 
+export const ListUpcomingTicketsResponse = zod.object({
+  "items": zod.array(zod.object({
+  "id": zod.uuid(),
+  "showId": zod.string(),
+  "showTitle": zod.string(),
+  "hallName": zod.string(),
+  "startsAt": zod.iso.datetime({"offset":true}),
+  "seat": zod.string()
+}))
+})
+
+
+export const purchaseTicketBodyShowIdRegExp = new RegExp('^[1-9][0-9]*$');
+export const purchaseTicketBodyHallIdMax = 32;
+
+export const purchaseTicketBodySeatMax = 8;
+
+
+
+export const PurchaseTicketBody = zod.object({
+  "id": zod.uuid(),
+  "showId": zod.string().regex(purchaseTicketBodyShowIdRegExp),
+  "hallId": zod.string().max(purchaseTicketBodyHallIdMax),
+  "startsAt": zod.iso.datetime({"offset":true}),
+  "seat": zod.string().max(purchaseTicketBodySeatMax)
+})
+
+export const PurchaseTicketResponse = zod.void()
+
+
+export const getTicketOptionsPathShowIdRegExp = new RegExp('^[1-9][0-9]*$');
+
+
+export const GetTicketOptionsParams = zod.object({
+  "showId": zod.string().regex(getTicketOptionsPathShowIdRegExp)
+})
+
+export const GetTicketOptionsResponse = zod.object({
+  "showId": zod.string(),
+  "showTitle": zod.string(),
+  "halls": zod.array(zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "screenings": zod.array(zod.iso.datetime({"offset":true})),
+  "seats": zod.array(zod.object({
+  "id": zod.string(),
+  "isAvailable": zod.boolean()
+}))
+}))
+})
+
+
 export const HealthResponse = zod.object({
   "status": zod.enum(['ok'])
 })

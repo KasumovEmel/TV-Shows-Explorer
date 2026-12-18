@@ -14,12 +14,14 @@ import { ApiFailure } from './errors';
 import { createFavoriteSessionMiddleware } from './favorites';
 import { createFlagAdminMiddleware, FeatureFlags } from './featureFlags';
 import routes from './generated/routes';
+import { TicketStore } from './tickets';
 import type { AppOptions, ServerEnv } from './types';
 
 
 export function createApp({
   catalog,
   favorites,
+  tickets = new TicketStore(),
   analytics = new AnalyticsStore(),
   featureFlags = new FeatureFlags(),
   flagAdmin,
@@ -36,6 +38,7 @@ export function createApp({
     c.set('isCookieSecure', isCookieSecure);
     c.set('catalog', catalog);
     c.set('favorites', favorites);
+    c.set('tickets', tickets);
     c.set('analytics', analytics);
     c.set('recordConfirmedAnalytics', recordConfirmedAnalytics);
     c.set('featureFlags', featureFlags);
@@ -57,6 +60,8 @@ export function createApp({
   app.use('/api/auth/*', session);
 
   app.use('/api/favorites/*', session);
+
+  app.use('/api/tickets/*', session);
 
   app.route('/', routes);
   app.notFound((c) => c.json({ code: 'not_found', message: 'Unknown API route' }, 404));

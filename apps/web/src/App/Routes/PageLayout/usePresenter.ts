@@ -10,6 +10,8 @@ const titles = {
   login: 'auth.title',
   favorites: 'favorites.title',
   analytics: 'analytics.title',
+  'buy-ticket': 'tickets.buy',
+  'upcoming-shows': 'tickets.upcoming',
 } as const;
 
 export function usePresenter(screen: PageLayoutProps['screen']) {
@@ -17,7 +19,7 @@ export function usePresenter(screen: PageLayoutProps['screen']) {
   const previous = useRef<PageLayoutProps['screen']>(null);
 
   useEffect(() => {
-    visitAnalyticsScreen(screen);
+    visitAnalyticsScreen(screen === 'buy-ticket' || screen === 'upcoming-shows' ? null : screen);
   }, [screen]);
 
   useLayoutEffect(() => {
@@ -25,7 +27,13 @@ export function usePresenter(screen: PageLayoutProps['screen']) {
       return;
     }
     document.title = t(titles[screen]) + ' — ' + t('brand');
-    if (previous.current !== screen && (previous.current || screen === 'analytics')) {
+    if (
+      previous.current !== screen &&
+      (previous.current ||
+        screen === 'analytics' ||
+        screen === 'upcoming-shows' ||
+        screen === 'buy-ticket')
+    ) {
       document.getElementById(screen + '-heading')?.focus({ preventScroll: true });
     }
     previous.current = screen;

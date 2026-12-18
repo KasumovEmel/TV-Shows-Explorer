@@ -2,7 +2,9 @@ import { useRef, useState } from 'react';
 import type { MouseEvent } from 'react';
 
 import { getCoverText } from './logic/utils/getCoverText';
+import { buyTicketPath } from '~/domains/tickets/navigation';
 import { EVENTS, useTrackAnalytics } from '~/lib/analytics';
+import { useFeatureFlags } from '~/lib/featureFlags';
 import { useTranslation } from '~/lib/localization';
 import type { ShowCardProps } from './types';
 
@@ -10,6 +12,7 @@ import type { ShowCardProps } from './types';
 export function usePresenter({ show, isSaved, isLoading, isFailed, onAction }: ShowCardProps) {
   const { t, language } = useTranslation();
   const { track } = useTrackAnalytics();
+  const { isTicketPurchaseEnabled } = useFeatureFlags();
   const [broken, setBroken] = useState<string>();
   const title = t('titles.' + show.id, { defaultValue: show.originalTitle });
   const rating = show.rating?.toLocaleString(language) ?? '-';
@@ -43,6 +46,13 @@ export function usePresenter({ show, isSaved, isLoading, isFailed, onAction }: S
   }
 
   return {
+    purchase: isTicketPurchaseEnabled
+      ? {
+          href: buyTicketPath(show.id),
+          label: t('tickets.buy'),
+          accessibleLabel: t('tickets.buyFor', { title }),
+        }
+      : null,
     favorite: {
       isSaved: isLoading || isFailed ? undefined : isSaved,
       isLoading,

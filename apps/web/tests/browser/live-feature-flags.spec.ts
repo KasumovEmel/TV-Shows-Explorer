@@ -68,7 +68,11 @@ test('общий флаг меняет оба профиля на месте, л
       const response = await admin.patch('/api/feature-flags', {
         data: { isShowCardV2Enabled: value },
       });
-      expect(await response.json()).toEqual({ isShowCardV2Enabled: value, isPreviewEnabled: true });
+      expect(await response.json()).toEqual({
+        isShowCardV2Enabled: value,
+        isPreviewEnabled: true,
+        isTicketPurchaseEnabled: false,
+      });
       await expect(siblingToggle).toBeChecked({ checked: value });
       await expect(groups[1]).toHaveAttribute('data-layout', value ? 'poster' : 'classic');
       await expect(groups[0]).toHaveAttribute('data-layout', 'poster');

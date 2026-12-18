@@ -44,8 +44,13 @@ site.use(
   '*',
   serveStatic({
     root: fileURLToPath(new URL('../../web/.rsbuild/browser-tests/', import.meta.url)),
+    // oxlint-disable-next-line project/object-parameters -- Hono передаёт путь и контекст позиционно.
+    onFound: (_, c) => c.header('Content-Security-Policy', process.env.TEST_DOCUMENT_CSP),
     rewriteRequestPath: (path) =>
-      ['/login', '/favorites', '/admin/analytics'].includes(path) ? '/index.html' : path,
+      ['/login', '/favorites', '/admin/analytics', '/tickets/upcoming'].includes(path) ||
+      /^\/tickets\/buy\/[1-9][0-9]*$/.test(path)
+        ? '/index.html'
+        : path,
   }),
 );
 

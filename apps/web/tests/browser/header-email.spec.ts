@@ -35,7 +35,10 @@ test('адрес в шапке сохраняет оформление при р
 
 test('адрес остаётся на месте между длинной выдачей и пустым избранным', async ({ page }) => {
   // Give classic scrollbars a measurable width even on hosts with overlay scrollbars.
-  await page.addStyleTag({ content: '::-webkit-scrollbar { width: 16px; }' });
+  await page.route('**/test-scrollbar.css', (route) =>
+    route.fulfill({ contentType: 'text/css', body: '::-webkit-scrollbar { width: 16px; }' }),
+  );
+  await page.addStyleTag({ url: '/test-scrollbar.css' });
   const header = page.getByRole('banner');
   const address = header.getByTitle(email);
   const search = page.getByRole('searchbox');

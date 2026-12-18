@@ -11,7 +11,7 @@ import type { AbortRequest } from '~/lib/abortableRequest';
 import type { PageNavigationOptions } from '~/lib/navigation';
 
 
-export function useAuth() {
+export function useAuth(returnAfterLogin = '/') {
   const [, navigate] = useLocation();
   const [session, setSession] = useState<UserSession | null>();
   const [analyticsScope, setAnalyticsScope] = useState<SessionIdentity['analyticsScope']>();
@@ -77,7 +77,7 @@ export function useAuth() {
             return true;
           },
         };
-        navigate('/', options);
+        navigate(email === undefined ? '/' : returnAfterLogin, options);
       },
       onError: (error) => {
         onError(error);

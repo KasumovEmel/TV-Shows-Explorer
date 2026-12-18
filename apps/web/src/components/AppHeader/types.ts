@@ -5,6 +5,7 @@ export interface AppHeaderProps {
   isAnalyticsPage?: boolean;
   isFavoritesPage?: boolean;
   account: AccountControls;
+  contentHeadingId: string;
   isLoginPage?: boolean;
   count?: number;
 }
