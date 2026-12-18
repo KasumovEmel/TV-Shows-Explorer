@@ -19,7 +19,7 @@
   background: currentColor;
 }
 
-[aria-checked='true'] > .track {
+[role='switch'][aria-checked='true'] > .track {
   justify-content: flex-end;
   border-color: var(--accent);
   background: var(--accent);

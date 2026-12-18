@@ -1,48 +1,31 @@
 import { usePresenter } from './usePresenter';
-import { Button } from '~/ui-kit/Button';
+import { ToggleSwitch } from '~/ui-kit/ToggleSwitch';
 
 import styles from './styles.module.css';
 
 
 export function FeatureFlagsPanel() {
-  const { controls, isSaving, isSaveDisabled, labels, change, submit } = usePresenter();
+  const { controls, isSaving, labels } = usePresenter();
 
   return (
-    <form className={styles.form} method="post" onSubmit={submit}>
-      <fieldset disabled={isSaving}>
+    <div className={styles.panel}>
+      <fieldset className={styles.flags}>
         <legend>{labels.flags}</legend>
         {controls.length === 0 && <p className={styles.loading}>{labels.loading}</p>}
-        {controls.map(({ name, label, isChecked }) => (
-          <label className={styles.flag} key={name}>
-            <input type="checkbox" name={name} checked={isChecked} onChange={change} />
-            {label}
-          </label>
+        {controls.map(({ name, label, isChecked, toggle }) => (
+          <ToggleSwitch
+            key={name}
+            className={styles.flag}
+            label={label}
+            isChecked={isChecked}
+            isDisabled={isSaving}
+            onToggle={toggle}
+          />
         ))}
       </fieldset>
-      <fieldset disabled={isSaving}>
-        <legend>{labels.credentials}</legend>
-        <div className={styles.credentials}>
-          <label>
-            {labels.username}
-            <input name="username" autoComplete="section-flags username" required />
-          </label>
-          <label>
-            {labels.password}
-            <input
-              type="password"
-              name="password"
-              autoComplete="section-flags current-password"
-              required
-            />
-          </label>
-        </div>
-      </fieldset>
-      <div className={styles.actions}>
-        <Button type="submit" variant="primary" disabled={isSaveDisabled}>
-          {labels.save}
-        </Button>
-        <p role="status">{labels.feedback}</p>
-      </div>
-    </form>
+      <p className={styles.feedback} role="status">
+        {labels.feedback}
+      </p>
+    </div>
   );
 }

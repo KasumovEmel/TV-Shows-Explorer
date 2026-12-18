@@ -16,7 +16,11 @@ test('покупка из карточки сохраняется после п�
   const server = await startFlagServer();
   const context = await browser.newContext({ baseURL: server.origin, reducedMotion: 'reduce' });
   const page = await context.newPage();
-  const admin = await browser.newPage({ baseURL: server.origin, reducedMotion: 'reduce' });
+  const admin = await browser.newPage({
+    baseURL: server.origin,
+    reducedMotion: 'reduce',
+    httpCredentials: server.credentials,
+  });
   const email = 'buyer@example.test';
   try {
     await page.goto('/');
@@ -35,21 +39,20 @@ test('покупка из карточки сохраняется после п�
     await expect(admin).toHaveURL(/\?tab=flags$/);
     await admin.reload();
     await expect(flagsTab).toHaveAttribute('aria-selected', 'true');
-    const ticketsFlag = admin.getByRole('checkbox', { name: 'Ticket purchases' });
-    const save = admin.getByRole('button', { name: 'Save flags' });
-    const password = admin.getByLabel('Admin password');
-    await ticketsFlag.check();
-    await admin.getByLabel('Admin username').fill(server.credentials.username);
-    await password.fill(`${server.credentials.password}-incorrect`);
-    await save.click();
+    const ticketsFlag = admin.getByRole('switch', { name: 'Ticket purchases' });
+    await admin.route('**/api/feature-flags', (route) => route.fulfill({ status: 401 }), {
+      times: 1,
+    });
+    await ticketsFlag.press('Space');
     await expect(admin.getByRole('status')).toHaveText(
-      'Check the flag administrator username and password.',
+      'Only flag administrators can change these settings.',
     );
-    await expect(ticketsFlag).toBeChecked();
+    await expect(ticketsFlag).not.toBeChecked();
+    await expect(ticketsFlag).toBeFocused();
     await expect(buy).toHaveCount(0);
-    await password.fill(server.credentials.password);
-    await save.click();
+    await ticketsFlag.press('Space');
     await expect(admin.getByRole('status')).toHaveText('Feature flags saved.');
+    await expect(ticketsFlag).toBeChecked();
     await buy.click();
     await expect(page).toHaveURL(/\/login\?next=/);
     await enterEmail({ page, email });
@@ -79,9 +82,9 @@ test('покупка из карточки сохраняется после п�
     await expect(page.getByRole('heading', { name: 'Upcoming shows' })).toBeFocused();
     await expect(page.getByRole('heading', { name: 'Night Flight' })).toBeVisible();
     await expect(page.locator('time')).toHaveText(date.trim());
-    await ticketsFlag.uncheck();
-    await save.click();
+    await ticketsFlag.click();
     await expect(admin.getByRole('status')).toHaveText('Feature flags saved.');
+    await expect(ticketsFlag).not.toBeChecked();
 
     await page.getByRole('button', { name: 'More options' }).click();
     await page.getByRole('button', { name: 'Sign out' }).click();
