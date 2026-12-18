@@ -8,6 +8,10 @@ base=/srv/season-one
 unit=season-one.service
 exec 9>"$base/.release.lock"
 flock -x 9
+if [[ $(systemctl show --property=StateDirectory --value "$unit") != season-one ]]; then
+  echo 'Install deploy/season-one.service and run systemctl daemon-reload before activating this release.' >&2
+  exit 1
+fi
 previous=""
 if [[ -L $base/current ]]; then previous=$(readlink -f "$base/current"); fi
 release="$base/releases/$sha"
