@@ -8,8 +8,16 @@ base=/srv/season-one
 unit=season-one.service
 exec 9>"$base/.release.lock"
 flock -x 9
-if [[ $(systemctl show --property=StateDirectory --value "$unit") != season-one ]]; then
-  echo 'Install deploy/season-one.service and run systemctl daemon-reload before activating this release.' >&2
+state=$(systemctl show --property=StateDirectory --value "$unit")
+if [[ -z $state ]]; then
+  # Earlier units granted SQLite a persistent directory through ReadWritePaths.
+  writable=$(systemctl show --property=ReadWritePaths --value "$unit")
+  if [[ " $writable " != *" $base/data "* || ! -d $base/data ]]; then
+    echo 'Configure persistent storage for season-one.service before activation.' >&2
+    exit 1
+  fi
+elif [[ $state != season-one ]]; then
+  echo 'Unexpected StateDirectory for season-one.service.' >&2
   exit 1
 fi
 previous=""
@@ -42,6 +50,9 @@ if [[ ! -d $release ]]; then
   test -s "$stage/release/web/index.html"
   /opt/season-one/node/bin/node --check "$stage/release/server.mjs"
   printf 'RELEASE_SHA=%s\n' "$sha" > "$stage/release/release.env"
+  if [[ -z $state ]]; then
+    printf 'STATE_DIRECTORY=%s/data\n' "$base" >> "$stage/release/release.env"
+  fi
   chmod 755 "$stage/release"
   mv "$stage/release" "$release"
 fi

@@ -35,7 +35,7 @@ pnpm dev
 
 Включи **Аналитика → Фича-флаги → Покупка билетов**, чтобы на карточках появилась кнопка покупки. Демонстрационные залы, сеансы и места предоставляет API. Иконка билета рядом с избранным открывает предстоящие посещения. Билеты остаются доступны после повторного входа с тем же email.
 
-Локальный API сохраняет покупки в `apps/server/data/tickets.sqlite`. Перед первым выпуском с билетами установи обновлённый [`season-one.service`](deploy/season-one.service) и выполни `systemctl daemon-reload`. Служба хранит базу в `/var/lib/season-one/tickets.sqlite` между выпусками.
+Локальный API сохраняет покупки в `apps/server/data/tickets.sqlite`. На VPS [`season-one.service`](deploy/season-one.service) хранит билеты в `/var/lib/season-one/tickets.sqlite`. Если служба использует прежний каталог данных через `ReadWritePaths`, деплой выбирает `/srv/season-one/data/tickets.sqlite`. Оба каталога находятся за пределами релизов.
 
 ## Структура клиента
 
