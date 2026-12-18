@@ -3,7 +3,7 @@ import type { TicketStepperProps } from './types';
 import styles from './styles.module.css';
 
 
-export function TicketStepper({ label, steps, activePosition }: TicketStepperProps) {
+export function TicketStepper({ label, steps, activePosition, activeLabelId }: TicketStepperProps) {
   return (
     <ol className={styles.progress} role="list" aria-label={label}>
       {steps.map((step, position) => (
@@ -15,8 +15,11 @@ export function TicketStepper({ label, steps, activePosition }: TicketStepperPro
           <span className={styles.marker} aria-hidden="true">
             {position + 1}
           </span>
-          <span className={styles.stepLabel}>
-            {position + 1}. {step.label}
+          <span
+            className={styles.stepLabel}
+            id={position === activePosition ? activeLabelId : undefined}
+          >
+            {step.label}
           </span>
         </li>
       ))}

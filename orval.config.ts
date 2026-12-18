@@ -21,6 +21,7 @@ const input = {
         './paths/favorites.yaml',
         './paths/favorites-count.yaml',
         './paths/tickets.yaml',
+        './paths/ticket.yaml',
         './paths/ticket-options.yaml',
         './paths/health.yaml',
         './models.yaml',

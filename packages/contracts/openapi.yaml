@@ -33,6 +33,8 @@ paths:
     $ref: './paths/favorite.yaml'
   /api/tickets:
     $ref: './paths/tickets.yaml'
+  /api/tickets/{ticketId}:
+    $ref: './paths/ticket.yaml'
   /api/tickets/options/{showId}:
     $ref: './paths/ticket-options.yaml'
   /api/health:

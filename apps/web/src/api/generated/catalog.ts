@@ -206,6 +206,15 @@ export const purchaseTicket = (
       options);
     }
 
+export const removeTicket = (
+    ticketId: string,
+ options?: SecondParameter<typeof request<void>>,) => {
+      return request<void>(
+      {url: `/api/tickets/${ticketId}`, method: 'DELETE'
+    },
+      options);
+    }
+
 export const getTicketOptions = (
     showId: string,
  options?: SecondParameter<typeof request<GetTicketOptions200>>,) => {
@@ -241,5 +250,6 @@ export type AddFavoriteResult = NonNullable<Awaited<ReturnType<typeof addFavorit
 export type RemoveFavoriteResult = NonNullable<Awaited<ReturnType<typeof removeFavorite>>>
 export type ListUpcomingTicketsResult = NonNullable<Awaited<ReturnType<typeof listUpcomingTickets>>>
 export type PurchaseTicketResult = NonNullable<Awaited<ReturnType<typeof purchaseTicket>>>
+export type RemoveTicketResult = NonNullable<Awaited<ReturnType<typeof removeTicket>>>
 export type GetTicketOptionsResult = NonNullable<Awaited<ReturnType<typeof getTicketOptions>>>
 export type HealthResult = NonNullable<Awaited<ReturnType<typeof health>>>

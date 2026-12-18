@@ -1,3 +1,5 @@
+import type { Ref } from 'react';
+
 import type { AccountControls } from '~/domains/auth/features/session';
 
 
@@ -8,4 +10,5 @@ export interface AppHeaderProps {
   contentHeadingId: string;
   isLoginPage?: boolean;
   count?: number;
+  ticketLinkRef?: Ref<HTMLAnchorElement>;
 }

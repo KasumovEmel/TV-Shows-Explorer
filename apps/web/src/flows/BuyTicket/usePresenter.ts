@@ -1,7 +1,8 @@
-import { useCallback, useLayoutEffect } from 'react';
+import { useCallback, useLayoutEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 
 import { useConfirmPurchase } from './logic/hooks/useConfirmPurchase';
+import { useTicketArrival } from './logic/hooks/useTicketArrival';
 import { steps, useTicketDraft } from './logic/hooks/useTicketDraft';
 import { getTicketOptions } from '~/api/generated/catalog';
 import { useTicketResource } from '~/domains/tickets/features/ticketResource';
@@ -11,11 +12,10 @@ import type { BuyTicketProps } from './types';
 
 export function usePresenter({ showId, signal, onSessionError }: BuyTicketProps) {
   const { t, language } = useTranslation();
+  const [unavailablePoster, setUnavailablePoster] = useState<string>();
+  const { ticketRef, ticketLinkRef, playArrival } = useTicketArrival();
 
-  const load = useCallback(
-    (requestSignal: AbortSignal) => getTicketOptions(showId, { signal: requestSignal }),
-    [showId],
-  );
+  const load = useCallback((signal: AbortSignal) => getTicketOptions(showId, { signal }), [showId]);
 
   const { data: options, isFailed, retry } = useTicketResource({ signal, onSessionError, load });
   const draft = useTicketDraft({ showId, options });
@@ -23,6 +23,7 @@ export function usePresenter({ showId, signal, onSessionError }: BuyTicketProps)
   const { confirm, isPending } = useConfirmPurchase({
     signal,
     onSessionError,
+    playArrival,
     onExpired: () => {
       draft.reset();
       retry();
@@ -30,17 +31,18 @@ export function usePresenter({ showId, signal, onSessionError }: BuyTicketProps)
   });
 
   useLayoutEffect(() => {
-    document.getElementById('buy-ticket-step-heading')?.focus();
+    document.getElementById('buy-ticket-step-content')?.focus();
   }, [step, options]);
 
   const titles = {
     hall: t('tickets.chooseHall'),
-    screening: t('tickets.chooseScreening'),
     seat: t('tickets.chooseSeat'),
-    summary: t('tickets.summary'),
+    screening: t('tickets.chooseScreening'),
+    summary: t('tickets.payment'),
   };
   const date = new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeStyle: 'short' });
   const showTitle = t('titles.' + showId, { defaultValue: options?.showTitle ?? '' });
+  const poster = options?.poster;
   const choices = {
     hall: {
       value: hallId,
@@ -71,24 +73,22 @@ export function usePresenter({ showId, signal, onSessionError }: BuyTicketProps)
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (step === 'summary') {
-      if (selection) {
-        confirm(selection);
-      }
-    } else if (choices[step].value) {
+    if (step === 'summary' && selection) {
+      confirm(selection);
+    } else if (step !== 'summary' && choices[step].value) {
       advance?.();
     }
   }
 
   return {
-    title: t('tickets.purchaseTitle'),
+    title: (options && showTitle) || t('tickets.purchaseTitle'),
+    poster: poster !== unavailablePoster ? poster : undefined,
+    hidePoster: () => setUnavailablePoster(poster),
     progress: {
       label: t('tickets.progress'),
       steps: steps.map((id) => ({ id, label: titles[id] })),
       activePosition: steps.indexOf(step),
     },
-    showTitle,
-    stepTitle: titles[step],
     choice: step === 'summary' ? null : choices[step],
     step,
     submit,
@@ -99,15 +99,18 @@ export function usePresenter({ showId, signal, onSessionError }: BuyTicketProps)
     isActionDisabled: isPending || (step !== 'summary' && !choices[step].value),
     isPending,
     pendingLabel: t('tickets.confirming'),
-    summary:
-      step === 'summary' && selection && hall
-        ? [
-            { label: t('tickets.show'), value: showTitle },
-            { label: t('tickets.hall'), value: hall.name },
-            { label: t('tickets.screening'), value: date.format(new Date(startsAt)) },
-            { label: t('tickets.seat'), value: seat },
-          ]
-        : null,
+    ticketLinkRef,
+    summary: step === 'summary' &&
+      selection &&
+      hall && {
+        ref: ticketRef,
+        title: showTitle,
+        hall: hall.name,
+        startsAt,
+        dateLabel: date.format(new Date(startsAt)),
+        seat,
+        labels: { hall: t('tickets.hall'), time: t('tickets.screening'), seat: t('tickets.seat') },
+      },
     isReady: !!options,
     isFailed,
     retry,

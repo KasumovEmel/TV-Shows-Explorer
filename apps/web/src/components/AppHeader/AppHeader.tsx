@@ -20,6 +20,7 @@ export function AppHeader({
   count,
   account,
   contentHeadingId,
+  ticketLinkRef,
 }: AppHeaderProps) {
   const { path, login, tickets, adminConsole, skipToContent, onHomeClick } = usePresenter();
 
@@ -40,6 +41,7 @@ export function AppHeader({
             <PageSwitcher count={count} isFavoritesPage={isFavoritesPage} />
             <Link href={upcomingShowsPath} asChild>
               <Button
+                ref={ticketLinkRef}
                 variant="framedIcon"
                 isTransparent
                 icon="ticket"

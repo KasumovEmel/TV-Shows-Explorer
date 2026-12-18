@@ -26,6 +26,7 @@ import { addFavoriteHandlers } from './handlers/addFavorite';
 import { removeFavoriteHandlers } from './handlers/removeFavorite';
 import { listUpcomingTicketsHandlers } from './handlers/listUpcomingTickets';
 import { purchaseTicketHandlers } from './handlers/purchaseTicket';
+import { removeTicketHandlers } from './handlers/removeTicket';
 import { getTicketOptionsHandlers } from './handlers/getTicketOptions';
 import { healthHandlers } from './handlers/health';
 
@@ -83,6 +84,9 @@ const app = new Hono()
 
 
   .post('/api/tickets', ...purchaseTicketHandlers)
+
+
+  .delete('/api/tickets/:ticketId', ...removeTicketHandlers)
 
 
   .get('/api/tickets/options/:showId', ...getTicketOptionsHandlers)

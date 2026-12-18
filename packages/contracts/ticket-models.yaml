@@ -4,6 +4,7 @@ TicketOptions:
   properties:
     showId: { type: string }
     showTitle: { type: string }
+    poster: { type: string }
     halls:
       type: array
       items: { $ref: '#/TicketHall' }

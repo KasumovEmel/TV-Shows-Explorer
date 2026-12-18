@@ -8,10 +8,10 @@
   "hall": "Cinema hall",
   "screening": "Screening time",
   "seat": "Seat",
-  "chooseHall": "Choose a cinema hall",
-  "chooseScreening": "Choose a screening time",
-  "chooseSeat": "Choose a seat",
-  "summary": "Summary",
+  "chooseHall": "Hall",
+  "chooseSeat": "Seat",
+  "chooseScreening": "Time",
+  "payment": "Payment",
   "progress": "Purchase steps",
   "confirm": "Confirm purchase",
   "confirming": "Confirming purchase…",
@@ -20,8 +20,12 @@
   "optionsFailed": "Ticket options could not be loaded.",
   "loadFailed": "Your tickets could not be loaded.",
   "empty": "You have no tickets for upcoming shows.",
+  "remove": "Delete ticket for {{title}}, seat {{seat}}",
+  "removeTitle": "Delete ticket?",
+  "cancel": "Cancel",
+  "confirmRemove": "Delete ticket",
   "unavailableSeat": "{{id}} (unavailable)",
   "back": "Back",
   "next": "Continue",
-  "catalog": "Back to shows"
+  "catalog": "Back to films"
 }

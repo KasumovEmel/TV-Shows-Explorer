@@ -10,6 +10,7 @@ export class TicketStore {
   private readonly findTicket: StatementSync;
   private readonly insertTicket: StatementSync;
   private readonly readUpcoming: StatementSync;
+  private readonly cancelTicket: StatementSync;
 
   constructor({
     database = new DatabaseSync(':memory:'),
@@ -25,6 +26,12 @@ export class TicketStore {
         PRIMARY KEY (email, id)
       ) STRICT;
       CREATE INDEX IF NOT EXISTS tickets_upcoming ON tickets (email, starts_at, id);
+      CREATE TABLE IF NOT EXISTS ticket_cancellations (
+        email TEXT NOT NULL,
+        id TEXT NOT NULL,
+        PRIMARY KEY (email, id),
+        FOREIGN KEY (email, id) REFERENCES tickets (email, id) ON DELETE CASCADE
+      ) STRICT;
     `);
     this.findTicket = database.prepare('SELECT 1 FROM tickets WHERE email = ? AND id = ?');
     this.insertTicket = database.prepare(`
@@ -32,7 +39,16 @@ export class TicketStore {
       ON CONFLICT (email, id) DO NOTHING
     `);
     this.readUpcoming = database.prepare(`
-      SELECT snapshot FROM tickets WHERE email = ? AND starts_at > ? ORDER BY starts_at, id
+      SELECT snapshot FROM tickets
+      WHERE email = ? AND starts_at > ? AND NOT EXISTS (
+        SELECT 1 FROM ticket_cancellations WHERE email = tickets.email AND id = tickets.id
+      )
+      ORDER BY starts_at, id
+    `);
+    this.cancelTicket = database.prepare(`
+      INSERT INTO ticket_cancellations (email, id)
+      SELECT email, id FROM tickets WHERE email = ? AND id = ? AND starts_at > ?
+      ON CONFLICT (email, id) DO NOTHING
     `);
   }
 
@@ -42,6 +58,10 @@ export class TicketStore {
 
   save({ email, ticket }: SaveTicketParams) {
     this.insertTicket.run(email, ticket.id, ticket.startsAt, JSON.stringify(ticket));
+  }
+
+  cancelUpcoming({ email, id }: TicketOwner) {
+    this.cancelTicket.run(email, id, new Date(this.now()).toISOString());
   }
 
   listUpcoming(email: string): Ticket[] {

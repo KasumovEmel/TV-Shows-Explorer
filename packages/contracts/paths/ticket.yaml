@@ -1,0 +1,13 @@
+delete:
+  operationId: removeTicket
+  security: [{ session: [] }]
+  parameters:
+    - name: ticketId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+  responses:
+    '204': { description: The signed-in user no longer has this upcoming ticket. }
+    '400': { $ref: '../errors.yaml#/E400' }
+    '401': { $ref: '../errors.yaml#/E401' }
+    '500': { $ref: '../errors.yaml#/E500' }

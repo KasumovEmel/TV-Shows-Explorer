@@ -6,7 +6,7 @@ import { buyTicketPath } from '~/domains/tickets/navigation';
 import type { TicketDraftParams, TicketStep } from '../../types';
 
 
-export const steps: readonly TicketStep[] = ['hall', 'screening', 'seat', 'summary'];
+export const steps: readonly TicketStep[] = ['hall', 'seat', 'screening', 'summary'];
 
 export function useTicketDraft({ showId, options }: TicketDraftParams) {
   const [hallId, setHallId] = useState('');
@@ -23,10 +23,10 @@ export function useTicketDraft({ showId, options }: TicketDraftParams) {
   let step = requestedStep;
   if (!hall) {
     step = 'hall';
-  } else if (!hasScreening && (step === 'seat' || step === 'summary')) {
-    step = 'screening';
-  } else if (!hasSeat && step === 'summary') {
+  } else if (!hasSeat && (step === 'screening' || step === 'summary')) {
     step = 'seat';
+  } else if (!hasScreening && step === 'summary') {
+    step = 'screening';
   }
 
   function goTo(next: TicketStep) {
@@ -41,13 +41,6 @@ export function useTicketDraft({ showId, options }: TicketDraftParams) {
     if (value !== hallId) {
       setHallId(value);
       setStartsAt('');
-      setSeat('');
-    }
-  }
-
-  function selectScreening(value: string) {
-    if (value !== startsAt) {
-      setStartsAt(value);
       setSeat('');
     }
   }
@@ -71,7 +64,7 @@ export function useTicketDraft({ showId, options }: TicketDraftParams) {
     seat,
     selection,
     selectHall,
-    selectScreening,
+    selectScreening: setStartsAt,
     setSeat,
     reset,
   };

@@ -48,6 +48,11 @@ export type RemoveFavoriteContext<E extends Env = any> = Context<E, '/api/favori
  }, } }>
 export type ListUpcomingTicketsContext<E extends Env = any> = Context<E, '/api/tickets'>
 export type PurchaseTicketContext<E extends Env = any> = Context<E, '/api/tickets', { in: { json: PurchaseTicketBody, }, out: { json: PurchaseTicketBody, } }>
+export type RemoveTicketContext<E extends Env = any> = Context<E, '/api/tickets/:ticketId', { in: { param: {
+ ticketId: string,
+ }, }, out: { param: {
+ ticketId: string,
+ }, } }>
 export type GetTicketOptionsContext<E extends Env = any> = Context<E, '/api/tickets/options/:showId', { in: { param: {
  showId: string,
  }, }, out: { param: {

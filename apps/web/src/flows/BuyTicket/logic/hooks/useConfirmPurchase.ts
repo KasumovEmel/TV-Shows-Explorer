@@ -12,7 +12,12 @@ import type { AbortRequest } from '~/lib/abortableRequest';
 import type { PageNavigationOptions } from '~/lib/navigation';
 
 
-export function useConfirmPurchase({ signal, onSessionError, onExpired }: ConfirmPurchaseOptions) {
+export function useConfirmPurchase({
+  signal,
+  onSessionError,
+  onExpired,
+  playArrival,
+}: ConfirmPurchaseOptions) {
   const [, navigate] = useLocation();
   const [isPending, setIsPending] = useState(false);
   const attempt = useRef<PurchaseAttempt | null>(null);
@@ -34,13 +39,7 @@ export function useConfirmPurchase({ signal, onSessionError, onExpired }: Confir
     abort.current = runAbortableRequest({
       parentSignal: signal,
       run: (requestSignal) => purchaseTicket({ ...selection, id }, { signal: requestSignal }),
-      onSuccess: ({ signal: requestSignal }) => {
-        const options: PageNavigationOptions = {
-          replace: true,
-          beforeNavigate: () => !requestSignal.aborted,
-        };
-        navigate(upcomingShowsPath, options);
-      },
+      onSuccess: ({ signal: requestSignal }) => void finishPurchase(requestSignal),
       onError: (error) => {
         abort.current = null;
         setIsPending(false);
@@ -50,6 +49,14 @@ export function useConfirmPurchase({ signal, onSessionError, onExpired }: Confir
         }
       },
     }).abort;
+  }
+
+  async function finishPurchase(requestSignal: AbortSignal) {
+    await playArrival(requestSignal);
+    if (!requestSignal.aborted) {
+      const options: PageNavigationOptions = { replace: true, transition: false };
+      navigate(upcomingShowsPath, options);
+    }
   }
 
   return { confirm, isPending };

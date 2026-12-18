@@ -12,5 +12,10 @@ export async function getTicketOptions(c: GetTicketOptionsContext<ServerEnv>) {
   favorites.requireEmail(token);
   requireTicketPurchase(featureFlags);
 
-  return c.json({ showId: show.id, showTitle: show.originalTitle, halls: listMockHalls() });
+  return c.json({
+    showId: show.id,
+    showTitle: show.originalTitle,
+    poster: show.poster,
+    halls: listMockHalls(),
+  });
 }

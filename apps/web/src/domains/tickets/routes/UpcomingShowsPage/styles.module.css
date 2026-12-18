@@ -6,30 +6,16 @@
   width: var(--page-width);
   margin: 32px auto;
 }
-.page h1,
-.page h2 {
+.page h1 {
   font-family: var(--font-display);
 }
 .tickets {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
   gap: 16px;
   padding: 0;
   list-style: none;
 }
-.tickets li {
-  padding: 20px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-.tickets dl {
-  display: grid;
-  gap: 10px;
-  margin-block-end: 0;
-}
-.tickets dt {
-  color: var(--muted);
-}
-.tickets dd {
-  margin: 0;
+.tickets > li {
+  max-inline-size: 34rem;
 }

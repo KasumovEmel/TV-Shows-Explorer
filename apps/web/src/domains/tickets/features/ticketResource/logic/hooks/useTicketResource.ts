@@ -29,5 +29,5 @@ export function useTicketResource<T>({ signal, onSessionError, load }: TicketRes
     setAttempt((value) => value + 1);
   }
 
-  return { data, isFailed, retry };
+  return { data, setData, isFailed, retry };
 }

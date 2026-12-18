@@ -19,4 +19,4 @@ export {
 } from './favorites';
 export { mergeFeatureFlags, streamFeatureFlags } from './featureFlags';
 export { health } from './health';
-export { getTicketOptions, listUpcomingTickets, purchaseTicket } from './tickets';
+export { getTicketOptions, listUpcomingTickets, purchaseTicket, removeTicket } from './tickets';

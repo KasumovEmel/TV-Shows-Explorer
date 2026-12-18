@@ -9,26 +9,28 @@
   --step-ring: var(--tint);
   --rail-duration: 240ms;
 
-  display: flex;
-  max-inline-size: 31rem;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  inline-size: min(100%, 38rem);
   padding: 0;
-  margin-block: 22px 26px;
+  margin: 0 auto;
   list-style: none;
 }
 .progress li {
   position: relative;
-  display: flex;
-  justify-content: flex-end;
-}
-.progress li + li {
-  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: start;
+  gap: 8px;
 }
 .progress li + li::before,
 .progress li + li::after {
   content: '';
   position: absolute;
-  inset-inline: 0 var(--step-size);
-  inset-block-start: 50%;
+  inset-inline: calc(var(--step-size) / 2 - 50%) calc(50% + var(--step-size) / 2);
+  inset-block-start: calc(var(--step-size) / 2);
   block-size: 3px;
   translate: 0 -50%;
   background: var(--step-rail);
@@ -73,12 +75,15 @@
   box-shadow: 0 0 0 4px var(--step-ring);
 }
 .stepLabel {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  padding-inline: 4px;
+  color: var(--step-text);
+  font-size: 0.875rem;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.progress li[aria-current='step'] .stepLabel {
+  font-weight: 650;
 }
 @media (prefers-reduced-motion: no-preference) {
   .progress li + li::after {

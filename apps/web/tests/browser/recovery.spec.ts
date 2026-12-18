@@ -18,6 +18,8 @@ for (const width of [320, 390, 1440]) {
     await page.goto('/fixture.html');
     const heading = page.getByRole('heading', { name: 'Не удалось показать экран' });
     const restore = page.getByRole('button', { name: 'Восстановить' });
+    const illustration = page.locator('main img');
+    await expect(illustration).toHaveCSS('border-radius', '12px');
     await expect(heading).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(restore).toBeFocused();
@@ -30,7 +32,7 @@ for (const width of [320, 390, 1440]) {
     await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(32, 29, 35)');
     await expect(heading).toBeFocused();
     await page.screenshot({ path: test.info().outputPath('dark.png') });
-    const art = await page.locator('main img').boundingBox(),
+    const art = await illustration.boundingBox(),
       title = await heading.boundingBox();
     if (!art || !title) {
       throw new Error('Missing recovery content');

@@ -47,10 +47,8 @@ for (const width of [320, 1280]) {
     await expect(panel.getByRole('button', { name: 'Выйти' })).toBeVisible();
     await expect(panel.getByRole('link', { name: 'Билеты' })).toHaveCount(0);
     await expect(panel.getByRole('switch')).toHaveCount(0);
-    await expect(panel.getByRole('link', { name: 'Админ-консоль' })).toHaveAttribute(
-      'href',
-      '/admin/analytics',
-    );
+    const adminLink = panel.getByRole('link', { name: 'Админ-консоль' });
+    await expect(adminLink).toHaveAttribute('href', '/admin/analytics');
     const bounds = await panel.boundingBox();
     expect(bounds!.x).toBeGreaterThanOrEqual(0);
     expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width);
@@ -75,6 +73,9 @@ for (const width of [320, 1280]) {
     await tickets.press('Enter');
     await expect(page).toHaveURL(/\/tickets\/upcoming$/);
     await expect(tickets).toHaveAttribute('aria-current', 'page');
+    await expect(tickets.locator('svg')).toHaveCSS('fill', 'rgb(255, 213, 74)');
+    await page.goBack();
+    await expect(tickets.locator('svg')).toHaveCSS('fill', 'none');
   });
 }
 

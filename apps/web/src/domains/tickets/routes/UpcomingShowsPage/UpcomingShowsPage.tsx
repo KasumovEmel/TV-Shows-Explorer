@@ -1,5 +1,7 @@
+import { RemoveTicketDialog } from './RemoveTicketDialog';
 import { usePresenter } from './usePresenter';
 import { AppHeader } from '~/components/AppHeader';
+import { Ticket } from '~/domains/tickets/components/Ticket';
 import { Button } from '~/ui-kit/Button';
 import type { UpcomingShowsPageProps } from './types';
 
@@ -8,8 +10,19 @@ import styles from './styles.module.css';
 
 export function UpcomingShowsPage(props: UpcomingShowsPageProps) {
   const headingId = 'upcoming-shows-heading';
-  const { title, items, status, retry, isFailed, retryLabel, hallLabel, timeLabel, seatLabel } =
-    usePresenter(props);
+  const {
+    title,
+    headingRef,
+    items,
+    status,
+    retry,
+    isFailed,
+    retryLabel,
+    hallLabel,
+    timeLabel,
+    seatLabel,
+    confirmation,
+  } = usePresenter(props);
 
   return (
     <>
@@ -17,36 +30,29 @@ export function UpcomingShowsPage(props: UpcomingShowsPageProps) {
         <AppHeader account={props.account} contentHeadingId={headingId} />
       </div>
       <main className={styles.page}>
-        <h1 id={headingId} tabIndex={-1}>
+        <h1 id={headingId} tabIndex={-1} ref={headingRef}>
           {title}
         </h1>
         {status && <p role="status">{status}</p>}
         {isFailed && <Button onClick={retry}>{retryLabel}</Button>}
         {items && items.length > 0 && (
-          <ul className={styles.tickets}>
-            {items.map(({ id, showTitle, hallName, startsAt, dateLabel, seat }) => (
+          <ul className={styles.tickets} role="list">
+            {items.map(({ id, showTitle, hallName, startsAt, dateLabel, seat, removal }) => (
               <li key={id}>
-                <h2>{showTitle}</h2>
-                <dl>
-                  <div>
-                    <dt>{hallLabel}</dt>
-                    <dd>{hallName}</dd>
-                  </div>
-                  <div>
-                    <dt>{timeLabel}</dt>
-                    <dd>
-                      <time dateTime={startsAt}>{dateLabel}</time>
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>{seatLabel}</dt>
-                    <dd>{seat}</dd>
-                  </div>
-                </dl>
+                <Ticket
+                  title={showTitle}
+                  hall={hallName}
+                  startsAt={startsAt}
+                  dateLabel={dateLabel}
+                  seat={seat}
+                  labels={{ hall: hallLabel, time: timeLabel, seat: seatLabel }}
+                  removal={removal}
+                />
               </li>
             ))}
           </ul>
         )}
+        {confirmation && <RemoveTicketDialog {...confirmation} />}
       </main>
     </>
   );

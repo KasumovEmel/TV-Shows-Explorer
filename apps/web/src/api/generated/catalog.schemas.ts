@@ -866,6 +866,21 @@ export type PurchaseTicket504 = {
   message: string;
 };
 
+export type RemoveTicket400 = {
+  code: string;
+  message: string;
+};
+
+export type RemoveTicket401 = {
+  code: string;
+  message: string;
+};
+
+export type RemoveTicket500 = {
+  code: string;
+  message: string;
+};
+
 export type GetTicketOptions200HallsItemSeatsItem = {
   id: string;
   isAvailable: boolean;
@@ -881,6 +896,7 @@ export type GetTicketOptions200HallsItem = {
 export type GetTicketOptions200 = {
   showId: string;
   showTitle: string;
+  poster?: string;
   halls: GetTicketOptions200HallsItem[];
 };
 

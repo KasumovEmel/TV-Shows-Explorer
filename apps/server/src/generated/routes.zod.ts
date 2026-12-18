@@ -562,6 +562,13 @@ export const PurchaseTicketBody = zod.object({
 export const PurchaseTicketResponse = zod.void()
 
 
+export const RemoveTicketParams = zod.object({
+  "ticketId": zod.uuid()
+})
+
+export const RemoveTicketResponse = zod.void()
+
+
 export const getTicketOptionsPathShowIdRegExp = new RegExp('^[1-9][0-9]*$');
 
 
@@ -572,6 +579,7 @@ export const GetTicketOptionsParams = zod.object({
 export const GetTicketOptionsResponse = zod.object({
   "showId": zod.string(),
   "showTitle": zod.string(),
+  "poster": zod.string().optional(),
   "halls": zod.array(zod.object({
   "id": zod.string(),
   "name": zod.string(),

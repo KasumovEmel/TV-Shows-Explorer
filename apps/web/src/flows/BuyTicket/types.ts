@@ -13,6 +13,6 @@ export interface TicketDraftParams {
   options?: GetTicketOptions200;
 }
 
-export type TicketStep = 'hall' | 'screening' | 'seat' | 'summary';
+export type TicketStep = 'hall' | 'seat' | 'screening' | 'summary';
 
 export type TicketSelection = Omit<PurchaseTicketBody, 'id'>;

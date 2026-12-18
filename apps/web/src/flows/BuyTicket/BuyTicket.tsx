@@ -1,10 +1,10 @@
 import { Link } from 'wouter';
 
 import { ChooseOption } from './routes/ChooseOption';
-import { Summary } from './routes/Summary';
 import { TicketStepper } from './TicketStepper';
 import { usePresenter } from './usePresenter';
 import { AppHeader } from '~/components/AppHeader';
+import { Ticket } from '~/domains/tickets/components/Ticket';
 import { Button } from '~/ui-kit/Button';
 import type { BuyTicketProps } from './types';
 
@@ -14,64 +14,80 @@ import styles from './styles.module.css';
 export function BuyTicket(props: BuyTicketProps) {
   const view = usePresenter(props);
   const headingId = 'buy-ticket-heading';
-  const stepHeadingId = 'buy-ticket-step-heading';
+  const stepLabelId = 'buy-ticket-step-label';
 
   return (
     <>
-      <div className={styles.header}>
-        <AppHeader account={props.account} contentHeadingId={headingId} />
+      <div className={styles.masthead} data-payment={view.summary ? '' : undefined}>
+        <AppHeader
+          account={props.account}
+          contentHeadingId={headingId}
+          ticketLinkRef={view.ticketLinkRef}
+        />
       </div>
       <main className={styles.page}>
-        <Link href="/" asChild>
-          <Button
-            href="/"
-            variant="icon"
-            icon="arrowLeft"
-            className={styles.exit}
-            aria-label={view.exitLabel}
-            title={view.exitLabel}
-          />
-        </Link>
-        <h1 id={headingId} tabIndex={-1}>
-          {view.title}
-        </h1>
-        <TicketStepper {...view.progress} />
-        {!view.isReady && <p role="status">{view.status}</p>}
-        {view.isFailed && <Button onClick={view.retry}>{view.retryLabel}</Button>}
-        {view.isReady && (
-          <>
-            <p className={styles.show}>{view.showTitle}</p>
-            <h2 id={stepHeadingId} tabIndex={-1}>
-              {view.stepTitle}
-            </h2>
-            <form onSubmit={view.submit}>
+        <header className={styles.header}>
+          <Link href="/" className={styles.exit}>
+            {view.exitLabel}
+          </Link>
+          <TicketStepper activeLabelId={stepLabelId} {...view.progress} />
+          <div className={styles.movie}>
+            {view.poster && (
+              <img
+                key={view.poster}
+                className={styles.poster}
+                src={view.poster}
+                alt=""
+                width={106}
+                height={120}
+                onError={view.hidePoster}
+              />
+            )}
+            <h1 id={headingId} tabIndex={-1}>
+              {view.title}
+            </h1>
+          </div>
+        </header>
+        {view.isReady ? (
+          <form className={styles.form} onSubmit={view.submit}>
+            <section
+              id="buy-ticket-step-content"
+              className={styles.content}
+              aria-labelledby={stepLabelId}
+              tabIndex={-1}
+            >
               {view.choice && (
                 <ChooseOption
                   key={view.step}
                   name={view.step}
-                  labelledBy={stepHeadingId}
+                  labelledBy={stepLabelId}
                   {...view.choice}
                 />
               )}
-              {view.summary && <Summary fields={view.summary} />}
-              <div className={styles.actions}>
-                {view.back && (
-                  <Button
-                    type="button"
-                    variant="chip"
-                    onClick={view.back}
-                    disabled={view.isPending}
-                  >
-                    {view.backLabel}
-                  </Button>
-                )}
-                <Button type="submit" disabled={view.isActionDisabled}>
-                  {view.actionLabel}
-                </Button>
-              </div>
+              {view.summary && <Ticket {...view.summary} />}
               {view.isPending && <p role="status">{view.pendingLabel}</p>}
-            </form>
-          </>
+            </section>
+            <footer className={styles.actions}>
+              {view.back && (
+                <Button
+                  type="button"
+                  className={styles.back}
+                  onClick={view.back}
+                  disabled={view.isPending}
+                >
+                  {view.backLabel}
+                </Button>
+              )}
+              <Button type="submit" className={styles.next} disabled={view.isActionDisabled}>
+                {view.actionLabel}
+              </Button>
+            </footer>
+          </form>
+        ) : (
+          <div className={styles.content}>
+            <p role="status">{view.status}</p>
+            {view.isFailed && <Button onClick={view.retry}>{view.retryLabel}</Button>}
+          </div>
         )}
       </main>
     </>
