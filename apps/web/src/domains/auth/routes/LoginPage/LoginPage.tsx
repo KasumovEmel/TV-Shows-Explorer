@@ -13,7 +13,12 @@ export function LoginPage(props: LoginPageProps) {
   return (
     <>
       <div className={styles.header}>
-        <AppHeader isLoginPage account={props.account} contentHeadingId={headingId} />
+        <AppHeader
+          isLoginPage
+          isDividerVisible={false}
+          account={props.account}
+          contentHeadingId={headingId}
+        />
       </div>
       <main className={styles.page}>
         <h1 id={headingId} tabIndex={-1}>
