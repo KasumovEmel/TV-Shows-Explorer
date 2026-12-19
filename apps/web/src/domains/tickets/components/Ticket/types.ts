@@ -8,6 +8,6 @@ export interface TicketProps {
   dateLabel: string;
   seat: string;
   labels: { hall: string; time: string; seat: string };
-  removal?: { label: string; isDisabled: boolean; onClick: MouseEventHandler<HTMLButtonElement> };
+  removal?: { label: string; isRemoving: boolean; onClick: MouseEventHandler<HTMLButtonElement> };
   ref?: Ref<HTMLElement>;
 }

@@ -17,5 +17,20 @@
   list-style: none;
 }
 .tickets > li {
+  position: relative;
   max-inline-size: 34rem;
+}
+.removing {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: fit-content;
+  height: fit-content;
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--deep);
+  font-weight: 600;
+  pointer-events: none;
+  user-select: none;
 }

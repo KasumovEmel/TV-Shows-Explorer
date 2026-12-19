@@ -4,6 +4,7 @@ import type { AccountControls } from '~/domains/auth/features/session';
 
 
 export interface AppHeaderProps {
+  isDividerVisible?: boolean;
   isAnalyticsPage?: boolean;
   isFavoritesPage?: boolean;
   account: AccountControls;

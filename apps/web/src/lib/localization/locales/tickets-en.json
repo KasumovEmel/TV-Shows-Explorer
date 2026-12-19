@@ -25,6 +25,7 @@
   "removeTitle": "Delete ticket?",
   "cancel": "Cancel",
   "confirmRemove": "Delete ticket",
+  "removing": "Deleting ticket…",
   "unavailableSeat": "{{id}} (unavailable)",
   "back": "Back",
   "next": "Continue",

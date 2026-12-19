@@ -1,11 +1,15 @@
 .toolbar {
+  --bottom-spacing: 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   width: var(--page-width);
   margin: 0 auto;
-  padding: 30px 0 19px;
+  padding: 30px 0 var(--bottom-spacing);
+}
+.toolbar[data-divider] {
+  padding-bottom: calc(var(--bottom-spacing) - 1px);
   border-bottom: 1px solid var(--line);
 }
 .toolbar:has(.email) {
@@ -85,7 +89,8 @@
 }
 @media (max-width: 767px) {
   .toolbar {
-    padding: 8px 0 5px;
+    --bottom-spacing: 6px;
+    padding-top: 8px;
     gap: 8px;
   }
   .controls {

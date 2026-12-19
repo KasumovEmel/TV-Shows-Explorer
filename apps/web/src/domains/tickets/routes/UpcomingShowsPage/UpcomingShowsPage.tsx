@@ -12,6 +12,7 @@ export function UpcomingShowsPage(props: UpcomingShowsPageProps) {
   const headingId = 'upcoming-shows-heading';
   const {
     title,
+    removingLabel,
     headingRef,
     items,
     status,
@@ -27,7 +28,7 @@ export function UpcomingShowsPage(props: UpcomingShowsPageProps) {
   return (
     <>
       <div className={styles.header}>
-        <AppHeader account={props.account} contentHeadingId={headingId} />
+        <AppHeader account={props.account} isDividerVisible={false} contentHeadingId={headingId} />
       </div>
       <main className={styles.page}>
         <h1 id={headingId} tabIndex={-1} ref={headingRef}>
@@ -48,6 +49,11 @@ export function UpcomingShowsPage(props: UpcomingShowsPageProps) {
                   labels={{ hall: hallLabel, time: timeLabel, seat: seatLabel }}
                   removal={removal}
                 />
+                {removal.isRemoving && (
+                  <span className={styles.removing} role="status">
+                    {removingLabel}
+                  </span>
+                )}
               </li>
             ))}
           </ul>

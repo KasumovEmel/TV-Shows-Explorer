@@ -20,6 +20,7 @@ export function FavoritesPage(props: FavoritesPageProps) {
           account={props.account}
           count={count}
           isFavoritesPage
+          isDividerVisible={false}
           contentHeadingId={headingId}
         />
       </div>

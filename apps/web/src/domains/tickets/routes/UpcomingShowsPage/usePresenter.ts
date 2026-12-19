@@ -1,28 +1,23 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { MouseEvent, SyntheticEvent } from 'react';
 
-import { listUpcomingTickets, removeTicket } from '~/api/generated/catalog';
-import { useTicketResource } from '~/domains/tickets/features/ticketResource';
-import { runAbortableRequest, useAbortScope } from '~/lib/abortableRequest';
+import { useUpcomingTickets } from './logic/hooks/useUpcomingTickets';
 import { useTranslation } from '~/lib/localization';
 import type { TicketRemoval, UpcomingShowsPageProps } from './types';
 
 
-function load(signal: AbortSignal) {
-  return listUpcomingTickets({ signal });
-}
-
 export function usePresenter({ signal, onSessionError }: UpcomingShowsPageProps) {
   const { t, language } = useTranslation();
-  const { data, setData, isFailed, retry } = useTicketResource({ signal, onSessionError, load });
-  const { getSignal } = useAbortScope();
-  const headingRef = useRef<HTMLHeadingElement>(null);
+  const { data, isFailed, retry, headingRef, removingIds, remove } = useUpcomingTickets({
+    signal,
+    onSessionError,
+  });
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [pendingRemoval, setPendingRemoval] = useState<TicketRemoval | null>(null);
-  const [isRemoving, setIsRemoving] = useState(false);
   const date = new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeStyle: 'short' });
   const seatLabel = t('tickets.seat');
   const items = data?.items.map((ticket) => {
+    const isRemoving = removingIds.includes(ticket.id);
     const title = t('titles.' + ticket.showId, { defaultValue: ticket.showTitle });
     const dateLabel = date.format(new Date(ticket.startsAt));
 
@@ -32,7 +27,7 @@ export function usePresenter({ signal, onSessionError }: UpcomingShowsPageProps)
       dateLabel,
       removal: {
         label: t('tickets.remove', { title, seat: ticket.seat }),
-        isDisabled: isRemoving,
+        isRemoving,
         onClick: (event: MouseEvent<HTMLButtonElement>) => {
           if (!isRemoving && !signal.aborted) {
             const button = event.currentTarget;
@@ -66,30 +61,15 @@ export function usePresenter({ signal, onSessionError }: UpcomingShowsPageProps)
   }
 
   function confirmRemoval() {
-    if (pendingRemoval && !isRemoving && !signal.aborted) {
+    if (pendingRemoval) {
       dismissRemoval();
       remove(pendingRemoval);
     }
   }
 
-  function remove({ id, button }: TicketRemoval) {
-    setIsRemoving(true);
-    runAbortableRequest({
-      parentSignal: AbortSignal.any([signal, getSignal()]),
-      run: (requestSignal) => removeTicket(id, { signal: requestSignal }),
-      onSuccess: () => {
-        if (document.activeElement === button) {
-          headingRef.current?.focus({ preventScroll: true });
-        }
-        setData((current) => current && { items: current.items.filter((item) => item.id !== id) });
-      },
-      onError: onSessionError,
-      onSettled: () => setIsRemoving(false),
-    });
-  }
-
   return {
     title: t('tickets.upcoming'),
+    removingLabel: t('tickets.removing'),
     headingRef,
     items,
     status,

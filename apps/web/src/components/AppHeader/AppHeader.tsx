@@ -14,6 +14,7 @@ import styles from './styles.module.css';
 
 
 export function AppHeader({
+  isDividerVisible = true,
   isAnalyticsPage,
   isFavoritesPage = false,
   isLoginPage,
@@ -25,7 +26,7 @@ export function AppHeader({
   const { path, login, tickets, adminConsole, skipToContent, onHomeClick } = usePresenter();
 
   return (
-    <header className={styles.toolbar}>
+    <header className={styles.toolbar} data-divider={isDividerVisible || undefined}>
       <a className={styles.skipLink} href={'#' + contentHeadingId}>
         {skipToContent}
       </a>

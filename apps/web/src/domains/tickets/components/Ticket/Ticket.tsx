@@ -15,7 +15,7 @@ export function Ticket({
   ref,
 }: TicketProps) {
   return (
-    <article className={styles.ticket} ref={ref}>
+    <article className={styles.ticket} ref={ref} aria-busy={removal?.isRemoving}>
       <div className={styles.main}>
         <h2>{title}</h2>
         <dl className={styles.details}>
@@ -42,7 +42,7 @@ export function Ticket({
           icon="trash"
           aria-label={removal.label}
           title={removal.label}
-          aria-disabled={removal.isDisabled}
+          disabled={removal.isRemoving}
           onClick={removal.onClick}
         />
       )}

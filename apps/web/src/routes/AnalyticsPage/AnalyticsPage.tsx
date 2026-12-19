@@ -16,7 +16,12 @@ export function AnalyticsPage({ account, signal, onSessionError }: AnalyticsPage
   return (
     <>
       <div className={styles.header}>
-        <AppHeader account={account} isAnalyticsPage contentHeadingId={headingId} />
+        <AppHeader
+          account={account}
+          isAnalyticsPage
+          isDividerVisible={false}
+          contentHeadingId={headingId}
+        />
       </div>
       <main className={styles.page}>
         <h1 id={headingId} tabIndex={-1}>
