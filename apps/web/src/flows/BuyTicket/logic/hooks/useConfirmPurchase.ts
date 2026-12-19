@@ -2,24 +2,29 @@ import { useEffect, useRef, useState } from 'react';
 
 import { useLocation } from 'wouter';
 
-import { purchaseTicket } from '~/api/generated/catalog';
+import { submitPurchase } from '../tasks/submitPurchase';
 import { upcomingShowsPath } from '~/domains/tickets/navigation';
 import { runAbortableRequest } from '~/lib/abortableRequest';
 import { getHttpFailure } from '~/lib/http';
 import type { TicketSelection } from '../../types';
-import type { ConfirmPurchaseOptions, PurchaseAttempt } from '../types/ConfirmPurchaseOptions';
+import type {
+  ConfirmPurchaseOptions,
+  PurchaseAttempt,
+  PurchasePhase,
+} from '../types/ConfirmPurchaseOptions';
 import type { AbortRequest } from '~/lib/abortableRequest';
 import type { PageNavigationOptions } from '~/lib/navigation';
 
 
 export function useConfirmPurchase({
+  email,
   signal,
   onSessionError,
   onExpired,
   playArrival,
 }: ConfirmPurchaseOptions) {
   const [, navigate] = useLocation();
-  const [isPending, setIsPending] = useState(false);
+  const [phase, setPhase] = useState<PurchasePhase>('idle');
   const attempt = useRef<PurchaseAttempt | null>(null);
   const abort = useRef<AbortRequest | null>(null);
 
@@ -35,14 +40,20 @@ export function useConfirmPurchase({
       attempt.current = { key, id: crypto.randomUUID() };
     }
     const { id } = attempt.current;
-    setIsPending(true);
+    setPhase('confirming');
     abort.current = runAbortableRequest({
       parentSignal: signal,
-      run: (requestSignal) => purchaseTicket({ ...selection, id }, { signal: requestSignal }),
+      run: (requestSignal) =>
+        submitPurchase({
+          purchase: { ...selection, id },
+          email,
+          signal: requestSignal,
+          onChecking: () => setPhase('checking'),
+        }),
       onSuccess: ({ signal: requestSignal }) => void finishPurchase(requestSignal),
       onError: (error) => {
         abort.current = null;
-        setIsPending(false);
+        setPhase('idle');
         onSessionError(error);
         if (getHttpFailure(error)?.status === 400) {
           onExpired();
@@ -59,5 +70,5 @@ export function useConfirmPurchase({
     }
   }
 
-  return { confirm, isPending };
+  return { confirm, isPending: phase !== 'idle', isChecking: phase === 'checking' };
 }

@@ -15,6 +15,7 @@
   "progress": "Purchase steps",
   "confirm": "Confirm purchase",
   "confirming": "Confirming purchase…",
+  "checking": "Checking whether your ticket was saved…",
   "loading": "Loading…",
   "retry": "Try again",
   "optionsFailed": "Ticket options could not be loaded.",

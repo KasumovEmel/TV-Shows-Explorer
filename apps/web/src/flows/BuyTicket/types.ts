@@ -4,7 +4,7 @@ import type { TicketAccess } from '~/domains/tickets/features/ticketResource';
 
 
 export interface BuyTicketProps extends TicketAccess {
-  account: AccountControls;
+  account: AccountControls & { email: string };
   showId: string;
 }
 

@@ -10,19 +10,19 @@ import { useTranslation } from '~/lib/localization';
 import type { BuyTicketProps } from './types';
 
 
-export function usePresenter({ showId, signal, onSessionError }: BuyTicketProps) {
+export function usePresenter({ showId, account, ...access }: BuyTicketProps) {
   const { t, language } = useTranslation();
   const [unavailablePoster, setUnavailablePoster] = useState<string>();
   const { ticketRef, ticketLinkRef, playArrival } = useTicketArrival();
 
   const load = useCallback((signal: AbortSignal) => getTicketOptions(showId, { signal }), [showId]);
 
-  const { data: options, isFailed, retry } = useTicketResource({ signal, onSessionError, load });
+  const { data: options, isFailed, retry } = useTicketResource({ ...access, load });
   const draft = useTicketDraft({ showId, options });
   const { step, back, advance, hall, hallId, startsAt, seat, selection } = draft;
-  const { confirm, isPending } = useConfirmPurchase({
-    signal,
-    onSessionError,
+  const { confirm, isPending, isChecking } = useConfirmPurchase({
+    email: account.email,
+    ...access,
     playArrival,
     onExpired: () => {
       draft.reset();
@@ -98,7 +98,7 @@ export function usePresenter({ showId, signal, onSessionError }: BuyTicketProps)
     actionLabel: step === 'summary' ? t('tickets.confirm') : t('tickets.next'),
     isActionDisabled: isPending || (step !== 'summary' && !choices[step].value),
     isPending,
-    pendingLabel: t('tickets.confirming'),
+    pendingLabel: t(isChecking ? 'tickets.checking' : 'tickets.confirming'),
     ticketLinkRef,
     summary: step === 'summary' &&
       selection &&

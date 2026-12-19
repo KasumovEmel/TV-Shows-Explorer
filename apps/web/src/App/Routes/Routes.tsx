@@ -55,11 +55,11 @@ export function Routes({ children, isRestored }: RoutesProps) {
         <Route path={buyTicketRoute}>
           {({ showId }) => (
             <PageLayout screen={access.signal ? 'buy-ticket' : null} search={search}>
-              {access.signal && (
+              {access.signal && account.email && (
                 <BuyTicket
                   key={analyticsScope + ':' + showId}
                   showId={showId}
-                  account={account}
+                  account={{ ...account, email: account.email }}
                   signal={access.signal}
                   onSessionError={access.onError}
                 />
