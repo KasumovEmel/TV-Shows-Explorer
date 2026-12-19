@@ -10,7 +10,7 @@ import { openTicketStore } from './tickets';
 
 const store = new FavoritesStore({ storage: favorite, sessions });
 const catalog = new ShowCatalog({ storage: cache });
-const tickets = openTicketStore(process.env.STATE_DIRECTORY ?? 'data');
+const tickets = await openTicketStore(process.env.STATE_DIRECTORY ?? 'data');
 const app = createApp({
   catalog,
   favorites: store,
@@ -31,7 +31,7 @@ const server = serve({
 
 function close() {
   clearInterval(timer);
-  server.close();
+  server.close(() => void tickets.close());
   if ('closeAllConnections' in server) {
     server.closeAllConnections();
   }

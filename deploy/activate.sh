@@ -49,6 +49,7 @@ if [[ ! -d $release ]]; then
   [[ $(cat "$stage/release/web/revision.txt") == "$sha" ]]
   test -s "$stage/release/web/index.html"
   /opt/season-one/node/bin/node --check "$stage/release/server.mjs"
+  /opt/season-one/node/bin/node --check "$stage/release/ticketWorker.mjs"
   printf 'RELEASE_SHA=%s\n' "$sha" > "$stage/release/release.env"
   if [[ -z $state ]]; then
     printf 'STATE_DIRECTORY=%s/data\n' "$base" >> "$stage/release/release.env"

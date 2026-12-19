@@ -7,7 +7,6 @@ import type {
   PurchaseTicketBody,
 } from '../generated/routes.schemas';
 import type { Clock } from '../types';
-import type { TicketStore } from './TicketStore';
 
 
 export type Ticket = ListUpcomingTickets200ItemsItem;
@@ -29,10 +28,30 @@ export interface SaveTicketParams {
   ticket: Ticket;
 }
 
+export interface TicketStorage {
+  has(owner: TicketOwner): boolean | Promise<boolean>;
+  save(input: SaveTicketParams): void | Promise<void>;
+  cancelUpcoming(owner: TicketOwner): void | Promise<void>;
+  listUpcoming(email: string): Ticket[] | Promise<Ticket[]>;
+}
+
+export type TicketCommand =
+  | { operation: 'has' | 'cancelUpcoming'; value: TicketOwner }
+  | { operation: 'save'; value: SaveTicketParams }
+  | { operation: 'listUpcoming'; value: string };
+
+export type TicketRequest = 'close' | { id: number; command: TicketCommand };
+
+export interface TicketResponse {
+  id: number;
+  result?: boolean | Ticket[];
+  error?: Error;
+}
+
 export interface ConfirmPurchaseParams {
   purchase: TicketPurchase;
   requireEmail: () => string;
   flags: FeatureFlags;
-  store: TicketStore;
+  store: TicketStorage;
   catalog: ShowCatalog;
 }

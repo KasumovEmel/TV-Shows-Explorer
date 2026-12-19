@@ -30,7 +30,7 @@ export async function confirmPurchase({
   const email = requireEmail();
   requireTicketPurchase(flags);
   const { id, showId, startsAt, seat } = purchase;
-  if (store.has({ email, id })) {
+  if (await store.has({ email, id })) {
     return;
   }
 
@@ -39,7 +39,7 @@ export async function confirmPurchase({
   requireEmail();
   requireTicketPurchase(flags);
   const hall = matchHall(purchase);
-  store.save({
+  await store.save({
     email,
     ticket: { id, showId, showTitle: show.originalTitle, hallName: hall.name, startsAt, seat },
   });

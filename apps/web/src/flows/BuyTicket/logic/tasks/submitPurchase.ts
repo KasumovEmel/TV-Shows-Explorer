@@ -23,7 +23,8 @@ export async function submitPurchase({
 
       // The response can be lost after the server commits the ticket.
       onChecking();
-      const { items } = await listUpcomingTickets({ signal });
+      // This read queues behind any write that is still flushing to disk.
+      const { items } = await listUpcomingTickets({ signal, timeout: 30_000 });
       if (items.some(({ id }) => id === purchase.id)) {
         return;
       }

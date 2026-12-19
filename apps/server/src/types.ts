@@ -4,7 +4,7 @@ import type { AnalyticsStore, ConfirmedAnalyticsRecorder } from './analytics';
 import type { ShowCatalog } from './catalog';
 import type { FavoritesStore } from './favorites';
 import type { FeatureFlags } from './featureFlags';
-import type { TicketStore } from './tickets';
+import type { TicketStorage } from './tickets';
 
 
 export interface ServerEnv {
@@ -12,7 +12,7 @@ export interface ServerEnv {
     featureFlags: FeatureFlags;
     catalog: ShowCatalog;
     favorites: FavoritesStore;
-    tickets: TicketStore;
+    tickets: TicketStorage;
     analytics: AnalyticsStore;
     recordConfirmedAnalytics: ConfirmedAnalyticsRecorder;
     token: string;
@@ -26,7 +26,7 @@ export interface AppOptions {
   featureFlags?: FeatureFlags;
   catalog: ShowCatalog;
   favorites: FavoritesStore;
-  tickets?: TicketStore;
+  tickets?: TicketStorage;
   analytics?: AnalyticsStore;
   isCookieSecure?: boolean;
 }

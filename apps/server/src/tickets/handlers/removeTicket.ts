@@ -2,9 +2,9 @@ import type { RemoveTicketContext } from '../../generated/routes.context';
 import type { ServerEnv } from '../../types';
 
 
-export function removeTicket(c: RemoveTicketContext<ServerEnv>) {
+export async function removeTicket(c: RemoveTicketContext<ServerEnv>) {
   const { favorites, tickets, token } = c.var;
-  tickets.cancelUpcoming({
+  await tickets.cancelUpcoming({
     email: favorites.requireEmail(token),
     id: c.req.valid('param').ticketId,
   });
