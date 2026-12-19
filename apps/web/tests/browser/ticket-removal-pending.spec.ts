@@ -26,6 +26,8 @@ test('до ответа заблокирован только удаляемый
   await page.goto('/tickets/upcoming');
   const first = page.getByRole('article').filter({ hasText: 'A1' });
   const second = page.getByRole('article').filter({ hasText: 'B2' });
+  const row = page.getByRole('listitem').filter({ has: first });
+  const ticketText = await row.innerText();
   const remove = first.getByRole('button');
   await remove.press('Enter');
   const dialog = page.getByRole('alertdialog');
@@ -34,15 +36,14 @@ test('до ответа заблокирован только удаляемый
   await dialog.getByRole('button', { name: 'Delete ticket' }).click();
   expect((await sent).method()).toBe('DELETE');
   await expect(dialog).toBeHidden();
-  await expect(page.getByRole('status')).toHaveText('Deleting ticket…');
   await expect(first).toHaveCSS('filter', /blur\([1-9]/);
+  expect(await row.innerText()).toBe(ticketText);
   await expect(first).toHaveCSS('pointer-events', 'none');
   await expect(first).toHaveAttribute('aria-busy', 'true');
   await expect(remove).toHaveJSProperty('disabled', true);
   await expect(second).toHaveCSS('filter', 'none');
   await expect(second.getByRole('button')).toBeEnabled();
   release();
-  await expect(page.getByText('Deleting ticket…')).toBeHidden();
   await expect(first).toHaveCSS('filter', 'none');
   await expect(remove).toBeEnabled();
   await expect(remove).toBeFocused();

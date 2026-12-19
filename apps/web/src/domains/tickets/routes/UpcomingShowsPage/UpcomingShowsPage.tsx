@@ -12,7 +12,6 @@ export function UpcomingShowsPage(props: UpcomingShowsPageProps) {
   const headingId = 'upcoming-shows-heading';
   const {
     title,
-    removingLabel,
     headingRef,
     items,
     status,
@@ -49,11 +48,6 @@ export function UpcomingShowsPage(props: UpcomingShowsPageProps) {
                   labels={{ hall: hallLabel, time: timeLabel, seat: seatLabel }}
                   removal={removal}
                 />
-                {removal.isRemoving && (
-                  <span className={styles.removing} role="status">
-                    {removingLabel}
-                  </span>
-                )}
               </li>
             ))}
           </ul>

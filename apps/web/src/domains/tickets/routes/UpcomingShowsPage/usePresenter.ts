@@ -69,7 +69,6 @@ export function usePresenter({ signal, onSessionError }: UpcomingShowsPageProps)
 
   return {
     title: t('tickets.upcoming'),
-    removingLabel: t('tickets.removing'),
     headingRef,
     items,
     status,
