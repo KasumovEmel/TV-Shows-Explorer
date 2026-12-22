@@ -6,9 +6,9 @@ Eight skills help coding agents decide where code belongs and what each file doe
 
 ## Quickstart
 
-Keep this folder together at `docs/code-placement-guide/`. Add the following line to your project’s agent instructions.
+Copy the eight `cpg-*` directories into your project’s `.agents/skills/`. Copy `.agents/AGENTS.md` or merge it with existing instructions. Add the following line to your project’s agent instructions.
 
-> For code placement and architecture reviews, read `docs/code-placement-guide/AGENTS.md` and follow the relevant skill links.
+> For code placement and architecture reviews, read `.agents/AGENTS.md` and follow the relevant skill links.
 
 Start a new session and try this prompt.
 

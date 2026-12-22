@@ -43,7 +43,9 @@
   },
   "ignorePatterns": [
     "pnpm-lock.yaml",
-    "docs/code-placement-guide/**",
+    ".agents/AGENTS.md",
+    ".agents/README*.md",
+    ".agents/skills/cpg-*/**",
     "**/src/generated/**",
     "**/api/generated/**",
     ".agents/skills/openspec-*/**",
