@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { loadAnalyticsReport } from '../tasks/loadAnalyticsReport';
+import { getAnalyticsReport } from '~/api/generated/catalog';
 import { runAbortableRequest } from '~/lib/abortableRequest';
 import type { ReportQueryOptions, ReportResponse } from '../types/ReportQuery';
 
@@ -12,7 +12,7 @@ export function useReportQuery({ query, signal, onSessionError }: ReportQueryOpt
   useEffect(() => {
     return runAbortableRequest({
       parentSignal: signal,
-      run: (signal) => loadAnalyticsReport({ query, signal }),
+      run: (signal) => getAnalyticsReport(query, { signal }),
       onSuccess: ({ data }) => setResponse({ query, data }),
       onError: (error) => {
         setResponse({ query, isFailed: true });

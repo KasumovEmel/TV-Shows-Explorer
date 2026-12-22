@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { loadPagesThrough } from '~/routes/SearchPage/Results/ShowList/logic/tasks/loadPagesThrough';
-import type { LoadPagesThroughParams } from '~/routes/SearchPage/Results/ShowList/logic/types/LoadPagesThroughParams';
+import { loadPagesThrough } from '~/modules/catalog/routes/SearchPage/Results/ShowList/logic/tasks/loadPagesThrough';
+import type { LoadPagesThroughParams } from '~/modules/catalog/routes/SearchPage/Results/ShowList/logic/types/LoadPagesThroughParams';
 
 
 const criteria = { q: 'night', genre: 'Drama', page: 1 };

@@ -2,19 +2,19 @@ import { Redirect, Route, Switch } from 'wouter';
 
 import { PageLayout } from './PageLayout';
 import { usePresenter } from './usePresenter';
-import { LoginPage } from '~/domains/auth/routes/LoginPage';
+import { AnalyticsProvider } from '~/lib/analytics';
+import { FavoritesPage } from '~/modules/catalog/routes/FavoritesPage';
+import { SearchPage } from '~/modules/catalog/routes/SearchPage';
 import {
   buyTicketPath,
   buyTicketRoute,
   ticketLoginPath,
   upcomingShowsPath,
-} from '~/domains/tickets/navigation';
-import { UpcomingShowsPage } from '~/domains/tickets/routes/UpcomingShowsPage';
-import { BuyTicket } from '~/flows/BuyTicket';
-import { AnalyticsProvider } from '~/lib/analytics';
+} from '~/modules/tickets/navigation';
+import { BuyTicketPage } from '~/modules/tickets/routes/BuyTicketPage';
+import { UpcomingShowsPage } from '~/modules/tickets/routes/UpcomingShowsPage';
 import { AnalyticsPage } from '~/routes/AnalyticsPage';
-import { FavoritesPage } from '~/routes/FavoritesPage';
-import { SearchPage } from '~/routes/SearchPage';
+import { LoginPage } from '~/routes/LoginPage';
 import type { RoutesProps } from './types';
 
 
@@ -56,7 +56,7 @@ export function Routes({ children, isRestored }: RoutesProps) {
           {({ showId }) => (
             <PageLayout screen={access.signal ? 'buy-ticket' : null} search={search}>
               {access.signal && account.email && (
-                <BuyTicket
+                <BuyTicketPage
                   key={analyticsScope + ':' + showId}
                   showId={showId}
                   account={{ ...account, email: account.email }}

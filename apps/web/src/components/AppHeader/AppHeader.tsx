@@ -6,7 +6,7 @@ import { SettingsMenu } from './SettingsMenu';
 import { ThemeSelector } from './ThemeSelector';
 import { usePresenter } from './usePresenter';
 import { Brand } from '~/components/Brand';
-import { upcomingShowsPath } from '~/domains/tickets/navigation';
+import { upcomingShowsPath } from '~/modules/tickets/navigation';
 import { Button } from '~/ui-kit/Button';
 import type { AppHeaderProps } from './types';
 

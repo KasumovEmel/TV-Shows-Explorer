@@ -1,10 +1,10 @@
 import { useRoute, useSearch } from 'wouter';
 
-import { useAuth } from '~/domains/auth/features/session';
-import { useFavorites } from '~/domains/catalog/features/favorites';
-import { readTicketReturnPath } from '~/domains/tickets/navigation';
 import { useRequestError } from '~/features/notifications';
+import { useAuth } from '~/features/session';
 import { useAnalyticsLifecycle } from '~/features/tracking';
+import { useFavorites } from '~/modules/catalog/features/favorites';
+import { readTicketReturnPath } from '~/modules/tickets/navigation';
 
 
 export function usePresenter() {

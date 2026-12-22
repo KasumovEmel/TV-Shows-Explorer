@@ -1,10 +1,12 @@
 import { posix } from 'node:path';
 
 
-const branch = /^(?:domains\/[^/]+\/)?(?:routes|flows|features|components|ui-kit|lib)\/[^/]+/u;
+const branch = /^(?:modules\/[^/]+\/)?(?:routes|flows|features|components|ui-kit|lib)\/[^/]+/u;
 
 function owner(path) {
-  return branch.exec(path)?.[0] ?? /^domains\/[^/]+/u.exec(path)?.[0] ?? path.split('/')[0];
+  const name = path.replace(/(?:\.module\.css|\.tsx?)$/u, '');
+
+  return branch.exec(name)?.[0] ?? /^modules\/[^/]+/u.exec(path)?.[0] ?? path.split('/')[0];
 }
 
 export const webBoundaries = {
@@ -16,7 +18,7 @@ export const webBoundaries = {
       return {};
     }
     const current = owner(file);
-    const isTask = file.includes('/logic/tasks/');
+    const isTask = /(?:^|\/)logic\/tasks\//u.test(file);
     const isLibrary = current.startsWith('lib/');
 
     function checkImport({ source }) {
@@ -44,14 +46,14 @@ export const webBoundaries = {
         return;
       }
       const entry = owner(target);
-      if (isTask && /\/(?:logic\/hooks\/|usePresenter(?:\.|$))/u.test(target)) {
+      if (isTask && /(?:^|\/)(?:logic\/hooks\/|usePresenter(?:\.|$))/u.test(target)) {
         context.report({ node: source, message: 'Передай входные данные в Task из Presenter.' });
 
         return;
       }
       if (
         isLibrary &&
-        /^(?:App|routes|flows|features|components|ui-kit|domains)(?:\/|$)/u.test(target)
+        /^(?:App|routes|flows|features|components|ui-kit|modules|logic)(?:\/|$)/u.test(target)
       ) {
         context.report({ node: source, message: 'Передай данные в библиотеку через её контракт.' });
 
@@ -82,7 +84,7 @@ export const webBoundaries = {
 
       if (
         current.startsWith('ui-kit/') &&
-        /^(?:domains|routes|flows|features|components|api|App)(?:\/|$)/u.test(target)
+        /^(?:modules|routes|flows|features|components|api|App|logic)(?:\/|$)/u.test(target)
       ) {
         context.report({
           node: source,
@@ -97,14 +99,14 @@ export const webBoundaries = {
 
     return {
       Program(node) {
-        if (/^domains\/[^/]+\/(?:index\.tsx?$|lib\/)/u.test(file)) {
-          context.report({ node, message: 'У домена нет общего index.ts и своей папки lib/.' });
+        if (/^modules\/[^/]+\/(?:index\.tsx?$|lib\/)/u.test(file)) {
+          context.report({ node, message: 'У модуля нет общего index.ts и своей папки lib/.' });
         }
-        if (/^(?:app|modules|pages|App\/pages)\//u.test(file)) {
+        if (/^(?:app|domains|pages|App\/pages|modules\/[^/]+\/pages)\//u.test(file)) {
           context.report({
             node,
             message:
-              'Используй App для оболочки, routes для экранов и domains для предметных областей.',
+              'Используй App для оболочки, routes для экранов и modules для предметных областей.',
           });
         }
       },

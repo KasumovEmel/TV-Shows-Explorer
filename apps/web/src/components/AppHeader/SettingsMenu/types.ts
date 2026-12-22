@@ -1,6 +1,6 @@
 import type { PropsWithChildren } from 'react';
 
-import type { AccountControls } from '~/domains/auth/features/session';
+import type { AccountControls } from '~/features/session';
 
 
 export interface SettingsMenuProps extends PropsWithChildren {

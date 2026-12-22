@@ -1,6 +1,6 @@
 import type { Ref } from 'react';
 
-import type { AccountControls } from '~/domains/auth/features/session';
+import type { AccountControls } from '~/features/session';
 
 
 export interface AppHeaderProps {

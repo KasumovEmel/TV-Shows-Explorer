@@ -1,8 +1,8 @@
 import { useId } from 'react';
 
 import { describeReportDetail, describeReportGroup } from '../logic/utils/describeReportDetail';
+import { createReportPlot } from './createReportPlot';
 import { useReportQuery } from './logic/hooks/useReportQuery';
-import { createReportPlot } from './logic/utils/createReportPlot';
 import { useTranslation } from '~/lib/localization';
 import type { ReportChartProps } from './types';
 

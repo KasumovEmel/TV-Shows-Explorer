@@ -1,8 +1,8 @@
+import { ActivityPanel } from './ActivityPanel';
 import { AnalyticsReports } from './AnalyticsReports';
 import { FeatureFlagsPanel } from './FeatureFlagsPanel';
 import { usePresenter } from './usePresenter';
 import { AppHeader } from '~/components/AppHeader';
-import { ViewActivity } from '~/flows/ViewActivity';
 import type { AnalyticsPageProps } from './types';
 
 import styles from './styles.module.css';
@@ -49,7 +49,7 @@ export function AnalyticsPage({ account, signal, onSessionError }: AnalyticsPage
           aria-labelledby="analytics-tab-history"
           hidden={tab !== 'history'}
         >
-          {tab === 'history' && <ViewActivity {...access} />}
+          {tab === 'history' && <ActivityPanel {...access} />}
         </div>
         <div
           id="analytics-panel-reports"

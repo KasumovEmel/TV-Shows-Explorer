@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { createFavoriteQueue } from '~/domains/catalog/features/favorites/logic/tasks/createFavoriteQueue';
+import { createFavoriteQueue } from '~/modules/catalog/features/favorites/logic/tasks/createFavoriteQueue';
 import type { RejectChange, ResolveChange, StartChange } from './favoriteQueue.types';
 
 
@@ -40,14 +40,14 @@ void test('очередь избранного отклоняет дубль и 
     return true;
   };
 
-  assert.equal(await enqueue({ id: '1', run }), false);
+  assert.equal(await enqueue({ id: '1', run }), 'duplicate');
   const next = enqueue({ id: '2', run });
   assert.deepEqual(calls, []);
   change.reject(new Error('offline'));
   await assert.rejects(first, /offline/);
-  assert.equal(await next, true);
+  assert.equal(await next, 'saved');
   assert.deepEqual(calls, [signal]);
-  assert.equal(await enqueue({ id: '1', run }), true);
+  assert.equal(await enqueue({ id: '1', run }), 'saved');
 });
 
 void test('после отмены сессии ожидающие записи не запускаются', async (t) => {
@@ -60,7 +60,13 @@ void test('после отмены сессии ожидающие записи 
   const next = enqueue({ id: '2', run });
   controller.abort();
   change.resolve(false);
-  assert.deepEqual(await Promise.all([first, next]), [false, false]);
-  assert.equal(await enqueue({ id: '3', run }), false);
+  assert.deepEqual(await Promise.all([first, next]), ['cancelled', 'cancelled']);
+  assert.equal(await enqueue({ id: '3', run }), 'cancelled');
   assert.equal(run.mock.callCount(), 0);
+});
+
+void test('после неудачной записи можно повторить действие с тем же сериалом', async () => {
+  const enqueue = createFavoriteQueue(new AbortController().signal);
+  assert.equal(await enqueue({ id: '1', run: async () => false }), 'failed');
+  assert.equal(await enqueue({ id: '1', run: async () => true }), 'saved');
 });

@@ -40,6 +40,7 @@
       "inputs": [
         "scripts/**",
         "tests/formatter*.test.mjs",
+        "tests/lint-fixture.mjs",
         ".oxfmtrc.json",
         ".oxlint-conventions.json"
       ]

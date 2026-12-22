@@ -1,31 +1,8 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
 
+import { lint } from './lint-fixture.mjs';
 
-function lint(files) {
-  const dir = mkdtempSync(join(tmpdir(), 'season-one-conventions-'));
-  try {
-    for (const [name, source] of Object.entries(files)) {
-      const file = join(dir, name);
-      mkdirSync(dirname(file), { recursive: true });
-      writeFileSync(file, source);
-    }
-    const result = spawnSync(
-      resolve('node_modules/.bin/oxlint'),
-      ['-c', resolve('.oxlint-conventions.json'), '--format', 'json', ...Object.keys(files)],
-      { cwd: dir, encoding: 'utf8' },
-    );
-    assert.ok(result.status === 0 || result.status === 1, result.stderr);
-
-    return JSON.parse(result.stdout).diagnostics.map((issue) => issue.code);
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
-}
 
 void test('параметры проверяются и в JS, и в сигнатурах типов', () => {
   const issues = lint({
@@ -39,9 +16,9 @@ void test('параметры проверяются и в JS, и в сигна�
 void test('составной тип нельзя спрятать в переменной, пропсах или аргументе хука', () => {
   const issues = lint({
     'presenter.ts': "let state: 'empty' | 'loading'; const value = useRef<{ page: number }>(null);",
-    'view.tsx': 'export function View(props: { selected: boolean }) {}',
+    'View.tsx': 'type Unused = string; export function View(props: { selected: boolean }) {}',
   });
-  assert.equal(issues.length, 3);
+  assert.equal(issues.length, 4);
   assert.ok(issues.every((code) => code.includes('type-files')));
 });
 
@@ -59,13 +36,15 @@ void test('именованные параметры, локальные фай�
 void test('между ветками клиента используются публичные входы, внутри ветки относительные пути', () => {
   assert.deepEqual(
     lint({
-      'apps/web/src/routes/SearchPage/index.ts': `
-      import { ShowCard } from '~/domains/catalog/components/ShowCard';
-      import type { Show } from '~/domains/catalog/types/Show';
+      'apps/web/src/ui-kit/Button.tsx':
+        "import './Button.module.css'; interface ButtonProps { onClick: () => void }",
+      'apps/web/src/modules/catalog/routes/SearchPage/index.ts': `
+      import { ShowCard } from '~/modules/catalog/components/ShowCard';
+      import type { Show } from '~/modules/catalog/types/Show';
       export { Results } from './Results';
     `,
-      'apps/web/src/flows/ViewActivity/routes/SelectSubject/index.ts':
-        "import { PageControls } from '../../components/PageControls';",
+      'apps/web/src/routes/AnalyticsPage/ActivityPanel/SelectSubject/index.ts':
+        "import { PageControls } from '../components/PageControls';",
       'apps/server/src/app.ts': "import { catalog } from './catalog';",
     }),
     [],
@@ -76,8 +55,8 @@ void test('приватные пути запрещены для типов, р�
   const issues = lint({
     'apps/web/src/routes/AnalyticsPage/index.ts': `
       import type { Details } from '~/features/notifications/types';
-      export * from '~/domains/auth/features/session/logic/hooks/useAuth';
-      export { PageControls } from '~/flows/ViewActivity/components/PageControls';
+      export { useAuth } from '~/features/session/logic/hooks/useAuth';
+      export { TicketStepper } from '~/modules/tickets/routes/BuyTicketPage/TicketStepper';
       void import('../../components/AppHeader');
       import { usePresenter } from '~/routes/AnalyticsPage/usePresenter';
     `,
@@ -86,17 +65,18 @@ void test('приватные пути запрещены для типов, р�
   assert.ok(issues.every((code) => code.includes('web-boundaries')));
 });
 
-void test('домен группирует ветки, а примитивы UI остаются независимыми', () => {
+void test('модуль группирует ветки, а примитивы UI остаются независимыми', () => {
   const issues = lint({
-    'apps/web/src/domains/catalog/index.ts': 'export {};',
-    'apps/web/src/domains/auth/types/Example.ts':
+    'apps/web/src/domains/legacy/routes/Page.tsx': 'export {};',
+    'apps/web/src/modules/catalog/index.ts': 'export {};',
+    'apps/web/src/modules/auth/types/Example.ts':
       "import type { Show } from '../../catalog/types/Show';",
-    'apps/web/src/domains/auth/lib/storage.ts': 'export const key = "session";',
+    'apps/web/src/modules/auth/lib/storage.ts': 'export const key = "session";',
     'apps/web/src/App/pages/SearchPage/index.ts': 'export {};',
     'apps/web/src/ui-kit/Button/types.ts':
-      "import type { Show } from '~/domains/catalog/types/Show';",
+      "import type { Show } from '~/modules/catalog/types/Show';",
   });
-  assert.equal(issues.length, 5);
+  assert.equal(issues.length, 6);
   assert.ok(issues.every((code) => code.includes('web-boundaries')));
 });
 

@@ -1,4 +1,4 @@
-import type { AccountControls, SessionAccess } from '~/domains/auth/features/session';
+import type { AccountControls, SessionAccess } from '~/features/session';
 
 
 export interface AnalyticsPageProps extends SessionAccess {

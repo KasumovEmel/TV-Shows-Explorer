@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import { cycleTheme } from '~/components/AppHeader/ThemeSelector/logic/tasks/cycleTheme';
-import { getCoverText } from '~/domains/catalog/components/ShowCard/logic/utils/getCoverText';
+import { getCoverText } from '~/modules/catalog/components/ShowCard/getCoverText';
 import { isReportQuery } from '~/routes/AnalyticsPage/AnalyticsReports/logic/tasks/isReportQuery';
-import { createReportPlot } from '~/routes/AnalyticsPage/AnalyticsReports/ReportChart/logic/utils/createReportPlot';
+import { createReportPlot } from '~/routes/AnalyticsPage/AnalyticsReports/ReportChart/createReportPlot';
 
 
 void test('переключение темы возвращается к системной после светлой', () => {

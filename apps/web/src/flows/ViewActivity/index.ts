@@ -1,1 +1,0 @@
-export { ViewActivity } from './ViewActivity';

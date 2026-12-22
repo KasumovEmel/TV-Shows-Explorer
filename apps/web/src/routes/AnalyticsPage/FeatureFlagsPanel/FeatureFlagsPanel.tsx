@@ -1,6 +1,6 @@
 import { usePresenter } from './usePresenter';
 import { ToggleSwitch } from '~/ui-kit/ToggleSwitch';
-import type { SessionAccess } from '~/domains/auth/features/session';
+import type { SessionAccess } from '~/features/session';
 
 import styles from './styles.module.css';
 

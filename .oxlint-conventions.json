@@ -6,8 +6,11 @@
   },
   "rules": {
     "project/object-parameters": "error",
+    "project/task-forwarding": "error",
     "project/type-files": "error",
-    "project/web-boundaries": "error"
+    "project/web-boundaries": "error",
+    "project/view-contracts": "error",
+    "project/public-entries": "error"
   },
   "ignorePatterns": ["**/dist/**", "**/.rsbuild/**", "**/src/generated/**", "**/api/generated/**"]
 }

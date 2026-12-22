@@ -1,1 +1,0 @@
-export { ChipSkeleton } from './ChipSkeleton';

@@ -5,7 +5,7 @@ import { runAbortableRequest, useAbortScope } from '~/lib/abortableRequest';
 import { useFeatureFlags } from '~/lib/featureFlags';
 import { getHttpFailure } from '~/lib/http';
 import { useTranslation } from '~/lib/localization';
-import type { SessionAccess } from '~/domains/auth/features/session';
+import type { SessionAccess } from '~/features/session';
 
 
 export function usePresenter({ signal, onSessionError }: SessionAccess) {
