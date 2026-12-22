@@ -55,3 +55,7 @@ pnpm dev
 - `pnpm test:unit` — запустить модульные тесты клиента и сервера.
 - `pnpm test` — запустить браузерные тесты. Перед первым запуском установи Chromium: `pnpm --filter @season-one/web exec playwright install chromium`.
 - `pnpm build` — собрать клиент и сервер.
+
+## Правила размещения кода
+
+[Code Placement Guide](docs/code-placement-guide/README.ru.md) содержит общие правила, восемь навыков и примеры. Для передачи в другой проект скопируйте папку `docs/code-placement-guide/` целиком.
