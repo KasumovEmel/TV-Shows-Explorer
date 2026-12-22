@@ -8,7 +8,8 @@ import styles from './styles.module.css';
 
 
 export function PageNav(props: PageNavProps) {
-  const { label, links, isLoading } = usePresenter(props);
+  const { isLoading } = props;
+  const { label, links } = usePresenter(props);
   const Container = isLoading ? 'div' : 'nav';
 
   return (

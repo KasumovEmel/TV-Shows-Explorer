@@ -36,7 +36,6 @@ export function usePresenter({ value, onChange, onSubmit, inputRef }: SearchFiel
   }
 
   return {
-    value,
     change,
     resetEdit,
     submit: (event: SubmitEvent<HTMLFormElement>) => {
@@ -44,7 +43,6 @@ export function usePresenter({ value, onChange, onSubmit, inputRef }: SearchFiel
       onSubmit();
     },
     clear,
-    inputRef,
     label: t('search.label'),
     placeholder: t('search.placeholder'),
     clearLabel: t('search.clear'),

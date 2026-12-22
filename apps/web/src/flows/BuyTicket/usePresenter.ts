@@ -1,11 +1,10 @@
-import { useCallback, useLayoutEffect, useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 
 import { useConfirmPurchase } from './logic/hooks/useConfirmPurchase';
 import { useTicketArrival } from './logic/hooks/useTicketArrival';
 import { steps, useTicketDraft } from './logic/hooks/useTicketDraft';
-import { getTicketOptions } from '~/api/generated/catalog';
-import { useTicketResource } from '~/domains/tickets/features/ticketResource';
+import { useTicketOptions } from '~/domains/tickets/features/ticketResource';
 import { useTranslation } from '~/lib/localization';
 import type { BuyTicketProps } from './types';
 
@@ -14,10 +13,7 @@ export function usePresenter({ showId, account, ...access }: BuyTicketProps) {
   const { t, language } = useTranslation();
   const [unavailablePoster, setUnavailablePoster] = useState<string>();
   const { ticketRef, ticketLinkRef, playArrival } = useTicketArrival();
-
-  const load = useCallback((signal: AbortSignal) => getTicketOptions(showId, { signal }), [showId]);
-
-  const { data: options, isFailed, retry } = useTicketResource({ ...access, load });
+  const { options, isFailed, retry } = useTicketOptions({ ...access, showId });
   const draft = useTicketDraft({ showId, options });
   const { step, back, advance, hall, hallId, startsAt, seat, selection } = draft;
   const { confirm, isPending, isChecking } = useConfirmPurchase({
@@ -61,7 +57,7 @@ export function usePresenter({ showId, account, ...access }: BuyTicketProps) {
     },
     seat: {
       value: seat,
-      select: draft.setSeat,
+      select: draft.selectSeat,
       items:
         hall?.seats.map(({ id, isAvailable }) => ({
           id,

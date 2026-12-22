@@ -10,7 +10,8 @@ import styles from './styles.module.css';
 
 
 export function FavoritesPage(props: FavoritesPageProps) {
-  const { title, headingLabel, count, rows, isFailed, retry, label, message } = usePresenter(props);
+  const { count, isFailed, refresh } = props.favorites;
+  const { title, headingLabel, rows, label, message } = usePresenter(props);
   const headingId = 'favorites-heading';
 
   return (
@@ -50,7 +51,7 @@ export function FavoritesPage(props: FavoritesPageProps) {
         ) : (
           <p role="status">{message}</p>
         )}
-        {isFailed && <Button onClick={retry}>{label}</Button>}
+        {isFailed && <Button onClick={refresh}>{label}</Button>}
       </main>
     </>
   );

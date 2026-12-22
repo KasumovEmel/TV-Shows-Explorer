@@ -1,8 +1,9 @@
 import { ApiFailure } from '../../../errors';
-import type { FeatureFlags } from '../../../featureFlags';
+import type { TicketAccess } from '../../types';
 
 
-export function requireTicketPurchase(flags: FeatureFlags) {
+export function requireTicketPurchase({ flags, requireEmail }: TicketAccess) {
+  const email = requireEmail();
   if (!flags.isEnabled('isTicketPurchaseEnabled')) {
     throw new ApiFailure({
       status: 404,
@@ -10,4 +11,6 @@ export function requireTicketPurchase(flags: FeatureFlags) {
       message: 'Ticket purchases are disabled',
     });
   }
+
+  return email;
 }

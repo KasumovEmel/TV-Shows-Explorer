@@ -4,7 +4,8 @@ import type { GenreChipProps } from './types';
 
 
 export function GenreChip(props: GenreChipProps) {
-  const { label, isSelected, select } = usePresenter(props);
+  const { isSelected, select } = props;
+  const { label } = usePresenter(props);
 
   return (
     <Button variant="chip" aria-pressed={isSelected} onClick={select}>

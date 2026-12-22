@@ -7,7 +7,8 @@ import styles from './styles.module.css';
 
 
 export function NotificationProvider(props: NotificationProviderProps) {
-  const { cards, departing, children, notify, dismiss, expire, finishExit } = usePresenter(props);
+  const { children } = props;
+  const { cards, departing, notify, dismiss, expire, finishExit } = usePresenter();
 
   return (
     <NotifyContext.Provider value={notify}>

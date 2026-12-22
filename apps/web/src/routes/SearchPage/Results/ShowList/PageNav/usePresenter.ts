@@ -4,7 +4,7 @@ import { useTranslation } from '~/lib/localization';
 import type { PageNavProps } from './types';
 
 
-export function usePresenter({ pages, current, jump, isLoading }: PageNavProps) {
+export function usePresenter({ pages, current, jump }: PageNavProps) {
   const { t } = useTranslation();
   const numbers = Array.from({ length: pages }, (_, i) => i + 1).filter(
     (n) => pages <= 5 || n === 1 || n === pages || Math.abs(n - current) <= 1,
@@ -21,5 +21,5 @@ export function usePresenter({ pages, current, jump, isLoading }: PageNavProps) 
     },
   }));
 
-  return { links, isLoading, label: t('catalog.pages') };
+  return { links, label: t('catalog.pages') };
 }

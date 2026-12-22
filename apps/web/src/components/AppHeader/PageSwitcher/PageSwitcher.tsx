@@ -11,7 +11,8 @@ import styles from './styles.module.css';
 const favoritesPath = '/favorites';
 
 export function PageSwitcher(props: PageSwitcherProps) {
-  const { current, label, count, onClick } = usePresenter(props);
+  const { count } = props;
+  const { current, label, onClick } = usePresenter(props);
 
   return (
     <Link href={favoritesPath} asChild onClick={onClick}>

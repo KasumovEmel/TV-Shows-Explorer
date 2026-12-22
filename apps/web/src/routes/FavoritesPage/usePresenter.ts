@@ -17,10 +17,7 @@ export function usePresenter({ favorites }: FavoritesPageProps) {
   return {
     title: t('favorites.title'),
     headingLabel: count === undefined ? undefined : t('favorites.withCount', { count }),
-    count,
     rows: rows.map((show) => ({ show, onAction: remove(show) })),
-    isFailed,
-    retry: refresh,
     label: t('catalog.retry'),
     message: t(items && !isFailed ? 'favorites.empty' : message),
   };

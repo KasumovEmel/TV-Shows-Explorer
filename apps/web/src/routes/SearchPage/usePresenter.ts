@@ -10,7 +10,7 @@ import type { SearchPageProps } from './types';
 import type { Show } from '~/domains/catalog/types/Show';
 
 
-export function usePresenter({ isRestored, favorites, account }: SearchPageProps) {
+export function usePresenter({ favorites, account }: SearchPageProps) {
   const [filter, setFilter] = useState<SearchFilter>({
     page: 1,
     revision: 0,
@@ -56,7 +56,7 @@ export function usePresenter({ isRestored, favorites, account }: SearchPageProps
 
   return {
     cardProps,
-    intro: { isRestored, introRef, field: { value, onChange, onSubmit, inputRef } },
+    intro: { introRef, field: { value, onChange, onSubmit, inputRef } },
     results: isDocked
       ? {
           search,

@@ -27,8 +27,7 @@ export async function confirmPurchase({
   store,
   catalog,
 }: ConfirmPurchaseParams) {
-  const email = requireEmail();
-  requireTicketPurchase(flags);
+  const email = requireTicketPurchase({ flags, requireEmail });
   const { id, showId, startsAt, seat } = purchase;
   if (await store.has({ email, id })) {
     return;
@@ -36,8 +35,7 @@ export async function confirmPurchase({
 
   matchHall(purchase);
   const show = await catalog.byId(showId);
-  requireEmail();
-  requireTicketPurchase(flags);
+  requireTicketPurchase({ flags, requireEmail });
   const hall = matchHall(purchase);
   await store.save({
     email,

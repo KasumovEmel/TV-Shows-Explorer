@@ -1,5 +1,6 @@
 import { ApiFailure } from '../../errors';
 import { readSessionCookie } from '../../lib/sessionCookie';
+import { recordClientEvent } from '../logic/tasks/recordClientEvent';
 import type { TrackAnalyticsEventContext } from '../../generated/routes.context';
 import type { TrackAnalyticsEventBody } from '../../generated/routes.schemas';
 import type { ServerEnv } from '../../types';
@@ -22,18 +23,14 @@ export async function trackAnalyticsEvent(c: TrackAnalyticsEventContext<ServerEn
   }
 
   const session = c.var.favorites.session(readSessionCookie(c));
-  const { analyticsScope, context, ...event } = body;
-  if ((analyticsScope?.toLowerCase() ?? null) !== (session?.analyticsScope ?? null)) {
-    return c.body(null, 204);
-  }
-  if (context.email !== (session?.email ?? '') || context.anonymous !== !session) {
+  const outcome = recordClientEvent({ body, session, store: c.var.analytics });
+  if (outcome === 'invalidContext') {
     throw new ApiFailure({
       status: 400,
       code: 'invalid_input',
       message: 'Event context does not match the session',
     });
   }
-  c.var.analytics.record({ email: session?.email ?? null, event });
 
   return c.body(null, 204);
 }

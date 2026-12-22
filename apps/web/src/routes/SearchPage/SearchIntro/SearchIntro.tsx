@@ -6,7 +6,8 @@ import styles from './styles.module.css';
 
 
 export function SearchIntro(props: SearchIntroProps) {
-  const { introRef, label, heading, field } = usePresenter(props);
+  const { introRef, field } = props;
+  const { label, heading } = usePresenter(props);
 
   return (
     <section ref={introRef} className={styles.intro} aria-labelledby={props.headingId}>

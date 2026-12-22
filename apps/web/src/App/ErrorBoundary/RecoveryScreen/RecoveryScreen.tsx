@@ -8,7 +8,8 @@ import styles from './styles.module.css';
 
 
 export function RecoveryScreen(props: RecoveryScreenProps) {
-  const { heading, title, description, action, isRetrying, onRestore } = usePresenter(props);
+  const { isRetrying, onRestore } = props;
+  const { heading, title, description, action } = usePresenter();
 
   return (
     <main className={styles.page}>

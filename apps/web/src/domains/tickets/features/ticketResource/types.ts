@@ -6,3 +6,7 @@ export interface TicketAccess {
 export interface TicketResourceParams<T> extends TicketAccess {
   load: (signal: AbortSignal) => Promise<T>;
 }
+
+export interface TicketOptionsParams extends TicketAccess {
+  showId: string;
+}

@@ -6,7 +6,8 @@ import styles from './styles.module.css';
 
 
 export function ListBoundary(props: ListBoundaryProps) {
-  const { isLoading, hint, source, openSource } = usePresenter(props);
+  const { isLoading } = props;
+  const { hint, source, openSource } = usePresenter(props);
 
   return (
     <footer className={styles.end} aria-hidden={isLoading || undefined}>

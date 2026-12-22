@@ -17,7 +17,10 @@ export function usePresenter() {
 
   const onAnalyticsError = useRequestError();
   const access = { signal: session?.signal, onError: onSessionError };
-  const favorites = useFavorites({ ...access, isInitialCountNeeded: !isFavoritesPage });
+  const { items, count, isLoading, isFailed, refresh, setSaved } = useFavorites({
+    ...access,
+    isInitialCountNeeded: !isFavoritesPage,
+  });
 
   return {
     onAnalyticsError,
@@ -26,6 +29,6 @@ export function usePresenter() {
     account: { email: session === null ? null : session?.email, isPending, logout },
     login,
     loginDestination,
-    favorites,
+    favorites: { items, count, isLoading, isFailed, refresh, setSaved },
   };
 }

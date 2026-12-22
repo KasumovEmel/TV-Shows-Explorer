@@ -23,7 +23,7 @@ export function SearchPage(props: SearchPageProps) {
       </div>
       <main className={styles.main}>
         <div className={styles.intro}>
-          <SearchIntro {...intro} headingId={headingId} />
+          <SearchIntro {...intro} isRestored={props.isRestored} headingId={headingId} />
         </div>
         <div className={styles.results} ref={resultsRef}>
           {results && (

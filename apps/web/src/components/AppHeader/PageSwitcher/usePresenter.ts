@@ -10,7 +10,6 @@ export function usePresenter({ isFavoritesPage, count }: PageSwitcherProps) {
   return {
     current: isFavoritesPage ? ('page' as const) : undefined,
     label: count === undefined ? t('favorites.title') : t('favorites.withCount', { count }),
-    count,
     onClick: () => track({ event: EVENTS.favoritesClicked, context: {} }),
   };
 }

@@ -17,7 +17,7 @@ export function usePresenter({ email }: AnalyticsReportsProps) {
   const [preview, setPreview] = useState<GetAnalyticsReportParams>(reportDefaults);
   const isCustom = query.period === 'custom';
   const isValid = isReportQuery(query);
-  const selections = useReportFields({ query, update });
+  const { fields, today, custom } = useReportFields({ query, update });
 
   function update(change: Partial<GetAnalyticsReportParams>) {
     setQuery((previous) => ({ ...previous, ...change }));
@@ -55,7 +55,9 @@ export function usePresenter({ email }: AnalyticsReportsProps) {
   return {
     presets: presets.map((query) => ({ query, edit: () => openPreset(query) })),
     preview,
-    ...selections,
+    fields,
+    today,
+    custom,
     savedReports: {
       selection: saved.selection,
       options: saved.reports.map(({ name }) => name),

@@ -12,7 +12,6 @@ export function usePresenter({ isLoading, shown, total }: ListBoundaryProps) {
   const counts = isLoading ? pendingCounts : { shown, total };
 
   return {
-    isLoading,
     source: t('catalog.source'),
     openSource: () => track({ event: EVENTS.catalogSourceOpened, context: { source: 'tvmaze' } }),
     hint: isLoading || shown < total ? t('catalog.more', counts) : null,

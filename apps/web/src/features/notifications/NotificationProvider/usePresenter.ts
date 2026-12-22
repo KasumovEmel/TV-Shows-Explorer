@@ -4,10 +4,9 @@ import { closeNotification } from './logic/tasks/closeNotification';
 import { enqueueNotification } from './logic/tasks/enqueueNotification';
 import type { NotificationEvent } from '../types';
 import type { NotificationStack } from './logic/types/NotificationQueue';
-import type { NotificationProviderProps } from './types';
 
 
-export function usePresenter({ children }: NotificationProviderProps) {
+export function usePresenter() {
   const [stack, setStack] = useState<NotificationStack>({ queue: [] });
   const nextId = useRef(0);
 
@@ -37,7 +36,6 @@ export function usePresenter({ children }: NotificationProviderProps) {
   }, [notify]);
 
   return {
-    children,
     cards: stack.queue.slice(-3),
     departing: stack.departing,
     notify,

@@ -1,18 +1,17 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 
-import { listUpcomingTickets, removeTicket } from '~/api/generated/catalog';
-import { useTicketResource } from '~/domains/tickets/features/ticketResource';
+import { removeTicket } from '~/api/generated/catalog';
+import { useUpcomingTicketList } from '~/domains/tickets/features/ticketResource';
 import { runAbortableRequest, useAbortScope } from '~/lib/abortableRequest';
 import type { TicketRemoval } from '../../types';
 import type { TicketAccess } from '~/domains/tickets/features/ticketResource';
 
 
-function load(signal: AbortSignal) {
-  return listUpcomingTickets({ signal });
-}
-
 export function useUpcomingTickets({ signal, onSessionError }: TicketAccess) {
-  const { data, setData, isFailed, retry } = useTicketResource({ signal, onSessionError, load });
+  const { data, discardTicket, isFailed, retry } = useUpcomingTicketList({
+    signal,
+    onSessionError,
+  });
   const { getSignal } = useAbortScope();
   const [removingIds, setRemovingIds] = useState<string[]>([]);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -39,9 +38,7 @@ export function useUpcomingTickets({ signal, onSessionError }: TicketAccess) {
     runAbortableRequest({
       parentSignal: AbortSignal.any([signal, getSignal()]),
       run: (requestSignal) => removeTicket(id, { signal: requestSignal }),
-      onSuccess: () => {
-        setData((current) => current && { items: current.items.filter((item) => item.id !== id) });
-      },
+      onSuccess: () => discardTicket(id),
       onError: onSessionError,
       onSettled: () => setRemovingIds((current) => current.filter((item) => item !== id)),
     });

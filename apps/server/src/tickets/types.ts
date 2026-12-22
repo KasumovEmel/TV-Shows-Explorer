@@ -48,10 +48,18 @@ export interface TicketResponse {
   error?: Error;
 }
 
-export interface ConfirmPurchaseParams {
-  purchase: TicketPurchase;
+export interface TicketAccess {
   requireEmail: () => string;
   flags: FeatureFlags;
+}
+
+export interface ReadTicketOptionsParams extends TicketAccess {
+  showId: string;
+  catalog: ShowCatalog;
+}
+
+export interface ConfirmPurchaseParams extends TicketAccess {
+  purchase: TicketPurchase;
   store: TicketStorage;
   catalog: ShowCatalog;
 }

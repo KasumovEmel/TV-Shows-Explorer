@@ -64,8 +64,8 @@ export function useTicketDraft({ showId, options }: TicketDraftParams) {
     seat,
     selection,
     selectHall,
-    selectScreening: setStartsAt,
-    setSeat,
+    selectScreening: (value: string) => setStartsAt(value),
+    selectSeat: (value: string) => setSeat(value),
     reset,
   };
 }

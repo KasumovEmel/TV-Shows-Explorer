@@ -1,14 +1,25 @@
-import { usePresenter } from './usePresenter';
 import { Icon } from '~/ui-kit/Icon';
 import type { ButtonProps } from './types';
 
+import styles from './styles.module.css';
 
-export function Button(props: ButtonProps) {
-  const { control, className, icon, size, children } = usePresenter(props);
+
+export function Button({
+  variant = 'primary',
+  isTransparent = false,
+  className = '',
+  icon,
+  children,
+  ...control
+}: ButtonProps) {
+  const size = variant === 'chip' ? 16 : 21;
+  const classes = [styles.button, styles[variant], isTransparent && styles.transparent, className]
+    .filter(Boolean)
+    .join(' ');
   const glyph = typeof icon === 'string' ? <Icon name={icon} size={size} /> : icon;
   if ('href' in control) {
     return (
-      <a {...control} className={className}>
+      <a {...control} className={classes}>
         {glyph}
         {children}
       </a>
@@ -16,7 +27,7 @@ export function Button(props: ButtonProps) {
   }
 
   return (
-    <button type="button" {...control} className={className}>
+    <button type="button" {...control} className={classes}>
       {glyph}
       {children}
     </button>

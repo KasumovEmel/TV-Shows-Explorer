@@ -8,4 +8,4 @@ export { logout } from './handlers/logout';
 export { removeFavorite } from './handlers/removeFavorite';
 export { createFavoriteSessionMiddleware } from './middleware/createFavoriteSessionMiddleware';
 export { sessionLifetimeSeconds } from './session';
-export type { FavoriteStorage, SessionStorage } from './types';
+export type { FavoriteStorage, SessionIdentity, SessionStorage } from './types';

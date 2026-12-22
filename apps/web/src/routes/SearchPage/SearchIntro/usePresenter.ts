@@ -5,7 +5,7 @@ import { useTranslation } from '~/lib/localization';
 import type { SearchIntroProps } from './types';
 
 
-export function usePresenter({ introRef, isRestored, field }: SearchIntroProps) {
+export function usePresenter({ isRestored, field }: SearchIntroProps) {
   const { t } = useTranslation();
   const { inputRef } = field;
   const notify = useNotify();
@@ -18,9 +18,7 @@ export function usePresenter({ introRef, isRestored, field }: SearchIntroProps) 
   }, [isRestored, notify, inputRef]);
 
   return {
-    introRef,
     label: t('search.label'),
     heading: t('catalog.heading'),
-    field,
   };
 }
