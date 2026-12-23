@@ -12,6 +12,12 @@ Read this file first. Then open only the skills for the decisions in your task. 
 | Does the task create a library under `src/lib/` or change its core, an adapter, its public entry or injected dependencies? Skip this skill when the task only calls an existing adapter, hook or client. | [cpg-lib](skills/cpg-lib/SKILL.md) |
 | Where does an API, server operation, or provider format change? | [cpg-server](skills/cpg-server/SKILL.md) |
 | Review only. Does a change preserve ownership, public contracts and dependency boundaries? | [cpg-review](skills/cpg-review/SKILL.md) |
+| How should a new TypeScript project be configured? | [cpg-project-setup](skills/cpg-project-setup/SKILL.md) |
+| How should Oxfmt and Oxlint be configured? | [cpg-oxc](skills/cpg-oxc/SKILL.md) |
+| Which naming, signature and async conventions apply? | [cpg-code-style](skills/cpg-code-style/SKILL.md) |
+| How should layout, themes, accessibility and localization work? | [cpg-ui](skills/cpg-ui/SKILL.md) |
+| How should React rendering and loading be profiled and optimized? | [cpg-react-performance](skills/cpg-react-performance/SKILL.md) |
+| How should tests, fixtures and regression checks be designed? | [cpg-testing](skills/cpg-testing/SKILL.md) |
 
 ## How to apply the rules
 

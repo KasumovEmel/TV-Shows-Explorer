@@ -1,0 +1,89 @@
+{
+    "$schema": "./node_modules/oxfmt/configuration_schema.json",
+    "printWidth": 100,
+    "tabWidth": 4,
+    "useTabs": false,
+    "semi": true,
+    "singleQuote": true,
+    "jsxSingleQuote": true,
+    "quoteProps": "as-needed",
+    "trailingComma": "all",
+    "bracketSpacing": true,
+    "bracketSameLine": false,
+    "arrowParens": "always",
+    "endOfLine": "lf",
+    "insertFinalNewline": true,
+    "objectWrap": "preserve",
+    "singleAttributePerLine": true,
+    "overrides": [
+        {
+            "files": ["*.yml", "*.yaml"],
+            "options": {
+                "tabWidth": 2,
+                "singleQuote": false
+            }
+        },
+        {
+            "files": ["package.json"],
+            "options": {
+                "tabWidth": 2
+            }
+        }
+    ],
+    "sortImports": {
+        "customGroups": [
+            {
+                "groupName": "react-core",
+                "modifiers": ["value"],
+                "elementNamePattern": ["react", "react/**", "react-dom", "react-dom/**"]
+            },
+            {
+                "groupName": "react-core-type",
+                "modifiers": ["type"],
+                "elementNamePattern": ["react", "react/**", "react-dom", "react-dom/**"]
+            }
+        ],
+        "internalPattern": ["~/"],
+        "groups": [
+            "side_effect",
+            "react-core",
+            {
+                "newlinesBetween": false
+            },
+            "react-core-type",
+            ["builtin", "external", "unknown"],
+            {
+                "newlinesBetween": false
+            },
+            ["type-builtin", "type-external"],
+            ["internal", "subpath", "parent", "sibling", "index"],
+            {
+                "newlinesBetween": false
+            },
+            ["type-internal", "type-subpath", "type-parent", "type-sibling", "type-index"],
+            ["style", "side_effect_style"],
+            {
+                "newlinesBetween": false
+            },
+            "type-style"
+        ],
+        "order": "asc",
+        "newlinesBetween": true,
+        "sortSideEffects": true
+    },
+    "ignorePatterns": [
+        "*.md",
+        "*.html",
+        "pnpm-lock.yaml",
+        "**/dist/**",
+        "**/node_modules/**",
+        "public/**",
+        "src/api/schema.ts",
+        ".pnpm-store/**",
+        ".yarn/**",
+        ".rsbuild/**",
+        ".agents/skills/**",
+        ".claude/skills/**",
+        ".cursor/skills/**"
+    ]
+}

@@ -1,0 +1,118 @@
+{
+    "$schema": "./node_modules/oxlint/configuration_schema.json",
+    "plugins": ["typescript", "import", "unicorn", "react", "jsx-a11y"],
+    "categories": {
+        "correctness": "error"
+    },
+    "options": {
+        "typeAware": true,
+        "reportUnusedDisableDirectives": "error"
+    },
+    "env": {
+        "browser": true,
+        "es2024": true
+    },
+    "rules": {
+        "typescript/no-explicit-any": "error",
+        "typescript/return-await": "error",
+        "typescript/no-deprecated": "error",
+        "typescript/no-this-alias": "error",
+        "unicorn/no-useless-undefined": "error",
+        "react/set-state-in-effect": "off",
+        "typescript/no-floating-promises": [
+            "error",
+            {
+                "ignoreVoid": true,
+                "checkThenables": true
+            }
+        ],
+        "typescript/no-misused-promises": "error",
+        "no-nested-ternary": "error",
+        "curly": ["error", "all"],
+        "typescript/consistent-type-imports": [
+            "error",
+            {
+                "fixStyle": "inline-type-imports",
+                "disallowTypeAnnotations": false
+            }
+        ],
+        "max-lines": [
+            "error",
+            {
+                "max": 120,
+                "skipBlankLines": false,
+                "skipComments": false
+            }
+        ]
+    },
+    "overrides": [
+        {
+            "files": [
+                "**/styles.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+                "**/*Styles.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
+                "**/styles/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"
+            ],
+            "excludeFiles": ["**/logic/**", "**/use[A-Z]*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"],
+            "rules": {
+                "max-lines": "off"
+            }
+        },
+        {
+            "files": ["**/*.test.ts", "**/*.test.tsx", "**/*.spec.ts", "**/*.spec.tsx"],
+            "rules": {
+                "unicorn/no-useless-undefined": "off",
+                "typescript/unbound-method": "off"
+            }
+        },
+        {
+            "files": ["rsbuild.config.ts", "rstest.config.ts", "tests/architecture/**/*.ts"],
+            "env": {
+                "node": true,
+                "browser": false
+            }
+        },
+        {
+            "files": ["src/**/*.ts", "src/**/*.tsx"],
+            "rules": {
+                "no-restricted-imports": [
+                    "error",
+                    {
+                        "paths": [
+                            {
+                                "name": "axios",
+                                "importNames": ["default", "Axios", "create", "getAdapter"],
+                                "allowTypeImports": true,
+                                "message": "Use the shared HTTP transport in ~/lib/http."
+                            }
+                        ],
+                        "patterns": [
+                            { "group": ["@/**"], "message": "Use ~/ across branches or a relative path within one branch." },
+                            {
+                                "group": ["axios/**"],
+                                "allowTypeImports": true,
+                                "message": "Use the shared HTTP transport in ~/lib/http."
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "files": ["src/lib/http/core/request.ts"],
+            "rules": {
+                "no-restricted-imports": ["error", { "patterns": ["@/**"] }]
+            }
+        }
+    ],
+    "ignorePatterns": [
+        "**/node_modules/**",
+        "**/dist/**",
+        "public/**",
+        "src/api/schema.ts",
+        ".pnpm-store/**",
+        ".yarn/**",
+        ".agents/skills/**",
+        ".claude/skills/**",
+        ".cursor/skills/**"
+    ]
+}
